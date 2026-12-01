@@ -215,7 +215,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 render();setInterval(render,60000);
 })();
 </script>
-<script>(function(){const F=[["吉","2軒目は、静かな店で。"],["吉","甘いものは、半分ずつ。"],["中吉","港の風に当たって、少し歩く。"],["吉","時計は、あまり見ないこと。"],["中吉","写真は一枚で足りる。"],["吉","細い路地のほうに、いい店がある。"],["末吉","帰りの電車は、早めに調べておく。"],["吉","今日のことは、今日で終わり。"]];const b=document.getElementById('obtn'),r=document.getElementById('ores');let n=0;
-b.addEventListener('click',e=>{b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');n++;const f=F[Math.floor(Math.random()*F.length)];r.style.opacity=0;setTimeout(()=>{r.innerHTML=(n>=5?'<b>引きすぎ。<wbr>結果は<wbr>変わらない。</b><br>':'')+'<span class="big" style="color:#888">'+f[0]+'</span>　'+f[1];r.style.opacity=1},250);
+<script>(function(){const F=[["大吉","今日は、あなたが全部決めていい日。"],["大吉","甘いもの、2個まで許される。"],["中吉","気になった店は、迷わず入ってよし。"],["吉","わがままは3回まで通る。"],["大吉","いちばん高いケーキを選んでよし。"],["中吉","疲れたら、その場で休憩を宣言してよし。"],["吉","お酒は、好きなものを好きなだけ。"],["大吉","今日の行き先は、あなたの気分しだい。"]];const b=document.getElementById('obtn'),r=document.getElementById('ores');let n=0;
+b.addEventListener('click',e=>{b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');n++;const f=F[Math.floor(Math.random()*F.length)];r.style.opacity=0;setTimeout(()=>{r.innerHTML=(n>=5?'<b>引きすぎ。<wbr>でも、<wbr>今日は<wbr>全部<wbr>あたり。</b><br>':'')+'<span class="big" style="color:#e05a7a">'+f[0]+'</span>　'+f[1];r.style.opacity=1},250);
 const rc=b.getBoundingClientRect();for(let i=0;i<7;i++){const h=document.createElement('span');h.className='hrt';h.textContent=['♡','♥','✿'][i%3];h.style.color=['#ff8fab','#e05a7a','#f2a93b'][i%3];h.style.left=(rc.left+rc.width/2-8)+'px';h.style.top=(rc.top+rc.height/3)+'px';h.style.setProperty('--x',(Math.random()*140-70)+'px');h.style.animationDelay=(i*40)+'ms';document.body.appendChild(h);setTimeout(()=>h.remove(),1700)}if(navigator.vibrate)navigator.vibrate(15)})})();</script>
 </body></html>
