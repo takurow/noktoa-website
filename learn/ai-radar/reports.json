@@ -1,0 +1,473 @@
+[
+ {
+  "date": "2026-12-02",
+  "headline": "AIで作る人に、試してほしい道具が2つあります。",
+  "weekly": [
+   {
+    "rank": 1,
+    "repo": "backnotprop/plannotator",
+    "stars": "16,050",
+    "gain": "1,258"
+   },
+   {
+    "rank": 2,
+    "repo": "google-labs-code/stitch-skills",
+    "stars": "15,253",
+    "gain": "2,555"
+   },
+   {
+    "rank": 3,
+    "repo": "GoogleChrome/modern-web-guidance-src",
+    "stars": "12,240",
+    "gain": "1,547"
+   },
+   {
+    "rank": 4,
+    "repo": "n8n-io/nod",
+    "stars": "5,972",
+    "gain": "2,264"
+   },
+   {
+    "rank": 5,
+    "repo": "alibaba/open-code-review",
+    "stars": "57,695",
+    "gain": "1,889"
+   },
+   {
+    "rank": 6,
+    "repo": "mvanhorn/last30days-skill",
+    "stars": "78,901",
+    "gain": "4,887"
+   },
+   {
+    "rank": 7,
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "stars": "60,083",
+    "gain": "1,006"
+   },
+   {
+    "rank": 8,
+    "repo": "tradermonty/claude-trading-skills",
+    "stars": "9,372",
+    "gain": "1,300"
+   },
+   {
+    "rank": 9,
+    "repo": "ag-ui-protocol/ag-ui",
+    "stars": "22,389",
+    "gain": "947"
+   },
+   {
+    "rank": 10,
+    "repo": "meta/astryx",
+    "stars": "34,301",
+    "gain": "1,655"
+   },
+   {
+    "rank": 11,
+    "repo": "pookjw/HermesEnabler",
+    "stars": "2,721",
+    "gain": "259"
+   },
+   {
+    "rank": 12,
+    "repo": "we-promise/sure",
+    "stars": "18,711",
+    "gain": "1,105"
+   },
+   {
+    "rank": 13,
+    "repo": "obsidianmd/obsidian-skills",
+    "stars": "55,601",
+    "gain": "1,722"
+   },
+   {
+    "rank": 14,
+    "repo": "dream-num/univer",
+    "stars": "32,326",
+    "gain": "975"
+   },
+   {
+    "rank": 15,
+    "repo": "kajisho5/ffmpeg-skill",
+    "stars": "13,361",
+    "gain": "2,904"
+   }
+  ],
+  "monthly": [
+   {
+    "rank": 1,
+    "repo": "Nutlope/hallmark",
+    "stars": "64,336",
+    "gain": "20,258"
+   },
+   {
+    "rank": 2,
+    "repo": "cloudflare/security-audit-skill",
+    "stars": "81,175",
+    "gain": "26,065"
+   },
+   {
+    "rank": 3,
+    "repo": "milind-soni/OpenMausBot",
+    "stars": "29,732",
+    "gain": "20,304"
+   },
+   {
+    "rank": 4,
+    "repo": "pingdotgg/t3code",
+    "stars": "86,188",
+    "gain": "51,651"
+   },
+   {
+    "rank": 5,
+    "repo": "anthropics/skills",
+    "stars": "203,234",
+    "gain": "17,538"
+   },
+   {
+    "rank": 6,
+    "repo": "thedotmack/claude-mem",
+    "stars": "121,176",
+    "gain": "14,470"
+   },
+   {
+    "rank": 7,
+    "repo": "Jakeschincariol/instagram-agent-skill",
+    "stars": "10,999",
+    "gain": "6,570"
+   },
+   {
+    "rank": 8,
+    "repo": "backnotprop/plannotator",
+    "stars": "16,050",
+    "gain": "6,094"
+   },
+   {
+    "rank": 9,
+    "repo": "Ebony-Vinyl/dsh-our-free-model",
+    "stars": "92,174",
+    "gain": "40,507"
+   },
+   {
+    "rank": 10,
+    "repo": "HKUDS/DeepTutor",
+    "stars": "64,876",
+    "gain": "12,526"
+   },
+   {
+    "rank": 11,
+    "repo": "yetone/magpie",
+    "stars": "44,347",
+    "gain": "17,361"
+   },
+   {
+    "rank": 12,
+    "repo": "pbakaus/impeccable",
+    "stars": "120,294",
+    "gain": "22,149"
+   },
+   {
+    "rank": 13,
+    "repo": "sherlock-project/sherlock",
+    "stars": "120,046",
+    "gain": "24,620"
+   },
+   {
+    "rank": 14,
+    "repo": "AgriciDaniel/claude-seo",
+    "stars": "33,956",
+    "gain": "8,860"
+   },
+   {
+    "rank": 15,
+    "repo": "google-labs-code/stitch-skills",
+    "stars": "15,253",
+    "gain": "6,043"
+   },
+   {
+    "rank": 16,
+    "repo": "heygen-com/hyperframes",
+    "stars": "94,088",
+    "gain": "17,156"
+   },
+   {
+    "rank": 17,
+    "repo": "elementalsouls/Claude-BugHunter",
+    "stars": "31,654",
+    "gain": "24,242"
+   },
+   {
+    "rank": 18,
+    "repo": "kajisho5/ffmpeg-skill",
+    "stars": "13,361",
+    "gain": "8,776"
+   },
+   {
+    "rank": 19,
+    "repo": "vercel-labs/agent-browser",
+    "stars": "54,975",
+    "gain": "9,950"
+   }
+  ],
+  "verdicts": {
+   "heygen-com/hyperframes": {
+    "v": "try",
+    "one": "HTMLで動画が作れる",
+    "what": "HTMLとCSSで場面を書くと、そのまま動画として書き出せる編集ソフトです。",
+    "why": "AIに「こういう動画を」と頼んで形にする練習に、いちばん向いています。",
+    "before": "動画の動きは、編集ソフトで一つずつ手で付けている",
+    "after": "AIに文章で頼んで、動きのある動画の試作が作れる",
+    "flow": [
+     "HTMLを書く",
+     "動画が書き出される"
+    ],
+    "fit": 95,
+    "area": "動画"
+   },
+   "pbakaus/impeccable": {
+    "v": "try",
+    "one": "AIっぽいデザインを見抜く",
+    "what": "AIが作った画面の「よくあるAIっぽさ」を規則で見つけ、直し方まで示します。",
+    "why": "AIで資料やサイトを作る人が、最初に入れておくと仕上がりが一段上がります。",
+    "before": "AIが作った画面の違和感に、自分では気づきにくい",
+    "after": "どこがAIっぽいかを指摘してもらい、直してから出せる",
+    "flow": [
+     "画面を読ませる",
+     "AIっぽい所を指摘"
+    ],
+    "fit": 90,
+    "area": "デザイン"
+   },
+   "Nutlope/hallmark": {
+    "v": "consider",
+    "one": "AI臭くないLPを作る",
+    "what": "50のテーマから選んで、AIっぽさのないページを組み立てるデザインスキルです。",
+    "why": "ページを一から作るとき、見た目の土台を借りられます。",
+    "before": "LPを作ると、どれも似た見た目になってしまう",
+    "after": "テーマを選ぶだけで、雰囲気の違う初案が出る",
+    "fit": 80,
+    "area": "サイト"
+   },
+   "kajisho5/ffmpeg-skill": {
+    "v": "consider",
+    "one": "手元で編集と自己チェック",
+    "what": "手元のFFmpegで42種類の編集を行い、書き出した結果をAIが自分で確かめます。",
+    "why": "クラウドに素材を上げずに、AIに動画の作業を任せたい人に向きます。",
+    "before": "切り出しや変換は、コマンドを調べて一つずつ打つ",
+    "after": "「ここを切って」と頼むだけで、確認まで済む",
+    "fit": 85,
+    "area": "動画"
+   },
+   "obsidianmd/obsidian-skills": {
+    "v": "consider",
+    "one": "ObsidianをAIが扱える",
+    "what": "Obsidian公式のスキルで、メモの一覧表や図のボードをAIが作れるようになります。",
+    "why": "学んだことをObsidianにためている人は、整理をAIに任せられます。",
+    "before": "メモがたまるほど、どこに何があるか分からなくなる",
+    "after": "AIが一覧や図にまとめ、つながりが見えるようになる",
+    "fit": 65,
+    "area": "ナレッジ"
+   },
+   "google-labs-code/stitch-skills": {
+    "v": "consider",
+    "one": "画面デザインをAIで量産",
+    "what": "GoogleのデザインAI「Stitch」と組み合わせて使うスキル集です。",
+    "why": "アプリやサイトの画面案を、短時間でいくつも並べて比べられます。",
+    "before": "画面の案は、一枚ずつ作って見比べている",
+    "after": "一度に何案も出して、良いものを選べる",
+    "fit": 70,
+    "area": "デザイン"
+   },
+   "GoogleChrome/modern-web-guidance-src": {
+    "v": "consider",
+    "one": "最新のWeb作法をAIに教える",
+    "what": "Chromeチームが出している、AIに最新のWeb作法を守らせるための指針です。",
+    "why": "AIにサイトを作らせると古い書き方が混ざる、という悩みに効きます。",
+    "before": "AIの書くコードに、古い書き方が混ざることがある",
+    "after": "最初から今の作法に沿ったコードが出る",
+    "fit": 60,
+    "area": "サイト"
+   },
+   "pingdotgg/t3code": {
+    "v": "consider",
+    "one": "携帯からClaude Codeを操作",
+    "what": "Claude CodeやCodexを、別のパソコンや携帯から操作するための道具です。",
+    "why": "外出先からもAIに作業を続けさせたい人に向きます。",
+    "before": "AIの作業は、パソコンの前にいないと進められない",
+    "after": "携帯から様子を見て、指示を出せる",
+    "fit": 60,
+    "area": "作業"
+   },
+   "backnotprop/plannotator": {
+    "v": "ref",
+    "one": "AIの計画にメモして直す場",
+    "what": "AIが立てた計画やコードに注釈を付けて、直してもらう場です。",
+    "why": "AIに任せる前に計画を確かめる、という習慣づくりの参考になります。",
+    "fit": 45,
+    "area": "作業"
+   },
+   "n8n-io/nod": {
+    "v": "ref",
+    "one": "自分のPCを持つ個人秘書AI",
+    "what": "請求の催促や電話の準備を、実際のサイトを操作してこなす個人向けAIです。",
+    "why": "AIに実務を任せる姿の参考になります。外部のサイトを自動で操作するので、使うなら慎重に。",
+    "fit": 40,
+    "area": "作業"
+   },
+   "meta/astryx": {
+    "v": "ref",
+    "one": "Meta製のデザインシステム",
+    "what": "AIが扱いやすいように作られた、Meta製のデザインシステムです。",
+    "why": "色や部品の決め方を学ぶ教材として読む価値があります。",
+    "fit": 45,
+    "area": "デザイン"
+   },
+   "Jakeschincariol/instagram-agent-skill": {
+    "v": "ref",
+    "one": "リールのフック26型",
+    "what": "リールの冒頭の型やキャプション、プロフィールの採点など13のスキルです。",
+    "why": "英語圏向けなので、そのまま使うより型の考え方を学ぶのに向きます。",
+    "fit": 75,
+    "area": "SNS"
+   },
+   "AgriciDaniel/claude-seo": {
+    "v": "ref",
+    "one": "SEOの監査",
+    "what": "サイトのSEOを点検するスキル集で、AI検索に引用されるための対策も含みます。",
+    "why": "自分のサイトを持っている人は、点検の観点を知る教材になります。",
+    "fit": 55,
+    "area": "サイト"
+   },
+   "alibaba/open-code-review": {
+    "v": "skip",
+    "one": "コードレビューの道具",
+    "what": "アリババ製の、コードの問題を見つけるレビュー道具です。",
+    "why": "開発チーム向けで、AIを学び始めた段階では出番が少なめです。",
+    "fit": 15
+   },
+   "mvanhorn/last30days-skill": {
+    "v": "skip",
+    "one": "SNSを横断して話題を調べる",
+    "what": "RedditやX、YouTubeを横断して、直近30日の話題を調べるスキルです。",
+    "why": "海外の話題が中心なので、日本語の情報を調べたい人には合いにくいです。",
+    "fit": 50,
+    "area": "SNS"
+   },
+   "ChromeDevTools/chrome-devtools-mcp": {
+    "v": "skip",
+    "one": "ChromeをAIから操作する",
+    "what": "Chromeの開発者ツールを、AIから使えるようにする道具です。",
+    "why": "Webを作る開発者向けで、まずはほかの道具に慣れてからで十分です。",
+    "fit": 30
+   },
+   "ag-ui-protocol/ag-ui": {
+    "v": "skip",
+    "one": "AIを画面に組み込む規格",
+    "what": "AIエージェントをアプリの画面につなぐための規格です。",
+    "why": "アプリを開発する人向けの土台で、使う側には直接の出番がありません。",
+    "fit": 15
+   },
+   "we-promise/sure": {
+    "v": "skip",
+    "one": "個人向けの家計簿アプリ",
+    "what": "個人向けの、お金を管理するアプリです。",
+    "why": "AIの学びとは直接つながりません。",
+    "fit": 5
+   },
+   "dream-num/univer": {
+    "v": "skip",
+    "one": "表計算をアプリに組み込む",
+    "what": "表計算や文書編集の機能を、自分のアプリに組み込むための部品です。",
+    "why": "開発者向けで、使う側には直接の出番がありません。",
+    "fit": 15
+   },
+   "cloudflare/security-audit-skill": {
+    "v": "skip",
+    "one": "安全面の監査を自動で行う",
+    "what": "コードの安全面を段階的に点検するスキルです。",
+    "why": "自分でアプリやサイトを公開する段階になったら入れておきたい道具です。",
+    "fit": 40,
+    "area": "サイト"
+   },
+   "milind-soni/OpenMausBot": {
+    "v": "skip",
+    "one": "仮想PCを使うボット",
+    "what": "AIが仮想のパソコンを操作するボットです。",
+    "why": "仕組みは面白いのですが、日常の作業に使うにはまだ手がかかります。",
+    "fit": 20
+   },
+   "anthropics/skills": {
+    "v": "skip",
+    "one": "公式スキル集",
+    "what": "Claudeを作っているAnthropicの公式スキル集です。",
+    "why": "Claudeを使っていれば最初から入っているものが多いので、改めて入れる必要は少なめです。",
+    "fit": 35
+   },
+   "thedotmack/claude-mem": {
+    "v": "skip",
+    "one": "会話をまたいで記憶を残す",
+    "what": "AIとの会話の内容を、次の会話にも引き継げるようにする道具です。",
+    "why": "便利ですが、記憶の中身を自分で管理できるようになってからで十分です。",
+    "fit": 40,
+    "area": "作業"
+   },
+   "HKUDS/DeepTutor": {
+    "v": "skip",
+    "one": "個人向けのAI家庭教師",
+    "what": "一人ひとりに合わせて教える、AIの家庭教師です。",
+    "why": "勉強には役立ちますが、AIを仕事に使う練習とは方向が違います。",
+    "fit": 20
+   },
+   "vercel-labs/agent-browser": {
+    "v": "skip",
+    "one": "AI向けのブラウザ操作",
+    "what": "AIがブラウザを操作するための道具です。",
+    "why": "開発者向けで、使う側はAIアプリに付いている機能で足ります。",
+    "fit": 25
+   },
+   "tradermonty/claude-trading-skills": {
+    "v": "ng",
+    "one": "株の分析スキル",
+    "what": "株式の分析や売買の判断を助けるスキル集です。",
+    "why": "お金の判断をAIに任せるのは危ないので、おすすめしません。",
+    "fit": 0
+   },
+   "Ebony-Vinyl/dsh-our-free-model": {
+    "v": "ng",
+    "one": "最新モデルを無料で使える中継",
+    "what": "登録なしで最新のAIモデルを無料で使えるとうたう道具です。",
+    "why": "運営元がはっきりせず、入力した内容がどこに渡るか分からないのでおすすめしません。",
+    "fit": 0
+   },
+   "yetone/magpie": {
+    "v": "ng",
+    "one": "AI契約を束ねて使い回す",
+    "what": "複数のAIサービスの契約を束ねて、ひとつの道具から使い回すものです。",
+    "why": "各サービスの利用規約に触れる恐れがあるので、おすすめしません。",
+    "fit": 0
+   },
+   "sherlock-project/sherlock": {
+    "v": "ng",
+    "one": "名前からSNSアカウントを探す",
+    "what": "ユーザー名から、その人のSNSアカウントを横断して探す道具です。",
+    "why": "他人の情報を集める使い方になりやすいので、おすすめしません。",
+    "fit": 0
+   },
+   "elementalsouls/Claude-BugHunter": {
+    "v": "ng",
+    "one": "攻撃側のセキュリティ診断",
+    "what": "外部から弱点を探す、攻撃側の診断スキル集です。",
+    "why": "許可のない相手に使うと問題になるので、学び始めの段階ではおすすめしません。",
+    "fit": 0
+   },
+   "pookjw/HermesEnabler": {
+    "v": "ng",
+    "one": "時計の有料文字盤を解放",
+    "what": "有料の時計の文字盤を、本来の手順を経ずに使えるようにするものです。",
+    "why": "正規の使い方ではないので、おすすめしません。",
+    "fit": 0
+   }
+  }
+ }
+]
