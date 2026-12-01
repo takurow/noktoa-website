@@ -41,7 +41,7 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;touch-
 .dice{right:10px}.dice:before{content:"🎲 "}
 .loc{left:10px}.loc:before{content:"📍 "}
 .lpin{background:none;border:0}
-.pn{position:relative;width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);display:grid;place-items:center;color:#fff;font:800 12px Outfit,sans-serif;transition:transform .2s,opacity .3s}
+.pn{position:relative;width:26px;height:26px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);display:grid;place-items:center;color:#fff;font:800 12px Outfit,sans-serif;transition:transform .2s,opacity .3s}
 .pn.dim{opacity:.18}
 .pn.shut{filter:grayscale(1)}
 .pn.hl{transform:scale(1.35);z-index:9}
@@ -114,6 +114,10 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;touch-
 .cd .ph{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#2a2622))}
 .nmc{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;color:#fff;font-size:19px;font-weight:900;line-height:1.35}
 .cd .ph img{z-index:1}
+.dt{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);margin:1px}
+.dt.hl{transform:scale(1.6)}.dt.shut{filter:grayscale(1);opacity:.6}
+.cl{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:800 12px Outfit,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.lb{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font-size:11px;font-weight:900;padding:1px 7px;border-radius:99px;background:#fff;color:#2a2622;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 </style></head>
 <body>
 <header class="cover">
@@ -147,26 +151,36 @@ let tt;const toast=s=>{let t=document.querySelector('.toast');if(!t){t=document.
 const LM=L.map('lm',{zoomControl:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LM);
 const ALL=L.latLngBounds(cards.map(ll));LM.fitBounds(ALL,{padding:[20,20]});
-const MK={},PN={};
-cards.forEach(c=>{const id=c.dataset.id,el=document.createElement('div');el.className='pn';el.style.setProperty('--c',CAT[c.dataset.c]);PN[id]=el;
-  const m=L.marker(ll(c),{icon:L.divIcon({className:'lpin',html:'',iconSize:[30,30],iconAnchor:[15,15]}),keyboard:false}).addTo(LM);m.getElement().appendChild(el);MK[id]=m;
-  m.on('click',()=>{toCard(id)})});
+const PL=L.layerGroup().addTo(LM);let HL=null;
+function ic(html,sz){return L.divIcon({className:'lpin',html:html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})}
+function drawPins(){PL.clearLayers();const z=LM.getZoom();
+  const vis=cards.filter(c=>!cat||c.dataset.c===cat);
+  const free=vis.filter(c=>!picks.includes(c.dataset.id));const groups=[];
+  free.forEach(c=>{const p=LM.latLngToContainerPoint(ll(c));const g=z<17&&groups.find(g=>g.p.distanceTo(p)<22);if(g){g.m.push(c)}else groups.push({p:p,m:[c]})});
+  groups.forEach(g=>{if(g.m.length>1){const cs=new Set(g.m.map(c=>c.dataset.c));const col=cs.size===1?CAT[g.m[0].dataset.c]:'#5a5048';
+      const mk=L.marker(ll(g.m[0]),{icon:ic('<div class="cl" style="--c:'+col+'">'+g.m.length+'</div>',26),keyboard:false}).addTo(PL);
+      mk.on('click',()=>LM.fitBounds(L.latLngBounds(g.m.map(ll)),{padding:[50,50],maxZoom:18}))}
+    else{const c=g.m[0],id=c.dataset.id,lab=(z>=17||id===HL)?'<span class="lb">'+c.dataset.name+'</span>':'';
+      const mk=L.marker(ll(c),{icon:ic('<div class="dt'+(id===HL?' hl':'')+(openNow(c)?'':' shut')+'" style="--c:'+CAT[c.dataset.c]+'"></div>'+lab,14),keyboard:false,zIndexOffset:id===HL?800:0}).addTo(PL);
+      mk.on('click',()=>toCard(id))}});
+  picks.forEach((id,i)=>{const c=C[id];if(!c)return;const mk=L.marker(ll(c),{icon:ic('<div class="pn on" style="--c:'+CAT[c.dataset.c]+'">'+(i+1)+'</div>'+(id===HL||z>=17?'<span class="lb">'+c.dataset.name+'</span>':''),26),zIndexOffset:900,keyboard:false}).addTo(PL);mk.on('click',()=>toCard(id))})}
+LM.on('zoomend',drawPins);
 const RT=L.polyline([],{color:'#ff8a4c',weight:4,dashArray:'2 9',lineCap:'round'}).addTo(LM);
 /* picks */
 function toggle(id){if(picks.includes(id)){picks=picks.filter(x=>x!==id);toast('外したよ')}else{picks.push(id);toast(C[id].dataset.name+'、行こ')}save();render()}
 function render(){
   const day=isDay();document.body.classList.toggle('day',day);
-  cards.forEach(c=>{const id=c.dataset.id,k=picks.indexOf(id),o=openNow(c),p=PN[id];
+  cards.forEach(c=>{const id=c.dataset.id,k=picks.indexOf(id),o=openNow(c);
     c.classList.toggle('on',k>=0);c.classList.toggle('shut',!o);c.querySelector('.op').textContent=o?'開いてる':'閉まってる';
     c.querySelector('.pick').textContent=k>=0?(k+1):'＋';
     c.querySelector('.wk').textContent='元町駅から'+walk(ST,ll(c))+'分';
-    p.textContent=k>=0?k+1:'';p.classList.toggle('on',k>=0);p.classList.toggle('shut',!o);p.classList.toggle('dim',!!cat&&c.dataset.c!==cat);MK[id].setZIndexOffset(k>=0?500:0)});
+});drawPins();
   RT.setLatLngs(picks.map(id=>ll(C[id])));
   $('bl').innerHTML=picks.length?picks.map((id,i)=>(i?'<span class="ar">'+walk(ll(C[picks[i-1]]),ll(C[id]))+'分</span>':'')+'<button class="it" data-go="'+id+'"><i>'+(i+1)+'</i>'+C[id].dataset.name+'</button>').join(''):'<span class="em">ふたりの今日、まだ白紙</span>';
   const go=$('go');if(picks.length){const qn=id=>encodeURIComponent(C[id].dataset.q);let u='https://www.google.com/maps/dir/?api=1&travelmode=walking';u+=picks.length===1?'&destination='+qn(picks[0]):'&origin='+qn(picks[0])+'&destination='+qn(picks[picks.length-1])+(picks.length>2?'&waypoints='+picks.slice(1,-1).map(qn).join('%7C'):'');go.href=u;go.classList.remove('off')}else{go.href='#';go.classList.add('off')}
   const n=jst(),days=Math.round((Date.UTC(2026,11,4)-Date.UTC(n.y,n.m-1,n.d))/864e5);$('count').textContent=days>0?'あと'+days+'日':days===0?'今日だよ':'また行こう';
   const night=cat==='bar'||cat==='dinner'||(!cat&&day&&jst().min>=1010);$('map').classList.toggle('night',night)}
-function hl(id){cards.forEach(c=>c.classList.toggle('hl',c.dataset.id===id));Object.entries(PN).forEach(([k,p])=>p.classList.toggle('hl',k===id))}
+function hl(id){cards.forEach(c=>c.classList.toggle('hl',c.dataset.id===id));HL=id;drawPins()}
 function toCard(id){const c=C[id];if(cat&&c.dataset.c!==cat)setCat('');const row=c.parentElement;row.scrollTo({left:c.offsetLeft-16,behavior:'smooth'});c.closest('.rw').scrollIntoView({behavior:'smooth',block:'nearest'});hl(id);LM.panTo(ll(c))}
 function setCat(k){cat=k;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));document.querySelectorAll('.rw').forEach(r=>r.classList.toggle('hide',!!k&&r.id!=='r-'+k));
   const vis=cards.filter(c=>!k||c.dataset.c===k);LM.fitBounds(L.latLngBounds(vis.map(ll)),{padding:[30,30],maxZoom:17});render()}
