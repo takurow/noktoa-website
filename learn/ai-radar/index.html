@@ -15,14 +15,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
-/* 夜を照らすレーダー。ミストの地に、点の地球儀がゆっくり回る。主役は抹茶、分野ごとに伝統色を一滴ずつ */
+/* 紙の上のレーダー。ミストの地に細い同心円を一枚。主役は抹茶、判定の色は5つだけ */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
   color-scheme:light;
   --bg:#EEF3F0; --sheet:#FFFFFF; --ink:#2F3330; --ink-2:#6E6B65; --ink-3:#AAA79F; --line:#DCE3DF;
   --matcha:#2B4421; --matcha-2:#4A6B3A; --sage:#A3B39B; --mist:#F1F5F3;
-  --c-video:#3F6A2E; --c-design:#2F4E6B; --c-sns:#B5643C; --c-site:#4F7F78; --c-know:#6A5A8C; --c-work:#B8872A; --c-none:#6E6B65;
+  --v-try:#2B4421; --v-consider:#2F4E6B; --v-ref:#3E6B64; --v-skip:#6E6B65; --v-ng:#9C5331;
   --f-en:"Montserrat",system-ui,sans-serif;
   --f-jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
   --f-min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -34,20 +34,15 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .jp{word-break:auto-phrase}
 
-/* 背景の奥行き */
-#globe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;will-change:transform}
-.orb.a{width:46vmax;height:46vmax;left:-14vmax;top:-10vmax;background:radial-gradient(circle,#CFE0C6 0%,rgba(207,224,198,0) 70%)}
-.orb.b{width:38vmax;height:38vmax;right:-12vmax;top:30vh;background:radial-gradient(circle,#C9D8E6 0%,rgba(201,216,230,0) 70%)}
-.orb.c{width:34vmax;height:34vmax;left:10vw;top:120vh;background:radial-gradient(circle,#EED9C9 0%,rgba(238,217,201,0) 70%)}
-.orb.d{width:30vmax;height:30vmax;right:4vw;top:190vh;background:radial-gradient(circle,#DCD5E8 0%,rgba(220,213,232,0) 70%)}
+/* 背景の奥行き: 表紙の右に、レーダーの同心円を一枚だけ */
+.hero>.radar{position:absolute;z-index:0;pointer-events:none;right:max(-160px,calc(50% - 760px));top:40px;width:min(760px,78vw);height:auto;color:var(--matcha-2);opacity:.16}
 main,header,footer{position:relative;z-index:1}
+.hero{position:relative;overflow-x:clip}.hero>*{position:relative;z-index:1}
 
 /* 共通の枠と余白 */
 .in-wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
 section{padding-block:clamp(72px,11vw,140px)}
-.eyebrow{font:700 13px var(--f-jp);letter-spacing:.16em;color:var(--matcha-2)}
-.h2{font:600 clamp(28px,4.4vw,44px)/1.35 var(--f-min);letter-spacing:.02em;margin:14px 0 0;text-wrap:balance}
+.h2{font:600 clamp(26px,4vw,40px)/1.45 var(--f-min);letter-spacing:.02em;margin:0;text-wrap:balance}
 .lede{color:var(--ink-2);max-width:34em;margin:18px 0 0;font-size:16px}
 
 /* ヘッダー */
@@ -60,124 +55,100 @@ section{padding-block:clamp(72px,11vw,140px)}
 /* 表紙 */
 .hero{padding-block:clamp(56px,9vw,112px) clamp(72px,9vw,112px)}
 .mast{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.wm{font:700 clamp(15px,1.6vw,18px) var(--f-en);letter-spacing:.08em;background:linear-gradient(100deg,var(--matcha) 10%,var(--c-site) 55%,var(--c-design) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{font:700 clamp(15px,1.6vw,18px) var(--f-en);letter-spacing:.08em;color:var(--matcha)}
 .issue{font:500 13px var(--f-jp);color:var(--ink-2);letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .hero h1{margin:clamp(20px,3vw,32px) 0 0;font:600 clamp(40px,7.4vw,92px)/1.28 var(--f-min);letter-spacing:.03em}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
 .hero h1 .l>span{display:inline-block}
-.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--matcha) 5%,var(--c-site) 60%,var(--c-design) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:var(--matcha)}
 .hero .catch{font:500 clamp(17px,1.9vw,20px)/1.9 var(--f-jp);margin:clamp(22px,3vw,30px) 0 0;max-width:30em;color:var(--ink)}
-.glance{margin-top:clamp(36px,5vw,56px);max-width:760px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:clamp(22px,3.4vw,36px);box-shadow:0 40px 80px -48px rgba(31,51,24,.45)}
-.glance .gt{display:flex;align-items:center;gap:12px;font:700 14px var(--f-jp);letter-spacing:.12em;color:var(--matcha)}
-.glance .gt::after{content:"";flex:1;height:1px;background:var(--line)}
-.pick{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--sheet);text-decoration:none;color:var(--ink);box-shadow:0 12px 28px -22px rgba(47,51,48,.5);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.pick:hover{transform:translateY(-3px);box-shadow:0 22px 36px -24px rgba(47,51,48,.55)}
-.pick img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
+.glance{margin-top:clamp(36px,5vw,56px);max-width:760px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3.4vw,34px);box-shadow:0 18px 40px -30px rgba(31,51,24,.35)}
+.glance .gt{font:600 20px/1.5 var(--f-min);letter-spacing:.04em;color:var(--ink);margin:0}
+.pick{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pick:first-of-type{margin-top:6px}
+.pick:hover b{color:var(--matcha);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pick img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
 .pick .pt{flex:1;min-width:0;display:grid;gap:4px;justify-items:start}
-.pick .pt .pill{font-size:11px;padding:2px 10px}
+.pick .pt .ar{font:700 12px var(--f-jp);letter-spacing:.08em;color:var(--matcha-2)}
 .pick .pt b{font:600 clamp(17px,2vw,20px)/1.45 var(--f-min);letter-spacing:.02em}
 .pick .pt small{font:500 12px var(--f-en);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill{display:inline-block;font:700 12px var(--f-jp);letter-spacing:.06em;color:#fff;padding:4px 12px;border-radius:999px;white-space:nowrap;flex:none}
 .pick .go{flex:none;color:var(--ink-3);transition:transform .4s var(--ease),color .4s}
 .pick:hover .go{transform:translateX(4px);color:var(--matcha)}
 .sum{margin:18px 2px 0;font-size:15px;line-height:1.9;color:var(--ink-2)}
-.sum b{font:600 22px/1 var(--f-en);color:var(--ink);margin:0 2px;font-variant-numeric:tabular-nums}
+.sum b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .key{margin-top:clamp(28px,4vw,40px);max-width:760px}
-.key .kt{font:700 14px var(--f-jp);letter-spacing:.12em;color:var(--ink);margin:0}
-.key ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.key li{display:flex;align-items:baseline;gap:14px;font-size:15px;line-height:1.75}
-.key li .pill{min-width:7.4em;text-align:center}
-.key .scale{display:flex;height:6px;border-radius:6px;overflow:hidden;margin-top:14px;max-width:320px}
-.key .scale span{flex:1}
+.key .kt{font:600 20px/1.5 var(--f-min);letter-spacing:.04em;color:var(--ink);margin:0}
+.key dl{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;font-size:15px;line-height:1.75}
+.key dt{font-weight:700;white-space:nowrap}
+.key dd{margin:0;color:var(--ink-2)}
 .scroll{margin-top:clamp(40px,6vw,64px);font:500 13px var(--f-jp);letter-spacing:.08em;color:var(--ink-2);display:inline-flex;align-items:center;gap:14px;text-decoration:none}
 .scroll i{display:block;width:56px;height:1px;background:var(--ink-3);position:relative;overflow:hidden}
-.scroll i::after{content:"";position:absolute;inset:0;background:var(--matcha);transform:translateX(-100%);animation:sweep 2.4s var(--ease) infinite}
-@keyframes sweep{to{transform:translateX(100%)}}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.js .hero h1 .l>span{animation:rise 1.2s var(--ease) both}
-.js .hero h1 .l:nth-child(2)>span{animation-delay:.12s}
-.js .mast,.js .hero .catch,.js .glance,.js .key,.js .scroll{animation:fade 1.1s var(--ease) both}
-.js .hero .catch{animation-delay:.35s}.js .glance{animation-delay:.5s}.js .key{animation-delay:.7s}.js .scroll{animation-delay:.9s}
+.js .hero h1 .l>span{animation:rise .9s var(--ease) both}
+.js .hero h1 .l:nth-child(2)>span{animation-delay:.08s}
 @media (max-width:560px){
+  .hero>.radar{right:-38vw;top:8px;width:96vw}
   .mast{display:grid;gap:4px}
   .pick{padding:14px;gap:12px}.pick img{width:40px;height:40px}.pick .go{display:none}
-  .key li{display:grid;gap:4px}.key li .pill{justify-self:start;min-width:0}
+  .key dl{grid-template-columns:minmax(0,1fr);gap:2px}.key dd{margin-bottom:10px}
 }
 
-/* 画面に入ったら現れる */
-.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
-.js [data-reveal].on{opacity:1;transform:none}
 
 /* 今週の答え */
-.features{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:clamp(36px,5vw,56px);perspective:1400px}
-.feature{--g1:#1F3318;--g2:#2B4421;--g3:#55784A;position:relative;border-radius:24px;padding:clamp(26px,4vw,40px);color:#F4F7F2;
-  background:linear-gradient(140deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 30px 60px -30px rgba(31,51,24,.55),0 10px 24px -12px rgba(0,0,0,.18);
-  transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s var(--ease);display:grid;gap:22px;overflow:hidden}
-.feature::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.16),transparent 45%);pointer-events:none}
-.feature.a-design{--g1:#18283A;--g2:#2F4E6B;--g3:#5B7E9E;box-shadow:0 30px 60px -30px rgba(24,40,58,.55),0 10px 24px -12px rgba(0,0,0,.18)}
-.feature.a-sns{--g1:#5A2E18;--g2:#9A5230;--g3:#C98A5E}
-.feature.a-site{--g1:#20403B;--g2:#3D6862;--g3:#78A39B}
-.feature .tag{display:flex;align-items:center;gap:10px;font:700 13px var(--f-jp);letter-spacing:.1em;color:rgba(244,247,242,.75)}
-.feature .tag b{font:700 12px var(--f-jp);letter-spacing:.1em;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;color:#fff}
-.feature .who{display:flex;align-items:center;gap:16px;transform:translateZ(40px)}
-.feature .who img{width:56px;height:56px;border-radius:14px;flex:none;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.head{display:grid;gap:12px;max-width:40em}
+.head p{margin:0;color:var(--ink-2)}
+.features{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,28px);margin-top:clamp(32px,4.5vw,48px)}
+.feature{position:relative;border-radius:10px;padding:clamp(26px,4vw,40px);color:#F4F7F2;background:var(--matcha);box-shadow:0 24px 48px -32px rgba(31,51,24,.6);display:grid;gap:22px}
+.feature .tag{font:700 13px var(--f-jp);letter-spacing:.1em;color:#C9D6C1}
+.feature .who{display:flex;align-items:center;gap:16px}
+.feature .who img{width:56px;height:56px;border-radius:10px;flex:none;object-fit:cover}
 .feature h3{margin:0;font:600 clamp(24px,3.2vw,32px)/1.4 var(--f-min);letter-spacing:.02em}
-.feature .repo{font:500 12px var(--f-en);color:rgba(244,247,242,.65);display:block;margin-top:2px}
-.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;transform:translateZ(24px)}
-.flow span{font-size:14px;line-height:1.4;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.12)}
-.flow span:last-child{background:#F4F7F2;color:var(--g2);font-weight:700}
-.flow svg{flex:none;opacity:.8}
+.feature .repo{font:500 12.5px var(--f-en);color:#C9D6C1;display:block;margin-top:2px}
 .ba{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;font-size:15.5px;line-height:1.8}
-.ba dt{font:700 12px var(--f-jp);letter-spacing:.08em;padding-top:3px;white-space:nowrap;opacity:.7}
+.ba dt{font:700 12.5px var(--f-jp);letter-spacing:.08em;padding-top:3px;white-space:nowrap;color:#C9D6C1}
 .ba dd{margin:0 0 10px}.ba dd:last-child{margin-bottom:0}
 .ba dd.after{font-weight:700}
 
 /* 事例の会話 */
-.case{display:grid;gap:12px;background:rgba(0,0,0,.16);border-radius:16px;padding:18px}
-.case .ct{font:700 13px var(--f-jp);letter-spacing:.06em;opacity:.8}
-.bubble{position:relative;justify-self:end;max-width:92%;background:#F4F7F2;color:var(--ink);padding:12px 16px;border-radius:16px 16px 4px 16px;font-size:15px;line-height:1.8}
-.bubble small{display:block;font:700 11px var(--f-jp);letter-spacing:.1em;color:var(--ink-2);margin-bottom:2px}
-.result{display:grid;gap:6px;max-width:92%;font-size:15px;line-height:1.8}
-.result small{font:700 11px var(--f-jp);letter-spacing:.1em;opacity:.7}
-.result li{list-style:none;padding-left:18px;position:relative}
-.result li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
-.result ul{margin:0;padding:0;display:grid;gap:4px}
+.case{display:grid;gap:12px;background:#22371A;border-radius:8px;padding:18px}
+.case .ct{font:700 13px var(--f-jp);letter-spacing:.06em;color:#C9D6C1}
+.bubble{justify-self:end;max-width:92%;background:#F4F7F2;color:var(--ink);padding:12px 16px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.8}
+.bubble small{display:block;font:700 11.5px var(--f-jp);letter-spacing:.1em;color:var(--ink-2);margin-bottom:2px}
+.result{margin:0;max-width:92%;font-size:15px;line-height:1.85}
+.result small{display:block;font:700 11.5px var(--f-jp);letter-spacing:.1em;color:#C9D6C1;margin-bottom:2px}
 
 /* 選ぶボタン */
 .choose{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.choose button{font:700 14px var(--f-jp);padding:12px 24px;border-radius:999px;cursor:pointer;border:1px solid var(--ink-3);background:transparent;color:var(--ink);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
-.choose button:hover{transform:translateY(-2px)}
+.choose button{font:700 14px var(--f-jp);padding:11px 22px;border-radius:8px;cursor:pointer;border:1px solid var(--ink-2);background:transparent;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
 .choose button[data-c="yes"]{background:var(--matcha);border-color:var(--matcha);color:#F4F7F2}
-.choose button[data-c="yes"][aria-pressed="true"]{box-shadow:0 0 0 4px rgba(43,68,33,.18)}
-.choose button[data-c="no"][aria-pressed="true"]{background:var(--ink-3);border-color:var(--ink-3);color:#fff}
-.feature .choose button[data-c="yes"]{background:#F4F7F2;color:var(--g2);border-color:#F4F7F2}
+.choose button[data-c="yes"][aria-pressed="true"]::before{content:"✓ "}
+.choose button[data-c="no"][aria-pressed="true"]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.feature .choose button[data-c="yes"]{background:#F4F7F2;color:var(--matcha);border-color:#F4F7F2}
 .feature .choose button[data-c="no"]{border-color:rgba(244,247,242,.45);color:#F4F7F2}
 .feature .choose button[data-c="no"][aria-pressed="true"]{background:rgba(244,247,242,.3)}
 .ask{display:grid;gap:8px}
 .ask .msg{font-size:14px;line-height:1.75;color:var(--ink-2)}
 .ask .msg b{color:var(--ink)}
-.feature .ask .msg{color:rgba(244,247,242,.8)} .feature .ask .msg b{color:#fff}
+.feature .ask .msg{color:#DCE5D7} .feature .ask .msg b{color:#fff}
 .ask textarea{width:100%;min-height:130px;font:13.5px/1.75 var(--f-jp);color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
-.ask .again{justify-self:start;font:600 12px var(--f-jp);background:none;border:0;padding:0;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-button:focus-visible,select:focus-visible{outline:2px solid var(--c-design);outline-offset:3px}
+.ask .again{justify-self:start;font:600 12.5px var(--f-jp);background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--v-consider);outline-offset:3px}
+::selection{background:#CFE0C6;color:var(--ink)}
 
 /* 注目の使いどころ */
-.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,24px);margin-top:clamp(36px,5vw,56px)}
-.ccard{--a:var(--c-none);background:var(--sheet);border-radius:20px;padding:26px;display:grid;gap:16px;align-content:start;box-shadow:0 20px 40px -28px rgba(47,51,48,.35);transition:transform .5s var(--ease),box-shadow .5s var(--ease);position:relative;overflow:hidden}
-.ccard:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(47,51,48,.45)}
-.ccard::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--a),transparent 70%);opacity:.14}
-.ccard .who{display:flex;align-items:center;gap:12px}
-.ccard .who img{width:40px;height:40px;border-radius:10px;object-fit:cover}
-.ccard h3{margin:0;font:600 18px/1.5 var(--f-min)}
-.ccard .area{display:inline-block;font:700 12px var(--f-jp);color:#fff;background:var(--a);padding:2px 10px;border-radius:999px;letter-spacing:.06em}
+.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,22px);margin-top:clamp(32px,4.5vw,48px)}
+.ccard{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,30px);display:grid;gap:16px;align-content:start}
+.ccard .who{display:flex;align-items:center;gap:14px}
+.ccard .who img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.ccard .ar{font:700 12px var(--f-jp);letter-spacing:.08em;color:var(--matcha-2)}
+.ccard h3{margin:0;font:600 19px/1.5 var(--f-min)}
+.ccard .why{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.85}
 .ccard .case{background:var(--mist);color:var(--ink)}
-.ccard .bubble{background:var(--a);color:#fff}
-.ccard .bubble small{color:rgba(255,255,255,.8)}
-.ccard .result li::before{background:var(--a);opacity:.9}
+.ccard .case .ct,.ccard .result small{color:var(--ink-2)}
+.ccard .bubble{background:var(--sheet);border:1px solid var(--line)}
 
 /* 内訳 */
-.mix .bar{display:flex;height:14px;gap:3px;margin-top:28px;border-radius:999px;overflow:hidden}
+.mix .bar{display:flex;height:12px;gap:3px;margin-top:24px;border-radius:3px;overflow:hidden}
 .mix .bar span{display:block;height:100%;transform-origin:left;transition:transform 1.4s var(--ease);transition-delay:var(--d,0s)}
 .js .mix .bar span{transform:scaleX(0)}
 .js .mix.on .bar span{transform:none}
@@ -185,13 +156,15 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--c-design);outl
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .legend b{font:600 15px var(--f-en);color:var(--ink);font-variant-numeric:tabular-nums}
-.c-try{background:var(--matcha)} .c-consider{background:var(--c-design)} .c-ref{background:var(--c-site)} .c-skip{background:var(--ink-3)} .c-ng{background:var(--c-sns)}
+.c-try{background:var(--v-try)} .c-consider{background:var(--v-consider)} .c-ref{background:var(--v-ref)} .c-skip{background:var(--v-skip)} .c-ng{background:var(--v-ng)}
+.t-try{color:var(--v-try)} .t-consider{color:var(--v-consider)} .t-ref{color:var(--v-ref)} .t-skip{color:var(--v-skip)} .t-ng{color:var(--v-ng)}
 
 /* ランキング */
 .switch{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,rgba(238,243,240,0));padding-block:14px 18px;margin-top:clamp(28px,4vw,44px)}
-.modes{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--sheet);border-radius:16px;padding:5px;box-shadow:0 10px 30px -20px rgba(47,51,48,.4);max-width:100%}
-.modes button{font:700 15px var(--f-jp);background:none;border:0;padding:10px clamp(14px,3vw,26px);border-radius:12px;color:var(--ink-2);cursor:pointer;text-align:left;transition:background .4s var(--ease),color .4s}
-.modes button small{display:block;font:500 12.5px var(--f-jp);opacity:.8}
+.modes{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:4px;max-width:100%}
+.modes button{font:700 15px var(--f-jp);background:none;border:0;padding:10px clamp(14px,3vw,26px);border-radius:7px;color:var(--ink-2);cursor:pointer;text-align:left;transition:background .4s var(--ease),color .4s}
+.modes button small{display:block;font:500 12.5px var(--f-jp)}
+.modes button[aria-pressed="false"] small{color:var(--ink-2)}
 .modes button[aria-pressed="true"]{background:var(--matcha);color:#F4F7F2}
 .subbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .periods{display:flex;gap:22px}
@@ -199,55 +172,49 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--c-design);outl
 .periods button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--matcha)}
 .mine{font-size:14px;color:var(--ink-2)}
 .mine b{font:600 15px var(--f-en);color:var(--matcha)}
-.board{display:grid;gap:14px;margin-top:10px}
-.row{--a:var(--c-none);display:grid;grid-template-columns:64px 52px minmax(0,1fr) auto;gap:8px 18px;padding:24px clamp(18px,3vw,30px);background:var(--sheet);border-radius:20px;box-shadow:0 14px 34px -28px rgba(47,51,48,.45);position:relative;overflow:hidden}
-.row .n{font:600 34px/1 var(--f-en);color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:-.02em;padding-top:4px}
-.row.top .n{color:var(--ink)}
-.row .av{width:52px;height:52px;border-radius:14px;object-fit:cover;background:var(--line)}
+.board{display:grid;margin-top:10px;border-top:1px solid var(--line)}
+.row{display:block;border-bottom:1px solid var(--line)}
+.row>summary{list-style:none;display:grid;grid-template-columns:52px 44px minmax(0,1fr) 10em;gap:6px 18px;align-items:start;padding:20px 4px;cursor:pointer}
+.row>summary::-webkit-details-marker{display:none}
+.row>summary:hover .one{color:var(--matcha)}
+.row .n{font:600 26px/1 var(--f-en);color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:-.02em;padding-top:6px}
+.row.hi .n{color:var(--ink)}
+.row .av{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--line)}
 .row .t{display:grid;min-width:0;gap:3px}
 .row .one{font:600 18px/1.5 var(--f-min);letter-spacing:.02em}
-.row .area{display:inline-block;font:700 11.5px var(--f-jp);color:#fff;background:var(--a);padding:1px 9px;border-radius:999px;margin-left:8px;vertical-align:3px;letter-spacing:.06em}
-.row .meta{font:500 13px var(--f-en);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.gain{height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
-.gain span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--a),color-mix(in srgb,var(--a) 50%,#fff));transform-origin:left;transition:transform 1.4s var(--ease) .2s}
+.row .meta{font:500 13px var(--f-jp);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.gain{height:3px;background:var(--line);margin-top:8px;overflow:hidden;max-width:420px}
+.gain span{display:block;height:100%;background:var(--sage);transform-origin:left;transition:transform 1.2s var(--ease) .1s}
+.row.is-try .gain span{background:var(--matcha)}
 .js .row:not(.on) .gain span{transform:scaleX(0)}
-.k{font:700 13.5px var(--f-jp);white-space:nowrap;text-align:right;padding-top:6px;letter-spacing:.06em}
-.k i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
-.k.v-try{color:var(--matcha)} .k.v-consider{color:var(--c-design)} .k.v-ref{color:var(--c-site)} .k.v-skip{color:var(--ink-2)} .k.v-ng{color:var(--c-sns)}
-.row .body{grid-column:1 / -1;display:grid;gap:14px;margin-top:8px;min-width:0}
-.row .body p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.9}
-.row .ba{font-size:15.5px}
-.row .ba dt{color:var(--ink-2);opacity:1}
-.row.is-try{background:linear-gradient(140deg,#1F3318,#2B4421 60%,#4A6B3A);color:#F4F7F2}
-.row.is-try .n{color:var(--sage)} .row.is-try .meta,.row.is-try .body p,.row.is-try .ba dt,.row.is-try .ask .msg{color:rgba(244,247,242,.75)}
-.row.is-try .k{color:#F4F7F2} .row.is-try .gain{background:rgba(255,255,255,.18)} .row.is-try .gain span{background:#F4F7F2}
-.row.is-try .choose button[data-c="yes"]{background:#F4F7F2;color:var(--matcha);border-color:#F4F7F2}
-.row.is-try .choose button[data-c="no"]{border-color:rgba(244,247,242,.45);color:#F4F7F2}
-.row.is-try .ask .msg b{color:#fff}
-.empty{padding:32px;color:var(--ink-2);background:var(--sheet);border-radius:20px;margin:0}
+.k{font:700 14px var(--f-jp);white-space:nowrap;text-align:right;padding-top:6px;letter-spacing:.04em}
+.k::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--ease)}
+.row[open] .k::after{transform:translateY(0) rotate(225deg)}
+.row .body{display:grid;gap:14px;padding:0 4px 24px calc(52px + 44px + 36px);min-width:0}
+.row .body p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.9;max-width:40em}
+.row .ba dt{color:var(--ink-2)}
+.empty{padding:28px 4px;color:var(--ink-2);margin:0}
 
 footer{padding-block:clamp(56px,8vw,96px);color:var(--ink-2);font-size:14px;line-height:1.9}
-footer .in-wrap{display:grid;gap:18px}
+footer .in-wrap{display:grid;gap:12px}
+footer p{margin:0;max-width:44em}
 footer .brand{font-size:13px}
 
 @media (max-width:640px){
-  .row{grid-template-columns:38px 42px minmax(0,1fr);gap:6px 12px;padding:20px 16px}
-  .row .n{font-size:24px}.row .av{width:42px;height:42px;border-radius:12px}
+  .row>summary{grid-template-columns:30px 36px minmax(0,1fr);gap:4px 12px;padding:18px 0}
+  .row .n{font-size:19px}.row .av{width:36px;height:36px}
   .row .k{grid-column:3;grid-row:2;text-align:left;padding-top:0}
-  .row .body{grid-column:1 / -1}
+  .row .body{padding:0 0 22px}
   .row .one{font-size:17px}
   .modes{display:grid;width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-reveal]{opacity:1;transform:none}
   .js .mix .bar span,.js .row:not(.on) .gain span{transform:none}
 }
 </style>
 </head>
 <body>
-<canvas id="globe" aria-hidden="true"></canvas>
-<div class="orb a" data-depth=".12"></div><div class="orb b" data-depth=".22"></div><div class="orb c" data-depth=".32"></div><div class="orb d" data-depth=".42"></div>
 
 <header class="in-wrap top">
   <a class="brand" href="/">NOKTOA</a><span class="sub">AI Tool Radar</span>
@@ -256,49 +223,45 @@ footer .brand{font-size:13px}
 
 <main lang="ja">
   <section class="hero in-wrap">
+    <svg class="radar" viewBox="0 0 760 760" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="380" cy="380" r="370" stroke-width="1"/><circle cx="380" cy="380" r="280" stroke-width="1"/><circle cx="380" cy="380" r="190" stroke-width="1"/><circle cx="380" cy="380" r="100" stroke-width="1"/><path d="M380 10v740M10 380h740" stroke-width=".6" stroke-dasharray="2 6"/><circle cx="512" cy="248" r="5" fill="currentColor" stroke="none"/><circle cx="300" cy="190" r="3.5" fill="currentColor" stroke="none"/></svg>
     <div class="mast"><span class="wm">AI Tool Radar</span><span class="issue" id="issue"></span></div>
     <h1 class="jp"><span class="l"><span>AIの道具を、</span></span><span class="l"><span><em>毎週、見極める。</em></span></span></h1>
     <p class="catch jp" id="headline">読み込んでいます。</p>
     <div class="glance">
-      <div class="gt">今週の答え</div>
+      <h2 class="gt jp">今週の答え</h2>
       <div id="glance"></div>
       <p class="sum jp" id="sum"></p>
     </div>
     <div class="key">
-      <p class="kt">判定の見方</p>
-      <ol>
-        <li><span class="pill c-try">試す</span><span class="jp">いますぐ使ってみてほしい道具です。</span></li>
-        <li><span class="pill c-consider">注目</span><span class="jp">目的が合う人には、よく効きます。</span></li>
-        <li><span class="pill c-ref">参考</span><span class="jp">使わなくても、考え方が役に立ちます。</span></li>
-        <li><span class="pill c-skip">様子見</span><span class="jp">今は、手元の道具で足りています。</span></li>
-        <li><span class="pill c-ng">おすすめしない</span><span class="jp">安全や規約の面で、勧めません。</span></li>
-      </ol>
+      <h2 class="kt jp">判定の見方</h2>
+      <dl>
+        <dt class="t-try">試す</dt><dd class="jp">今週いちばん勧めたい道具です。まず一度、触ってみてください。</dd>
+        <dt class="t-consider">注目</dt><dd class="jp">目的が合えば効きます。</dd>
+        <dt class="t-ref">参考</dt><dd class="jp">使わなくても、作りの考え方は盗めます。</dd>
+        <dt class="t-skip">様子見</dt><dd class="jp">手元の道具で足りているので、今は追わなくて大丈夫です。</dd>
+        <dt class="t-ng">おすすめしない</dt><dd class="jp">安全や規約に不安があります。</dd>
+      </dl>
     </div>
-    <a class="scroll" href="#answer">下へ進むと、使い方の例があります<i></i></a>
+    <a class="scroll" href="#answer">頼み方の例は、この下にあります<i></i></a>
   </section>
 
   <section class="in-wrap" id="answer" hidden>
-    <div class="eyebrow" data-reveal>今週の答え</div>
-    <h2 class="h2 jp" data-reveal style="--d:.08s">今週、まず試してほしい道具。</h2>
-    <p class="lede jp" data-reveal style="--d:.16s">こう頼むと、こうなる。使い始めの一場面を添えました。</p>
+    <div class="head"><h2 class="h2 jp" id="answer-h"></h2><p class="jp">どちらも、最初にAIへ送る一文と、返ってくるものを書いておきました。</p></div>
     <div class="features" id="features"></div>
   </section>
 
   <section class="in-wrap" id="cases-sec" hidden>
-    <div class="eyebrow" data-reveal>使いどころ</div>
-    <h2 class="h2 jp" data-reveal style="--d:.08s">目的が合えば、すぐ効く道具。</h2>
-    <p class="lede jp" data-reveal style="--d:.16s">注目の道具を、実際の頼み方と一緒に並べました。</p>
+    <div class="head"><h2 class="h2 jp" id="cases-h"></h2></div>
     <div class="cases" id="cases"></div>
   </section>
 
-  <section class="in-wrap mix" id="mix" data-reveal></section>
+  <section class="in-wrap mix" id="mix"></section>
 
   <section class="in-wrap" id="ranking">
-    <div class="eyebrow" data-reveal>ランキング</div>
-    <h2 class="h2 jp" data-reveal style="--d:.08s">伸びている順と、現場で効く順。</h2>
+    <div class="head"><h2 class="h2 jp">ほかの道具も、全部ここに並べました。</h2><p class="jp">名前を押すと、何ができて、なぜその判定なのかが開きます。</p></div>
     <div class="switch">
       <div class="modes" role="group" aria-label="ランキングの種類">
-        <button type="button" data-m="all" aria-pressed="true">総合<small>GitHubで伸びている順</small></button>
+        <button type="button" data-m="all" aria-pressed="true">総合<small>よく保存された順</small></button>
         <button type="button" data-m="fit" aria-pressed="false">現場向け<small>映像やSNS、デザインに効く順</small></button>
       </div>
       <div class="subbar">
@@ -316,7 +279,9 @@ footer .brand{font-size:13px}
 <footer>
   <div class="in-wrap">
     <a class="brand" href="/">NOKTOA</a>
-    <p class="jp" style="margin:0;max-width:46em">判定と「導入後」、使い方の例は、公開されている説明をもとにしたNOKTOAの見立てです。使う前に、それぞれの利用条件を確かめてください。「実装する」を押すと、Claude Codeへの依頼文がコピーされます。選択はこの端末の中にだけ残ります。毎週月曜に更新します。</p>
+    <p class="jp">毎週月曜の朝に更新します。</p>
+    <p class="jp">判定は、公開されている説明を読んだうえでのNOKTOAの見立てです。手元でまだ試していない道具もあるので、使う前に利用条件を確かめてください。</p>
+    <p class="jp">「入れてみる」で選んだ結果は、この端末の中にだけ残ります。</p>
   </div>
 </footer>
 
@@ -326,19 +291,16 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const num = s => +String(s).replace(/,/g, "") || 0;
 const LABEL = {try:"試す",consider:"注目",ref:"参考",skip:"様子見",ng:"おすすめしない"};
 const ORDER = ["try","consider","ref","skip","ng"];
-const AREA = {"動画":"video","デザイン":"design","SNS":"sns","サイト":"site","ナレッジ":"know","作業":"work"};
-const aVar = x => `var(--c-${AREA[x.area] || "none"})`;
 const KEY = "ai-radar-choices";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let reports = [], wi = 0, mode = "all", period = "weekly", choices = {}, copied = {};
 try { choices = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { choices = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(choices)); } catch (e) {} };
 const img = repo => `img/${esc(repo.split("/")[0])}.png`;
-const arrow = `<svg width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h17M13 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
-const ba = x => x.before && x.after ? `<dl class="ba jp"><dt>いま</dt><dd>${esc(x.before)}</dd><dt>導入後</dt><dd class="after">${esc(x.after)}</dd></dl>` : "";
-const caseHtml = x => x.case ? `<div class="case jp"><span class="ct">使い方の例　${esc(x.case.title)}</span>
+const ba = x => x.v === "try" && x.before && x.after ? `<dl class="ba jp"><dt>いま</dt><dd>${esc(x.before)}</dd><dt>導入後</dt><dd class="after">${esc(x.after)}</dd></dl>` : "";
+const caseHtml = x => x.case ? `<div class="case jp"><span class="ct">${esc(x.case.title)}</span>
   <div class="bubble"><small>こう頼む</small>${esc(x.case.ask)}</div>
-  <div class="result"><small>こうなる</small><ul>${x.case.result.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div></div>` : "";
+  <p class="result"><small>返ってくるもの</small>${esc([].concat(x.case.result).join(""))}</p></div>` : "";
 const prompt = x => `GitHubで公開されている「${x.repo}」を、私の環境に導入してください。
 https://github.com/${x.repo}
 
@@ -349,13 +311,14 @@ https://github.com/${x.repo}
 4. 使い始めの一歩を一つだけ教える`;
 async function copyAsk(x){ try { await navigator.clipboard.writeText(prompt(x)); copied[x.repo] = "ok"; } catch (e) { copied[x.repo] = "manual"; } }
 const chooser = x => {
+  if (x.v !== "try" && x.v !== "consider") return "";
   const c = choices[x.repo];
   return `<div class="choose" data-repo="${esc(x.repo)}">
-    <button type="button" data-c="yes" aria-pressed="${c === "yes"}">実装する</button>
-    <button type="button" data-c="no" aria-pressed="${c === "no"}">しない</button></div>
+    <button type="button" data-c="yes" aria-pressed="${c === "yes"}">入れてみる</button>
+    <button type="button" data-c="no" aria-pressed="${c === "no"}">見送る</button></div>
     ${c === "yes" ? `<div class="ask">${copied[x.repo] === "manual"
       ? `<span class="msg jp">下の依頼文を選んでコピーし、<b>Claude Code</b>に貼り付けて送ってください。</span><textarea readonly aria-label="Claude Codeへの依頼文">${esc(prompt(x))}</textarea>`
-      : `<span class="msg jp">Claude Codeへの依頼文をコピーしました。<b>貼り付けて送ると、導入が始まります。</b>入れる前に、何を入れるか説明があります。</span>`}
+      : `<span class="msg jp">Claude Codeへの依頼文をコピーしました。<b>貼り付けて送ると、導入が始まります。</b>入れる前に、何を入れるか説明があります。Claude Codeを使っていなければ、この依頼文を詳しい人に渡すだけでも進められます。</span>`}
       <button type="button" class="again" data-copy="${esc(x.repo)}">依頼文をもう一度コピー</button></div>` : ""}`;
 };
 
@@ -381,21 +344,19 @@ function renderTop(){
   $("issue").textContent = `${+yy}年${+mm}月${+dd}日号`;
   const picks = uniq(r, "try"), cons = uniq(r, "consider");
   const total = new Set([...(r.weekly || []), ...(r.monthly || [])].map(x => x.repo)).size;
-  $("glance").innerHTML = picks.map((x, i) => `<a class="pick" href="#pick-${i + 1}"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><span class="pt"><span class="pill" style="background:${aVar(x)}">${esc(x.area || "試す")}</span><b class="jp">${esc(x.one)}</b><small>${esc(x.repo)}</small></span><svg class="go" width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h17M13 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`).join("");
-  const c = n => `<b data-count="${n}">${reduce ? n : 0}</b>`;
-  $("sum").innerHTML = `GitHubで伸びている${c(total)}件を見て、${c(picks.length)}件を「試す」、${c(cons.length)}件を「注目」にしました。`;
-  countUp();
+  $("glance").innerHTML = picks.map((x, i) => `<a class="pick" href="#pick-${i + 1}"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><span class="pt">${x.area ? `<span class="ar">${esc(x.area)}</span>` : ""}<b class="jp">${esc(x.one)}</b><small>${esc(x.repo)}</small></span><svg class="go" width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h17M13 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`).join("");
+  $("sum").innerHTML = `今週はGitHubでよく保存された<b>${total}</b>件に目を通し、<b>${picks.length}</b>件を「試す」、<b>${cons.length}</b>件を「注目」にしました。GitHubは、世界中の作り手が道具を公開している場所です。`;
   $("answer").hidden = !picks.length;
-  $("features").innerHTML = picks.map((x, i) => `<article class="feature a-${AREA[x.area] || "video"}" id="pick-${i + 1}" data-reveal style="--d:${.1 + i * .12}s">
-    <div class="tag">おすすめ ${i + 1}<b>${esc(x.area || "")}</b></div>
+  $("answer-h").textContent = picks.length === 1 ? "今週は、この1つから始めてください。" : `今週は、この${picks.length}つから始めてください。`;
+  $("features").innerHTML = picks.map((x, i) => `<article class="feature" id="pick-${i + 1}">
+    <div class="tag">おすすめ ${i + 1}${x.area ? `　${esc(x.area)}` : ""}</div>
     <div class="who"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><div><h3 class="jp">${esc(x.one)}</h3><span class="repo">${esc(x.repo)}</span></div></div>
-    ${x.flow ? `<div class="flow">${x.flow.map(s => `<span>${esc(s)}</span>`).join(arrow)}</div>` : ""}
     ${ba(x)}${caseHtml(x)}${chooser(x)}</article>`).join("");
   $("cases-sec").hidden = !cons.length;
-  $("cases").innerHTML = cons.map((x, i) => `<article class="ccard" data-reveal style="--a:${aVar(x)};--d:${(i % 3) * .1}s">
-    <div class="who"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><div><span class="area">${esc(x.area || "注目")}</span><h3 class="jp">${esc(x.one)}</h3></div></div>
-    ${ba(x)}${caseHtml(x)}${chooser(x)}</article>`).join("");
-  tilt();
+  $("cases-h").textContent = `目的が合う人には、この${cons.length}つも効きます。`;
+  $("cases").innerHTML = cons.map(x => `<article class="ccard">
+    <div class="who"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><div>${x.area ? `<span class="ar">${esc(x.area)}</span>` : ""}<h3 class="jp">${esc(x.one)}</h3></div></div>
+    <p class="why jp">${esc(x.why)}</p>${caseHtml(x)}${chooser(x)}</article>`).join("");
 }
 function renderRank(){
   const r = reports[wi];
@@ -403,52 +364,38 @@ function renderRank(){
   document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === period));
   $("periods").hidden = mode === "fit";
   const list = rowsFor(r);
-  const cnt = k => list.filter(x => x.v === k).length;
-  const label = mode === "fit" ? "現場向け" : (period === "weekly" ? "今週" : "今月");
-  $("mix").innerHTML = `<div class="eyebrow">内訳</div><h2 class="h2 jp">${label}の${list.length}件を、こう見ました。</h2>
+  const seen = [...new Set([...(r.weekly || []), ...(r.monthly || [])].map(x => x.repo))].map(k => (r.verdicts[k] || {v:"ref"}).v);
+  const cnt = k => seen.filter(v => v === k).length;
+  $("mix").innerHTML = `<h2 class="h2 jp">今週目を通した${seen.length}件は、こう分かれました。</h2>
     <div class="bar" role="img" aria-label="${ORDER.filter(cnt).map(k => LABEL[k] + cnt(k) + "件").join("、")}">${ORDER.filter(cnt).map((k, i) => `<span class="c-${k}" style="flex:${cnt(k)};--d:${i * .12}s"></span>`).join("")}</div>
     <div class="legend">${ORDER.filter(cnt).map(k => `<span><i class="c-${k}"></i>${LABEL[k]}<b>${cnt(k)}</b></span>`).join("")}</div>`;
+  mixObserve();
   const yes = Object.values(choices).filter(c => c === "yes").length;
-  $("mine").innerHTML = yes ? `実装すると決めた道具 <b>${yes}</b>` : "";
+  $("mine").innerHTML = yes ? `入れてみると決めた道具 <b>${yes}</b>` : "";
   const maxGain = Math.max(1, ...list.map(x => num(x.gain)));
-  const unit = mode === "fit" ? "" : (period === "weekly" ? "今週 " : "今月 ");
-  $("board").innerHTML = list.length ? list.map((x, i) => `<article class="row${x.v === "try" ? " is-try" : ""}${x.rank <= 3 ? " top" : ""}" data-reveal style="--a:${aVar(x)};--d:${Math.min(i, 4) * .06}s">
-      <span class="n">${String(x.rank).padStart(2, "0")}</span>
+  const unit = mode === "fit" ? "保存" : (period === "weekly" ? "今週の保存" : "今月の保存");
+  $("board").innerHTML = list.length ? list.map(x => `<details class="row${x.v === "try" ? " is-try" : ""}${x.rank <= 3 ? " hi" : ""}"${x.v === "try" ? " open" : ""}>
+      <summary><span class="n">${String(x.rank).padStart(2, "0")}</span>
       <img class="av" src="${img(x.repo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-      <span class="t"><span class="one jp">${esc(x.one)}${x.area ? `<span class="area">${esc(x.area)}</span>` : ""}</span>
-        <span class="meta">${esc(x.repo)}　${unit}+${esc(x.gain)}</span>
+      <span class="t"><span class="one jp">${esc(x.one)}</span>
+        <span class="meta">${x.area ? esc(x.area) + "　" : ""}${esc(x.repo)}　${unit} ${esc(x.gain)}人</span>
         <span class="gain"><span style="width:${(num(x.gain) / maxGain * 100).toFixed(1)}%"></span></span></span>
-      <span class="k v-${x.v}"><i class="c-${x.v}"></i>${LABEL[x.v]}</span>
+      <span class="k t-${x.v}">${LABEL[x.v]}</span></summary>
       <div class="body">${ba(x)}<p class="jp">${esc(x.what)}${esc(x.why)}</p>${chooser(x)}</div>
-    </article>`).join("") : `<p class="empty">この期間に表示できる道具はありません。</p>`;
+    </details>`).join("") : `<p class="empty">この期間に表示できる道具はありません。</p>`;
   observe();
 }
 const renderAll = () => { renderTop(); renderRank(); observe(); };
 
-/* 画面に入ったら現れる */
+/* ランキングの伸びの棒と内訳の帯だけ、画面に入ったときに伸ばす */
 let io;
 function observe(){
-  if (reduce || !("IntersectionObserver" in window)) { document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("on")); return; }
+  const els = document.querySelectorAll(".row:not(.on),.mix:not(.on)");
+  if (reduce || !("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("on")); return; }
   io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
-  document.querySelectorAll("[data-reveal]:not(.on)").forEach(el => io.observe(el));
+  els.forEach(el => io.observe(el));
 }
-function countUp(){
-  document.querySelectorAll("[data-count]").forEach(el => {
-    const to = +el.dataset.count; if (reduce) { el.textContent = to; return; }
-    const t0 = performance.now() + 700;
-    const step = t => { const p = Math.min(1, Math.max(0, (t - t0) / 1200)); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-}
-/* カードの傾き */
-function tilt(){
-  if (reduce || matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll(".feature").forEach(el => {
-    el.onpointermove = e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.transform = `rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg) translateY(-4px)`; el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%"); };
-    el.onpointerleave = () => { el.style.transform = ""; };
-  });
-}
+const mixObserve = () => { $("mix").classList.remove("on"); observe(); };
 
 document.addEventListener("click", e => {
   const find = repo => ({repo, ...(reports[wi].verdicts[repo] || {})});
@@ -461,77 +408,19 @@ document.addEventListener("click", e => {
     choices[repo] = choices[repo] === c.dataset.c ? undefined : c.dataset.c;
     if (!choices[repo]) delete choices[repo];
     save();
-    const keep = () => { renderAll(); document.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("on")); };
+    const open = [...document.querySelectorAll("details.row[open] .choose")].map(el => el.dataset.repo);
+    const keep = () => { renderAll(); document.querySelectorAll(".row,.mix").forEach(el => el.classList.add("on")); document.querySelectorAll("details.row .choose").forEach(el => { if (open.includes(el.dataset.repo)) el.closest("details").open = true; }); };
     if (choices[repo] === "yes") copyAsk(find(repo)).then(keep); else keep();
   }
 });
 
-fetch("reports.json").then(r => r.json()).then(d => {
+fetch("reports.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   reports = d.sort((a, b) => b.date.localeCompare(a.date));
   $("week").innerHTML = reports.map((w, i) => `<option value="${i}">${esc(w.date.replaceAll("-", "."))}</option>`).join("");
   $("week").onchange = e => { wi = +e.target.value; renderAll(); };
   renderAll();
 }).catch(() => { $("headline").textContent = "データを読み込めませんでした。開き直してください。"; });
 
-/* 背景: 点の地球儀がゆっくり回り、スクロールで奥へ沈む。光の玉は深さごとに違う速さで動く */
-(() => {
-  const cv = $("globe"), ctx = cv.getContext("2d");
-  const orbs = [...document.querySelectorAll(".orb")];
-  const N = 900, pts = [];
-  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996; pts.push([Math.cos(th) * r, y, Math.sin(th) * r]); }
-  const cols = ["63,106,46", "47,78,107", "79,127,120", "181,100,60"];
-  let w, h, dpr, rot = 0, raf, sy = 0;
-  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    const mobile = w < 720;
-    const R = (mobile ? w * .24 : Math.min(w, h) * .40) * (1 + Math.min(sy / h, 2) * .22);
-    const cx = mobile ? w * .94 : Math.max(w * .78, w - Math.min(w, h) * .34), cy = (mobile ? h * .16 : h * .42) - sy * .16;
-    const fade = Math.max(.3, 1 - sy / (h * 2.4));
-    // 球の後ろのやわらかい光
-    const g = ctx.createRadialGradient(cx - R * .25, cy - R * .3, R * .1, cx, cy, R * 1.25);
-    g.addColorStop(0, `rgba(196,214,186,${(.55 * fade).toFixed(3)})`); g.addColorStop(.6, `rgba(201,216,230,${(.22 * fade).toFixed(3)})`); g.addColorStop(1, "rgba(238,243,240,0)");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, 6.283); ctx.fill();
-    const tilt = .38, ct = Math.cos(tilt), st = Math.sin(tilt), cr = Math.cos(rot), sr = Math.sin(rot);
-    const sweep = (rot * 2.2) % (Math.PI * 2);
-    const draw2 = [];
-    for (let i = 0; i < N; i++) {
-      const [x, y, z] = pts[i];
-      const x1 = x * cr - z * sr, z1 = x * sr + z * cr;
-      const y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-      const persp = 1.25 / (1.9 - z2 * .55);
-      const px = cx + x1 * R * persp, py = cy + y2 * R * persp;
-      if (py < -20 || py > h + 20) continue;
-      const lon = Math.atan2(z1, x1) + Math.PI;
-      let d = Math.abs(lon - sweep); d = Math.min(d, Math.PI * 2 - d);
-      const hot = Math.max(0, 1 - d / .45) * (z2 > -.2 ? 1 : .3);
-      const depth = (z2 + 1) / 2, light = Math.max(0, (-x1 * .5 - y2 * .5 + z2) / 1.6);
-      draw2.push([z2, px, py, depth, hot, light, i]);
-    }
-    draw2.sort((a, b) => a[0] - b[0]);
-    for (const [, px, py, depth, hot, light, i] of draw2) {
-      const a = (.16 + depth * .5 + light * .2 + hot * .5) * fade;
-      const s = .6 + depth * 1.9 + hot * 1.8;
-      const base = depth > .55 ? "43,68,33" : "122,150,110";
-      ctx.fillStyle = `rgba(${hot > .3 ? cols[i % 4] : base},${Math.min(1, a).toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(px, py, s, 0, 6.283); ctx.fill();
-    }
-    ctx.strokeStyle = `rgba(63,106,46,${(.16 * fade).toFixed(3)})`; ctx.lineWidth = 1;
-    [1.12, 1.3].forEach((k, j) => { ctx.beginPath(); ctx.ellipse(cx, cy, R * k, R * k * .3, -.12, 0, 6.283); ctx.stroke(); });
-    // 輪の上を回る小さな衛星
-    const sa = rot * 6, sx = cx + Math.cos(sa) * R * 1.3 * Math.cos(-.12) - Math.sin(sa) * R * 1.3 * .3 * Math.sin(-.12), sy2 = cy + Math.cos(sa) * R * 1.3 * Math.sin(-.12) + Math.sin(sa) * R * 1.3 * .3 * Math.cos(-.12);
-    ctx.fillStyle = `rgba(181,100,60,${(.85 * fade).toFixed(3)})`; ctx.beginPath(); ctx.arc(sx, sy2, 3.5, 0, 6.283); ctx.fill();
-  };
-  const loop = () => { rot += .0016; draw(); raf = requestAnimationFrame(loop); };
-  const onScroll = () => { sy = scrollY; orbs.forEach(o => o.style.transform = `translate3d(0,${-sy * +o.dataset.depth}px,0)`); if (reduce) draw(); };
-  size(); onScroll();
-  addEventListener("resize", () => { size(); draw(); });
-  addEventListener("scroll", onScroll, {passive: true});
-  if (reduce) draw(); else {
-    loop();
-    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else loop(); });
-  }
-})();
 </script>
 </body>
 </html>
