@@ -90,3 +90,4 @@ html,body{background:var(--ink);color:var(--text)}
 .cs-panel .cs-card h3 { color: #fff !important; }
 .phero-kicker time { opacity: 1; }
 .cs-card.cs-ss h3 { color: #fff !important; }
+.hero .lead { color: #434343; }

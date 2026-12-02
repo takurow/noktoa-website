@@ -273,3 +273,7 @@ main:not(.works-main) section .wrap > p.lead-conclusion { max-width: 30em; }
 .hl, .lead-conclusion, h2.lead-conclusion, .quote p { font-family: var(--mincho); font-weight: 700; letter-spacing: 0; }
 .hero h1 .hl, .band .band-cap .hl { font-family: var(--mincho); font-weight: 700; letter-spacing: 0; }
 .hero h1, .works-lead h1, table.price-table td.amt, .price-card .amt { font-family: var(--mincho); font-weight: 700; letter-spacing: -.01em; }
+/* 2026-12-02 見出しの段を飛ばさない（旧h4→h3.h-sm。見た目は旧h4と同じ） */
+main h3.h-sm { font-size: 1.05rem; font-weight: 700; line-height: 1.5; letter-spacing: -.01em; margin: 1.33em 0; }
+.step h3.h-sm { margin: 1.33em 0 6px; }
+.stat h3.h-sm { margin: 1.33em 0 10px; font-size: 1.15rem; }
