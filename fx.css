@@ -213,3 +213,5 @@
 
 /* 書体B: トップの強調語も明朝 */
 .story-line .ch.accent, .story-line .ch.accent.on { font-family: var(--mincho); font-weight: 700; }
+/* 書体C（2026-12-02）: 大見出しと数字は明朝 */
+.display, .h1, .fig-n b, .fig-n i { font-family: var(--mincho); font-weight: 700; letter-spacing: -.01em; }

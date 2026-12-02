@@ -109,7 +109,7 @@ main:not(.works-main) section .tier p { font-size: .9rem; line-height: 1.9; colo
 .faq-item { padding: 26px 0; border-bottom: 1px solid var(--line-l); }
 h2 + .faq-item, .eyebrow-sm + h2 + .faq-item { border-top: 1px solid var(--line-l); }
 main:not(.works-main) section .faq-item .q { display: grid; grid-template-columns: 28px 1fr; font-size: 1.05rem; font-weight: 700; line-height: 1.7; color: var(--text); margin-bottom: 8px; letter-spacing: -.01em; }
-.faq-item .q::before { content: "Q"; font-family: 'Montserrat', sans-serif; font-weight: 500; color: var(--text-2); }
+.faq-item .q::before { content: "Q"; font-family: var(--mincho); font-weight: 500; color: var(--text-2); }
 main:not(.works-main) section .faq-item .a { padding-left: 28px; font-size: .96rem; line-height: 2; color: var(--text-2); margin: 0; }
 
 /* 写真と文（採用動画LP） */
@@ -269,6 +269,7 @@ main:not(.works-main) .hero p.trust, main:not(.works-main) .final p.trust, main:
 main:not(.works-main) section .wrap > p { max-width: 36em; }
 main:not(.works-main) section .wrap > p.lead-conclusion { max-width: 30em; }
 
-/* 書体B（2026-11-16）: 強調語だけ明朝。見出しは細め、欧文はMontserrat */
+/* 書体C（2026-12-02）: 本文はNoto Sans JP、大見出し・金額・強調語は明朝（Montserratは廃止） */
 .hl, .lead-conclusion, h2.lead-conclusion, .quote p { font-family: var(--mincho); font-weight: 700; letter-spacing: 0; }
 .hero h1 .hl, .band .band-cap .hl { font-family: var(--mincho); font-weight: 700; letter-spacing: 0; }
+.hero h1, .works-lead h1, table.price-table td.amt, .price-card .amt { font-family: var(--mincho); font-weight: 700; letter-spacing: -.01em; }
