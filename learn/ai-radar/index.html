@@ -45,7 +45,7 @@ main,header,footer{position:relative;z-index:1}
 
 /* 共通の枠と余白 */
 .in-wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
-section{padding-block:clamp(72px,11vw,140px)}
+section{padding-block:clamp(56px,8vw,104px)}
 .h2{font:600 clamp(26px,4vw,40px)/1.45 var(--f-min);letter-spacing:.02em;margin:0;text-wrap:balance}
 .lede{color:var(--ink-2);max-width:34em;margin:18px 0 0;font-size:16px}
 
@@ -101,8 +101,11 @@ section{padding-block:clamp(72px,11vw,140px)}
 /* 今週の答え */
 .head{display:grid;gap:12px;max-width:40em}
 .head p{margin:0;color:var(--ink-2)}
-.features{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,28px);margin-top:clamp(32px,4.5vw,48px)}
-.feature{position:relative;border-radius:10px;padding:clamp(26px,4vw,40px);color:#F4F7F2;background:var(--matcha);box-shadow:0 24px 48px -32px rgba(31,51,24,.6);display:grid;gap:22px}
+/* 試す: ページ幅いっぱいの抹茶の帯に、2つを罫線で区切って並べる */
+#answer{max-width:none;background:var(--matcha);color:#F4F7F2;padding-left:max(var(--gut),calc(50% - 516px));padding-right:max(var(--gut-r),calc(50% - 516px))}
+#answer .head p{color:#C9D6C1}
+.features{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(28px,4vw,44px)}
+.feature{display:grid;gap:22px;padding-block:clamp(32px,4.5vw,48px);border-top:1px solid rgba(244,247,242,.22);max-width:760px}
 .feature .tag{font:700 13px var(--f-jp);letter-spacing:.1em;color:#C9D6C1}
 .feature .who{display:flex;align-items:center;gap:16px}
 .feature .who img{width:56px;height:56px;border-radius:10px;flex:none;object-fit:cover}
@@ -114,22 +117,23 @@ section{padding-block:clamp(72px,11vw,140px)}
 .ba dd.after{font-weight:700}
 
 /* 事例の会話 */
-.case{display:grid;gap:12px;background:#22371A;border-radius:8px;padding:18px}
+.case{display:grid;gap:10px;margin:0}
 .case .ct{font:700 13px var(--f-jp);letter-spacing:.06em;color:#C9D6C1}
-.bubble{justify-self:end;max-width:92%;background:#F4F7F2;color:var(--ink);padding:12px 16px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.8}
-.bubble small{display:block;font:700 11.5px var(--f-jp);letter-spacing:.1em;color:var(--ink-2);margin-bottom:2px}
-.result{margin:0;max-width:92%;font-size:15px;line-height:1.85}
+.case .q{margin:0;font:500 clamp(18px,2vw,21px)/1.75 var(--f-min);letter-spacing:.02em;text-indent:-.5em}
+
+
+.result{margin:0;font-size:15.5px;line-height:1.85;max-width:40em}
 .result small{display:block;font:700 11.5px var(--f-jp);letter-spacing:.1em;color:#C9D6C1;margin-bottom:2px}
 
 /* 選ぶボタン */
-.choose{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.choose{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .choose button{font:700 14px var(--f-jp);padding:11px 22px;border-radius:8px;cursor:pointer;border:1px solid var(--ink-2);background:transparent;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
 .choose button[data-c="yes"]{background:var(--matcha);border-color:var(--matcha);color:#F4F7F2}
 .choose button[data-c="yes"][aria-pressed="true"]::before{content:"✓ "}
-.choose button[data-c="no"][aria-pressed="true"]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+
 .feature .choose button[data-c="yes"]{background:#F4F7F2;color:var(--matcha);border-color:#F4F7F2}
-.feature .choose button[data-c="no"]{border-color:rgba(244,247,242,.45);color:#F4F7F2}
-.feature .choose button[data-c="no"][aria-pressed="true"]{background:rgba(244,247,242,.3)}
+
+
 .ask{display:grid;gap:8px}
 .ask .msg{font-size:14px;line-height:1.75;color:var(--ink-2)}
 .ask .msg b{color:var(--ink)}
@@ -140,16 +144,18 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 ::selection{background:#CFE0C6;color:var(--ink)}
 
 /* 注目の使いどころ */
-.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,22px);margin-top:clamp(32px,4.5vw,48px)}
-.ccard{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,30px);display:grid;gap:16px;align-content:start}
+.cases{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(28px,4vw,44px);max-width:760px;border-bottom:1px solid var(--line)}
+.ccard{display:grid;gap:16px;padding-block:clamp(28px,3.6vw,40px);border-top:1px solid var(--line)}
 .ccard .who{display:flex;align-items:center;gap:14px}
-.ccard .who img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.ccard .who img{width:36px;height:36px;border-radius:6px;object-fit:cover}
 .ccard .ar{font:700 12px var(--f-jp);letter-spacing:.08em;color:var(--matcha-2)}
-.ccard h3{margin:0;font:600 19px/1.5 var(--f-min)}
+.ccard h3{margin:0;font:600 clamp(20px,2.2vw,24px)/1.5 var(--f-min)}
 .ccard .why{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.85}
-.ccard .case{background:var(--mist);color:var(--ink)}
+.ccard .case .q{font-size:clamp(17px,1.8vw,19px)}
+.ccard .choose button[data-c="yes"]{background:transparent;color:var(--matcha);border-color:color-mix(in srgb,var(--matcha) 45%,transparent);padding:8px 18px}
+.ccard .choose button[data-c="yes"]:hover,.ccard .choose button[data-c="yes"][aria-pressed="true"]{background:var(--matcha);color:#F4F7F2;border-color:var(--matcha)}
 .ccard .case .ct,.ccard .result small{color:var(--ink-2)}
-.ccard .bubble{background:var(--sheet)}
+
 
 /* 内訳 */
 .mix .bar{display:flex;height:12px;gap:3px;margin-top:24px;border-radius:3px;overflow:hidden}
@@ -212,7 +218,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .row.v-try .gain{background:rgba(255,255,255,.16)}.row.v-try .gain span{background:#F4F7F2;opacity:1}
 .row.v-try>summary:hover .one{color:#fff}
 .row.v-try .choose button[data-c="yes"]{background:#F4F7F2;color:var(--matcha);border-color:#F4F7F2}
-.row.v-try .choose button[data-c="no"]{border-color:rgba(244,247,242,.5);color:#F4F7F2}
 .row.v-try .ask .msg b{color:#fff}
 .row.v-skip .one,.row.v-ng .one{color:var(--ink-2)}
 .row.v-skip .av,.row.v-ng .av{filter:grayscale(1);opacity:.55}
@@ -330,8 +335,8 @@ try { choices = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e)
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(choices)); } catch (e) {} };
 const img = repo => `img/${esc(repo.split("/")[0])}.png`;
 const ba = x => x.v === "try" && x.before && x.after ? `<dl class="ba jp"><dt>いま</dt><dd>${esc(x.before)}</dd><dt>導入後</dt><dd class="after">${esc(x.after)}</dd></dl>` : "";
-const caseHtml = x => x.case ? `<div class="case jp"><span class="ct">${esc(x.case.title)}</span>
-  <div class="bubble"><small>こう頼む</small>${esc(x.case.ask)}</div>
+const caseHtml = x => x.case ? `<div class="case jp"><span class="ct">${esc(x.case.title)}なら、こう頼みます</span>
+  <p class="q">「${esc(x.case.ask)}」</p>
   <p class="result"><small>返ってくるもの</small>${esc([].concat(x.case.result).join(""))}</p></div>` : "";
 const prompt = x => `GitHubで公開されている「${x.repo}」を、私の環境に導入してください。
 https://github.com/${x.repo}
@@ -347,7 +352,7 @@ const chooser = x => {
   const c = choices[x.repo];
   return `<div class="choose" data-repo="${esc(x.repo)}">
     <button type="button" data-c="yes" aria-pressed="${c === "yes"}">入れてみる</button>
-    <button type="button" data-c="no" aria-pressed="${c === "no"}">見送る</button></div>
+    </div>
     ${c === "yes" ? `<div class="ask">${copied[x.repo] === "manual"
       ? `<span class="msg jp">下の依頼文を選んでコピーし、<b>Claude Code</b>に貼り付けて送ってください。</span><textarea readonly aria-label="Claude Codeへの依頼文">${esc(prompt(x))}</textarea>`
       : `<span class="msg jp">Claude Codeへの依頼文をコピーしました。<b>貼り付けて送ると、導入が始まります。</b>入れる前に、何を入れるか説明があります。Claude Codeを使っていなければ、この依頼文を詳しい人に渡すだけでも進められます。</span>`}
