@@ -88,3 +88,5 @@ html,body{background:var(--ink);color:var(--text)}
 .foot-related .t { color: rgba(67,67,67,.8); }
 .reel-btn .play { background: rgba(14,14,14,.55); color: #fff; }
 .cs-panel .cs-card h3 { color: #fff !important; }
+.phero-kicker time { opacity: 1; }
+.cs-card.cs-ss h3 { color: #fff !important; }

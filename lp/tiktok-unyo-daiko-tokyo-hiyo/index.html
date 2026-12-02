@@ -23,100 +23,152 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "ホーム",
-              "item": "https://noktoa.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "サービス一覧",
-              "item": "https://noktoa.com/#service-index"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "TikTok運用代行の費用｜東京の相場と選び方",
-              "item": "https://noktoa.com/lp/tiktok-unyo-daiko-tokyo-hiyo/"
-            }
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://noktoa.com/"
         },
         {
-          "@type": "LocalBusiness",
-          "@id": "https://noktoa.com/#organization",
-          "name": "株式会社NOKTOA",
-          "url": "https://noktoa.com/",
-          "email": "info@noktoa.com",
-          "logo": "https://noktoa.com/assets/logo_wh.png",
-          "image": "https://noktoa.com/assets/logo_wh.png",
-          "description": "企業のビジネスモデルを解読し、経営課題をクリエイティブで解消する戦略的パートナー。TikTok・SNS運用支援・映像制作を手がける。",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "太子堂四丁目18番15号 マガザン三軒茶屋2-3F-3",
-            "addressLocality": "世田谷区",
-            "addressRegion": "東京都",
-            "postalCode": "154-0004",
-            "addressCountry": "JP"
-          },
-          "areaServed": [{ "@type": "City", "name": "東京" }, { "@type": "City", "name": "神奈川" }, { "@type": "City", "name": "大阪" }, { "@type": "City", "name": "京都" }, { "@type": "City", "name": "名古屋" }, { "@type": "City", "name": "広島" }]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス一覧",
+          "item": "https://noktoa.com/#service-index"
         },
         {
-          "@type": "Service",
-          "serviceType": "TikTok運用代行",
-          "provider": { "@id": "https://noktoa.com/#organization" },
-          "areaServed": [{ "@type": "City", "name": "東京" }, { "@type": "City", "name": "神奈川" }, { "@type": "City", "name": "大阪" }, { "@type": "City", "name": "京都" }, { "@type": "City", "name": "名古屋" }, { "@type": "City", "name": "広島" }],
-          "name": "TikTok運用代行（東京）",
-          "description": "アカウント戦略・企画・撮影・編集・分析改善まで一貫対応するTikTok運用代行サービス。",
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "JPY",
-            "price": "300000",
-            "description": "運用支援 月額30万円〜（税別）"
+          "@type": "ListItem",
+          "position": 3,
+          "name": "東京のTikTok運用代行の費用と選び方",
+          "item": "https://noktoa.com/lp/tiktok-unyo-daiko-tokyo-hiyo/"
+        }
+      ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://noktoa.com/#organization",
+      "name": "株式会社NOKTOA",
+      "url": "https://noktoa.com/",
+      "email": "info@noktoa.com",
+      "logo": "https://noktoa.com/assets/logo_wh.png",
+      "image": "https://noktoa.com/assets/logo_wh.png",
+      "description": "企業のビジネスモデルを解読し、経営課題をクリエイティブで解消する戦略的パートナー。TikTok・SNS運用支援・映像制作を手がける。",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "太子堂四丁目18番15号 マガザン三軒茶屋2-3F-3",
+        "addressLocality": "世田谷区",
+        "addressRegion": "東京都",
+        "postalCode": "154-0004",
+        "addressCountry": "JP"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "東京"
+        },
+        {
+          "@type": "City",
+          "name": "神奈川"
+        },
+        {
+          "@type": "City",
+          "name": "大阪"
+        },
+        {
+          "@type": "City",
+          "name": "京都"
+        },
+        {
+          "@type": "City",
+          "name": "名古屋"
+        },
+        {
+          "@type": "City",
+          "name": "広島"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "serviceType": "TikTok運用代行",
+      "provider": {
+        "@id": "https://noktoa.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "東京"
+        },
+        {
+          "@type": "City",
+          "name": "神奈川"
+        },
+        {
+          "@type": "City",
+          "name": "大阪"
+        },
+        {
+          "@type": "City",
+          "name": "京都"
+        },
+        {
+          "@type": "City",
+          "name": "名古屋"
+        },
+        {
+          "@type": "City",
+          "name": "広島"
+        }
+      ],
+      "name": "TikTok運用代行（東京）",
+      "description": "アカウント戦略・企画・撮影・編集・分析改善まで一貫対応するTikTok運用代行サービス。",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "JPY",
+        "price": "300000",
+        "description": "運用支援 月額30万円〜（税別）"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "TikTok運用代行とは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "企業に代わってTikTokを運用するサービスです。戦略から企画、撮影、編集、投稿、分析と改善までを担い、動画を作り続けて成果につなげます。"
           }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "TikTok運用代行とは何ですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "TikTok運用代行とは、企業に代わってTikTokアカウントの戦略設計・企画・撮影・編集・投稿・分析改善を行うサービスです。TikTok特有のテンポやトレンドを踏まえて、継続的に動画を制作し成果につなげる体制を専門家が担います。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "TikTok運用代行の費用は東京でいくらですか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "東京でのTikTok運用代行は、編集中心の代行で月10〜20万円、企画・撮影・編集・分析まで含む本格運用で月30〜50万円が一般的な相場です。NOKTOAは一貫対応の運用支援を月額30万円〜（税別）で提供しています。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "TikTok運用代行の費用は何で決まりますか？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "月の投稿本数、撮影の有無、編集の作り込み、アカウント戦略・企画の深さ、分析改善の範囲で決まります。撮影と戦略設計まで含むかどうかが費用の大きな分かれ目です。"
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "TikTok運用代行の費用は東京でいくらですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "編集中心で月10〜20万円、企画から分析まで含む本格運用で月30〜50万円が相場です。NOKTOAは一貫して担い、月額30万円〜（税別）です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "TikTok運用代行の費用は何で決まりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "月の投稿本数、撮影の有無、企画とトレンド対応の深さ、編集の作り込み、分析と改善の範囲で決まります。大きな分かれ目は、企画と撮影を含むかどうかです。"
+          }
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
-    <link rel="stylesheet" href="/base.css?v=20261116h">
-    <link rel="stylesheet" href="/site.css?v=20261116g">
+    <link rel="stylesheet" href="/base.css?v=20261202">
+    <link rel="stylesheet" href="/site.css?v=20261202">
 <!-- analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WC19TT5BD2"></script>
 <script>if(location.hostname==='noktoa.com'){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WC19TT5BD2');
@@ -125,7 +177,7 @@ if(h.indexOf('/contact/')>-1)gtag('event','cta_click',{cta_target:h,page:locatio
 else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.pathname});});}</script>
 <script>if(location.hostname==='noktoa.com')(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yorl0bpxds");</script>
 <!-- analytics:end -->
-    <link rel="stylesheet" href="/tone-light.css?v=20261128">
+    <link rel="stylesheet" href="/tone-light.css?v=20261202">
 </head>
 
 <body>
@@ -140,13 +192,13 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
     <main>
         <nav class="breadcrumb" aria-label="パンくずリスト">
             <div class="wrap">
-                <a href="/">ホーム</a> <span>›</span> <a href="/#service-index">サービス一覧</a> <span>›</span> <span class="current">TikTok運用代行の費用｜東京の相場と選び方</span>
+                <a href="/">ホーム</a> <span>›</span> <a href="/#service-index">サービス一覧</a> <span>›</span> <span class="current">東京のTikTok運用代行の費用と選び方</span>
             </div>
         </nav>
         <section class="hero">
             <div class="wrap">
-                <h1>TikTokは<br><span class="hl">「企画力」</span>で伸びます</h1>
-                <p class="lead">東京でTikTok運用代行の費用・相場をお調べの方へ。TikTok運用代行とは何か、料金は何で決まり、費用で失敗しないためにどこを見ればいいのか。株式会社NOKTOAが、企画・撮影・編集・分析まで一貫対応する立場から正直に解説します。</p>
+                <h1>TikTokは<br><span class="hl">企画</span>で伸びます</h1>
+                <p class="lead">東京でTikTok運用代行の費用や相場をお調べの方へ。料金が何で決まり、どこを見れば失敗しないのかをまとめました。企画から撮影、編集、分析まで一貫して担う株式会社NOKTOAの立場からお伝えします。</p>
                 <div class="actions">
                     <a href="#contact" class="cta-btn">無料で相談する</a>
                     <a href="/works/" class="ghost">制作実績を見る</a>
@@ -162,90 +214,90 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
             <div class="wrap">
                 <h2>TikTok運用代行とは</h2>
                 <div class="definition">
-                    <p><strong>TikTok運用代行とは、企業に代わってTikTokアカウントの戦略設計・企画・撮影・編集・投稿・分析改善を行うサービスです。</strong>TikTok特有のテンポやトレンドを踏まえて、継続的に動画を制作し成果につなげる体制を専門家が担います。</p>
+                    <p><strong>TikTok運用代行とは、企業に代わってTikTokアカウントを運用するサービスです。</strong>戦略の設計から企画、撮影、編集、投稿、分析と改善までを担います。TikTokならではのテンポやトレンドを踏まえて、動画を作り続け、成果につなげます。</p>
                 </div>
-                <p>TikTokは、フォロワーが少なくても企画次第で一気に拡散する可能性を持つ、他にはないプラットフォームです。一方で、トレンドの移り変わりが速く、最初の1〜2秒で離脱されるシビアな世界でもあります。</p>
-                <p>自社で運用しようとすると、企画・撮影・編集・トレンド追従のすべてを高速で回し続ける必要があり、片手間ではまず続きません。</p>
-                <p>TikTok運用代行は、この負荷を専門家に委ねるサービスです。ただし中身は会社によって大きく異なり、テンプレ編集を量産するだけのところもあれば、アカウント戦略から企画・撮影まで担うところもあります。費用の差は、この「どこまで任せられるか」の差です。</p>
-                <p>また、TikTokで伸びた動画はInstagramのリールやYouTubeショートにも転用でき、一つの企画を複数のプラットフォームで活かせます。TikTokを起点に縦型動画の運用全体を設計することで、投資した制作費をより広く回収できるのも、運用代行を活用する利点です。</p>
+                <p>TikTokは、フォロワーが少なくても企画次第で一気に広がる場所です。その一方で、トレンドの移り変わりが速く、最初の1〜2秒で離れられてしまいます。</p>
+                <p>自社で運用すると、企画と撮影と編集に加えて、トレンドも追い続けることになります。片手間ではなかなか続きません。</p>
+                <p>TikTok運用代行は、この負荷を外に任せるサービスです。ただし中身は会社によって違います。テンプレート編集を量産するだけの所もあれば、アカウントの戦略から企画や撮影まで担う所もあります。費用の差は、どこまで任せられるかの差です。</p>
+                <p>TikTokで伸びた動画は、InstagramのリールやYouTubeショートにも使えます。TikTokを起点に縦型動画の運用全体を組めば、一つの企画をいくつもの場所で活かせます。制作費をより広く回収できるのも、運用代行を使う利点です。</p>
             </div>
         </section>
 
         <section id="factors">
             <div class="wrap">
-                <h2>TikTok運用代行の費用を決める5つの要素</h2>
-                <p class="lead-conclusion">結論：費用は「企画力」と「撮影」を含むかどうかで大きく変わります。</p>
+                <h2>TikTok運用代行の費用は何で決まるか</h2>
+                <p class="lead-conclusion">費用は、企画と撮影を含むかどうかで大きく変わります。</p>
                 <p>TikTok運用代行の料金は、おおむね次の要素で決まります。見積もりを読むときのチェックリストとしてお使いください。</p>
                 <ul class="checks">
-                    <li><strong>月の投稿本数</strong>：月に何本を企画・制作・投稿するか</li>
-                    <li><strong>撮影の有無</strong>：素材支給か、プロが撮影に入るか。費用への影響が大きい項目です</li>
-                    <li><strong>企画・トレンド対応</strong>：伸ばすための企画やトレンド追従をどこまで行うか</li>
-                    <li><strong>編集の作り込み</strong>：テロップ、エフェクト、音楽の合わせ方の密度</li>
-                    <li><strong>分析・改善</strong>：再生数や視聴維持を見て次に活かす体制があるか</li>
+                    <li><strong>月の投稿本数</strong>は、月に何本を企画して作り、投稿するかです</li>
+                    <li><strong>撮影の有無</strong>は、素材をいただくか、私たちが撮影に入るかです。費用への影響が大きい所です</li>
+                    <li><strong>企画とトレンドへの対応</strong>は、伸ばすための企画やトレンドの追いかけをどこまで行うかです</li>
+                    <li><strong>編集の作り込み</strong>は、テロップやエフェクト、音楽の合わせ方の細かさです</li>
+                    <li><strong>分析と改善</strong>は、再生数や視聴維持を見て次に活かす体制があるかです</li>
                 </ul>
-                <p>とくに「企画力」と「撮影」を含むかどうかが、月10万円台と月30万円台を分ける境目です。TikTokは編集の上手さよりも企画の鋭さで伸びるため、安価な編集代行では成果が出にくいのが実情です。</p>
+                <p>とくに企画と撮影を含むかどうかが、月10万円台と月30万円台の分かれ目です。TikTokは編集の上手さより企画の鋭さで伸びます。そのため、安い編集代行だけでは成果が出にくいのが実情です。</p>
             </div>
         </section>
 
         <section id="table">
             <div class="wrap">
-                <h2>東京でのTikTok運用代行 費用の目安</h2>
+                <h2>東京でのTikTok運用代行の費用の目安</h2>
                 <p class="muted">あくまで一般的な相場感です。内容により変動します。</p>
                 <table class="price-table">
                     <tr><th>タイプ</th><th>月額の目安</th></tr>
                     <tr><td>編集代行中心（撮影なし）</td><td class="amt">10〜20万円</td></tr>
-                    <tr><td>企画・撮影・編集・分析の本格運用</td><td class="amt">30〜50万円</td></tr>
+                    <tr><td>企画から撮影、編集、分析までの本格運用</td><td class="amt">30〜50万円</td></tr>
                     <tr><td>複数アカウント・広告連携まで</td><td class="amt">50万円〜</td></tr>
                 </table>
-                <p>NOKTOAは、アカウント戦略・企画・撮影・編集・分析改善までを含むTikTok運用を、月額30万円〜（税別）で提供しています。映像制作を本業とする私たちは、運用代行でありながら企画と撮影のクオリティを妥協しないのが特長です。</p>
+                <p>NOKTOAのTikTok運用は月額30万円〜（税別）です。アカウントの戦略から企画、撮影、編集、分析と改善までを含みます。私たちは映像制作が本業なので、運用代行でも企画と撮影の質を落としません。</p>
             </div>
         </section>
 
         <section id="choose">
             <div class="wrap">
-                <h2>費用で失敗しないための3つの視点</h2>
-                <p class="lead-conclusion">結論：TikTokは「企画から作れる会社」を選ばないと成果が出ません。</p>
-                <h3>1. 企画から提案できるか</h3>
-                <p>TikTokは企画がすべてと言っても過言ではありません。テンプレ編集の量産ではなく、伸びる企画を出せる体制かどうかが最重要です。</p>
-                <h3>2. 撮影・編集のテンポを作れるか</h3>
-                <p>最初の1秒で惹きつけ、最後まで見せきるテンポ感は、TikTok特有の技術です。これを再現できるかで再生数が変わります。</p>
-                <h3>3. 数値で高速に改善できるか</h3>
-                <p>反応を見て、当たった型を素早く量産し、外れた型を切る。この高速なPDCAが回せるかどうかが、伸びるアカウントの条件です。</p>
-                <p>NOKTOAは経営理念に「『伝える』を『資産』へ。」を掲げ、TikTokを一過性のバズではなく、ブランドと顧客接点が積み上がる資産として運用します。費用対効果に本気で向き合う企業さまの、戦略的パートナーでありたいと考えています。</p>
+                <h2>費用で失敗しないために見ておきたいこと</h2>
+                <p class="lead-conclusion">TikTokで成果を出すなら、企画から作れる会社を選んでください。</p>
+                <h3>企画から提案できるか</h3>
+                <p>TikTokは、ほとんど企画で決まります。テンプレート編集の量産ではなく、伸びる企画を出せる体制かどうかを見てください。</p>
+                <h3>撮影と編集でテンポを作れるか</h3>
+                <p>最初の1秒で惹きつけ、最後まで見せきるテンポには、TikTokならではの技術が要ります。これを再現できるかで再生数が変わります。</p>
+                <h3>数字を見てすぐ改善できるか</h3>
+                <p>反応を見て、当たった型はすぐ増やし、外れた型はやめる。この改善を速く回せるかどうかで、アカウントの伸びが変わります。</p>
+                <p>NOKTOAは「『伝える』を『資産』へ。」を経営理念に掲げています。TikTokも一度きりの話題で終わらせず、ブランドとお客様とのつながりが積み上がる資産として運用します。かけた費用に見合う成果を、一緒に追いかけたいと考えています。</p>
             </div>
         </section>
 
         <section id="period">
             <div class="wrap">
                 <h2>成果が出るまでの期間と　費用の考え方</h2>
-                <p class="lead-conclusion">結論：TikTokは「当たれば速い、でも当てるまでは検証期間」と捉えるべきです。</p>
-                <p>TikTokは他のSNSに比べて拡散の初速が速く、当たる企画を掴めば短期間で一気に伸びる可能性があります。一方で、その「当たる企画」を見つけるまでには、いくつもの投稿で反応を試す検証期間が必要です。</p>
-                <p>一般的には、勝ちパターンが見えてくるまで2〜3か月、安定的に伸び始めるまで半年ほどを見ておくと安心です。</p>
-                <p>だからこそ費用は、単月の再生数で判断するのではなく、「検証を通じて、自社が伸びる型を見つけられたか」で見るのが正しい捉え方です。最初の数か月の投資で勝ち型を掴めれば、その後は同じ型を量産して効率よく伸ばせます。</p>
-                <p>NOKTOAは毎月の数値を見ながら、当たった企画を素早く量産し、外れた型を切る高速なPDCAを回します。費用を「払って終わり」にせず、伸びる型が積み上がるアカウントに育てていきます。</p>
+                <p class="lead-conclusion">TikTokは当たれば速く伸びますが、当てるまでには検証の期間が要ります。</p>
+                <p>TikTokは他のSNSより広がり始めが速く、当たる企画を掴めば短い期間で伸びることがあります。ただ、その企画を見つけるまでには、いくつもの投稿で反応を試す時間が必要です。</p>
+                <p>一般的には、伸びる型が見えてくるまで2〜3か月、安定して伸び始めるまで半年ほどを見ておくと安心です。</p>
+                <p>ですから費用は、単月の再生数ではなく、自社が伸びる型を見つけられたかで判断してください。最初の数か月でその型を掴めれば、あとは同じ型を増やして効率よく伸ばせます。</p>
+                <p>私たちは毎月の数字を見ながら、当たった企画を増やし、外れた型をやめていきます。払って終わりの費用にせず、伸びる型が積み上がるアカウントに育てます。</p>
             </div>
         </section>
 
         <section id="price">
             <div class="wrap">
                 <h2>料金は　御社のアカウント目的に合わせて設計します</h2>
-                <p>TikTok運用代行の費用は「一律いくら」ではありません。狙う成果、投稿本数、撮影の規模によって最適な体制が変わるからです。</p>
-                <p>NOKTOAは決まったプランを押し付けるのではなく、ご予算と目的を伺って、その範囲で最も成果が出る運用設計を逆算してご提案します。</p>
+                <p>TikTok運用代行の費用は一律ではありません。狙う成果や投稿本数、撮影の規模によって合う体制が変わるからです。</p>
+                <p>私たちは決まったプランを押しつけません。ご予算と目的を伺い、その範囲でいちばん成果が出る運用を逆算してご提案します。</p>
                 <div class="tier-grid">
                     <div class="tier">
                         <p class="name">スモールスタート</p>
-                        <p>月数本から、まずアカウントの型と勝ち企画を探る。小さく始めたい方に。</p>
+                        <p>月数本から始めて、アカウントの型と当たる企画を探ります。小さく始めたい方に向いています。</p>
                     </div>
                     <div class="tier">
                         <p class="name">スタンダード</p>
-                        <p>企画・撮影・編集・分析まで一貫対応。本格的に伸ばす運用です。</p>
+                        <p>企画から撮影、編集、分析まで一貫して担います。本格的に伸ばすための運用です。</p>
                     </div>
                     <div class="tier">
                         <p class="name">フラッグシップ</p>
-                        <p>複数アカウント・広告連携まで。本格的に集客の柱に育てるフェーズに。</p>
+                        <p>複数アカウントや広告との連携まで担います。集客の柱に育てたい段階の方に。</p>
                     </div>
                 </div>
-                <p class="muted">「この予算でどこまでできる？」というご相談こそ大歓迎です。まずは月数本から始めて、成果を見ながら広げる進め方もご提案します。ご相談・お見積もり、既存アカウントの簡易診断まで無料で承ります。無理な営業は一切いたしません。</p>
+                <p class="muted">この予算でどこまでできるか、というご相談からで構いません。月数本から始めて、成果を見ながら広げる進め方もあります。ご相談とお見積もり、今のアカウントの簡易診断までは無料です。無理な営業はいたしません。</p>
             </div>
         </section>
 
@@ -254,15 +306,15 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
                 <h2>よくあるご質問</h2>
                 <div class="faq-item">
                     <p class="q">TikTok運用代行とは何ですか？</p>
-                    <p class="a">企業に代わってTikTokの戦略・企画・撮影・編集・投稿・分析改善を行うサービスです。TikTok特有のテンポやトレンドを踏まえ、継続的に動画を制作し成果につなげます。</p>
+                    <p class="a">企業に代わってTikTokを運用するサービスです。戦略から企画、撮影、編集、投稿、分析と改善までを担い、動画を作り続けて成果につなげます。</p>
                 </div>
                 <div class="faq-item">
                     <p class="q">TikTok運用代行の費用は東京でいくらですか？</p>
-                    <p class="a">編集中心で月10〜20万円、企画・撮影・編集・分析込みの本格運用で月30〜50万円が相場です。NOKTOAは一貫対応で月額30万円〜（税別）です。</p>
+                    <p class="a">編集中心で月10〜20万円、企画から分析まで含む本格運用で月30〜50万円が相場です。NOKTOAは一貫して担い、月額30万円〜（税別）です。</p>
                 </div>
                 <div class="faq-item">
                     <p class="q">TikTok運用代行の費用は何で決まりますか？</p>
-                    <p class="a">月の投稿本数、撮影の有無、企画・トレンド対応の深さ、編集の作り込み、分析改善の範囲で決まります。企画力と撮影を含むかが大きな分かれ目です。</p>
+                    <p class="a">月の投稿本数、撮影の有無、企画とトレンド対応の深さ、編集の作り込み、分析と改善の範囲で決まります。大きな分かれ目は、企画と撮影を含むかどうかです。</p>
                 </div>
                 <div class="faq-item">
                     <p class="q">BtoB企業でもTikTokは効果がありますか？</p>
@@ -273,7 +325,7 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
 
         <section class="final-cta" id="contact">
             <div class="wrap">
-                <h2>TikTokを「バズ頼み」から「仕組み」に変えませんか</h2>
+                <h2>TikTokを　バズ頼みから仕組みに</h2>
                 <p class="muted">ご相談・お見積もりは無料です。まずはアカウントの目的と現状をお聞かせください。無理な営業は一切いたしません。</p>
                 <a href="/contact/?s=tiktok-unyo-daiko-tokyo-hiyo" class="cta-btn">無料で相談する</a>
             </div>

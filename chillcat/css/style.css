@@ -1150,3 +1150,8 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .calm .tl__ev li { opacity: 1; transform: none; filter: none; transition: none; }
 .calm .tl__yr, .calm .tl__row.is-now .tl__yr { transform: none; }
 @media (prefers-reduced-motion: reduce) { .tl__ev li { opacity: 1; transform: none; filter: none; transition: none; } .tl__row.is-now .tl__yr { transform: none; } }
+
+/* 2026-12-02 読みやすさ（impeccable検査）: 文字は11px以上・コントラスト4.5:1以上 */
+.rel__no, .rel__sub, .newstab__en, .stat__t b, .filter small, .log__list li, .ft__by { font-size: 11px; }
+.release__label { color: #8f8f8c; }
+.release__label time { color: #f0443d; }
