@@ -5,209 +5,365 @@
   "weekly": [
    {
     "rank": 1,
-    "repo": "backnotprop/plannotator",
-    "stars": "16,050",
-    "gain": "1,258"
+    "repo": "elementalsouls/Claude-BugHunter",
+    "stars": "32,336",
+    "gain": "10,452"
    },
    {
     "rank": 2,
-    "repo": "google-labs-code/stitch-skills",
-    "stars": "15,253",
-    "gain": "2,555"
+    "repo": "obra/superpowers",
+    "stars": "330,931",
+    "gain": "6,288"
    },
    {
     "rank": 3,
-    "repo": "GoogleChrome/modern-web-guidance-src",
-    "stars": "12,240",
-    "gain": "1,547"
+    "repo": "mattpocock/skills",
+    "stars": "337,473",
+    "gain": "5,245"
    },
    {
     "rank": 4,
-    "repo": "n8n-io/nod",
-    "stars": "5,972",
-    "gain": "2,264"
+    "repo": "zhouxiaoka/autoclip",
+    "stars": "20,611",
+    "gain": "4,950"
    },
    {
     "rank": 5,
-    "repo": "alibaba/open-code-review",
-    "stars": "57,695",
-    "gain": "1,889"
+    "repo": "mvanhorn/last30days-skill",
+    "stars": "79,215",
+    "gain": "4,939"
    },
    {
     "rank": 6,
-    "repo": "mvanhorn/last30days-skill",
-    "stars": "78,901",
-    "gain": "4,887"
+    "repo": "affaan-m/ECC",
+    "stars": "314,840",
+    "gain": "4,580"
    },
    {
     "rank": 7,
-    "repo": "ChromeDevTools/chrome-devtools-mcp",
-    "stars": "60,083",
-    "gain": "1,006"
+    "repo": "jingyaogong/minimind",
+    "stars": "74,575",
+    "gain": "4,273"
    },
    {
     "rank": 8,
-    "repo": "tradermonty/claude-trading-skills",
-    "stars": "9,372",
-    "gain": "1,300"
+    "repo": "anthropics/skills",
+    "stars": "203,435",
+    "gain": "3,492"
    },
    {
     "rank": 9,
-    "repo": "ag-ui-protocol/ag-ui",
-    "stars": "22,389",
-    "gain": "947"
+    "repo": "kajisho5/ffmpeg-skill",
+    "stars": "13,528",
+    "gain": "2,804"
    },
    {
     "rank": 10,
-    "repo": "meta/astryx",
-    "stars": "34,301",
-    "gain": "1,655"
+    "repo": "google-labs-code/stitch-skills",
+    "stars": "15,438",
+    "gain": "2,622"
    },
    {
     "rank": 11,
-    "repo": "pookjw/HermesEnabler",
-    "stars": "2,721",
-    "gain": "259"
+    "repo": "n8n-io/nod",
+    "stars": "6,091",
+    "gain": "2,504"
    },
    {
     "rank": 12,
-    "repo": "we-promise/sure",
-    "stars": "18,711",
-    "gain": "1,105"
+    "repo": "obsidianmd/obsidian-skills",
+    "stars": "55,729",
+    "gain": "1,935"
    },
    {
     "rank": 13,
-    "repo": "obsidianmd/obsidian-skills",
-    "stars": "55,601",
-    "gain": "1,722"
+    "repo": "alibaba/open-code-review",
+    "stars": "57,819",
+    "gain": "1,761"
    },
    {
     "rank": 14,
-    "repo": "dream-num/univer",
-    "stars": "32,326",
-    "gain": "975"
+    "repo": "addyosmani/agent-skills",
+    "stars": "121,946",
+    "gain": "1,756"
    },
    {
     "rank": 15,
-    "repo": "kajisho5/ffmpeg-skill",
-    "stars": "13,361",
-    "gain": "2,904"
+    "repo": "JuliusBrussee/caveman",
+    "stars": "124,324",
+    "gain": "1,732"
+   },
+   {
+    "rank": 16,
+    "repo": "meta/astryx",
+    "stars": "34,371",
+    "gain": "1,529"
+   },
+   {
+    "rank": 17,
+    "repo": "GoogleChrome/modern-web-guidance-src",
+    "stars": "12,321",
+    "gain": "1,487"
+   },
+   {
+    "rank": 18,
+    "repo": "VoltAgent/awesome-design-md",
+    "stars": "130,569",
+    "gain": "1,433"
+   },
+   {
+    "rank": 19,
+    "repo": "ZhuLinsen/daily_stock_analysis",
+    "stars": "75,681",
+    "gain": "1,408"
+   },
+   {
+    "rank": 20,
+    "repo": "coreyhaines31/marketingskills",
+    "stars": "63,895",
+    "gain": "1,384"
+   },
+   {
+    "rank": 21,
+    "repo": "vercel-labs/agent-browser",
+    "stars": "55,056",
+    "gain": "1,236"
+   },
+   {
+    "rank": 22,
+    "repo": "backnotprop/plannotator",
+    "stars": "16,128",
+    "gain": "1,222"
+   },
+   {
+    "rank": 23,
+    "repo": "Anil-matcha/Open-Generative-AI",
+    "stars": "37,347",
+    "gain": "1,163"
+   },
+   {
+    "rank": 24,
+    "repo": "tradermonty/claude-trading-skills",
+    "stars": "9,438",
+    "gain": "1,116"
+   },
+   {
+    "rank": 25,
+    "repo": "ggml-org/llama.cpp",
+    "stars": "136,990",
+    "gain": "1,059"
+   },
+   {
+    "rank": 26,
+    "repo": "openvinotoolkit/openvino",
+    "stars": "13,538",
+    "gain": "1,038"
+   },
+   {
+    "rank": 27,
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "stars": "60,156",
+    "gain": "969"
+   },
+   {
+    "rank": 28,
+    "repo": "JustVugg/colibri",
+    "stars": "54,266",
+    "gain": "965"
+   },
+   {
+    "rank": 29,
+    "repo": "CopilotKit/OpenBot",
+    "stars": "14,455",
+    "gain": "963"
+   },
+   {
+    "rank": 30,
+    "repo": "ag-ui-protocol/ag-ui",
+    "stars": "22,445",
+    "gain": "883"
    }
   ],
   "monthly": [
    {
     "rank": 1,
-    "repo": "Nutlope/hallmark",
-    "stars": "64,336",
-    "gain": "20,258"
+    "repo": "pingdotgg/t3code",
+    "stars": "86,751",
+    "gain": "49,700"
    },
    {
     "rank": 2,
-    "repo": "cloudflare/security-audit-skill",
-    "stars": "81,175",
-    "gain": "26,065"
+    "repo": "Ebony-Vinyl/dsh-our-free-model",
+    "stars": "92,582",
+    "gain": "39,629"
    },
    {
     "rank": 3,
-    "repo": "milind-soni/OpenMausBot",
-    "stars": "29,732",
-    "gain": "20,304"
+    "repo": "mattpocock/skills",
+    "stars": "337,475",
+    "gain": "29,070"
    },
    {
     "rank": 4,
-    "repo": "pingdotgg/t3code",
-    "stars": "86,188",
-    "gain": "51,651"
+    "repo": "elementalsouls/Claude-BugHunter",
+    "stars": "32,336",
+    "gain": "25,825"
    },
    {
     "rank": 5,
-    "repo": "anthropics/skills",
-    "stars": "203,234",
-    "gain": "17,538"
+    "repo": "cloudflare/security-audit-skill",
+    "stars": "81,392",
+    "gain": "25,473"
    },
    {
     "rank": 6,
-    "repo": "thedotmack/claude-mem",
-    "stars": "121,176",
-    "gain": "14,470"
+    "repo": "obra/superpowers",
+    "stars": "330,934",
+    "gain": "24,079"
    },
    {
     "rank": 7,
-    "repo": "Jakeschincariol/instagram-agent-skill",
-    "stars": "10,999",
-    "gain": "6,570"
+    "repo": "pbakaus/impeccable",
+    "stars": "120,593",
+    "gain": "21,714"
    },
    {
     "rank": 8,
-    "repo": "backnotprop/plannotator",
-    "stars": "16,050",
-    "gain": "6,094"
+    "repo": "vercel-labs/agent-desktop",
+    "stars": "27,747",
+    "gain": "21,499"
    },
    {
     "rank": 9,
-    "repo": "Ebony-Vinyl/dsh-our-free-model",
-    "stars": "92,174",
-    "gain": "40,507"
+    "repo": "Nutlope/hallmark",
+    "stars": "64,643",
+    "gain": "20,003"
    },
    {
     "rank": 10,
-    "repo": "HKUDS/DeepTutor",
-    "stars": "64,876",
-    "gain": "12,526"
+    "repo": "anthropics/skills",
+    "stars": "203,436",
+    "gain": "17,593"
    },
    {
     "rank": 11,
-    "repo": "yetone/magpie",
-    "stars": "44,347",
+    "repo": "heygen-com/hyperframes",
+    "stars": "94,390",
     "gain": "17,361"
    },
    {
     "rank": 12,
-    "repo": "pbakaus/impeccable",
-    "stars": "120,294",
-    "gain": "22,149"
+    "repo": "yetone/magpie",
+    "stars": "44,683",
+    "gain": "17,257"
    },
    {
     "rank": 13,
-    "repo": "sherlock-project/sherlock",
-    "stars": "120,046",
-    "gain": "24,620"
+    "repo": "Leonxlnx/taste-skill",
+    "stars": "124,372",
+    "gain": "16,988"
    },
    {
     "rank": 14,
-    "repo": "AgriciDaniel/claude-seo",
-    "stars": "33,956",
-    "gain": "8,860"
+    "repo": "tashfeenahmed/freellmapi",
+    "stars": "61,251",
+    "gain": "15,832"
    },
    {
     "rank": 15,
-    "repo": "google-labs-code/stitch-skills",
-    "stars": "15,253",
-    "gain": "6,043"
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": "157,233",
+    "gain": "13,690"
    },
    {
     "rank": 16,
-    "repo": "heygen-com/hyperframes",
-    "stars": "94,088",
-    "gain": "17,156"
+    "repo": "thedotmack/claude-mem",
+    "stars": "121,278",
+    "gain": "13,258"
    },
    {
     "rank": 17,
-    "repo": "elementalsouls/Claude-BugHunter",
-    "stars": "31,654",
-    "gain": "24,242"
+    "repo": "mvanhorn/last30days-skill",
+    "stars": "79,215",
+    "gain": "12,866"
    },
    {
     "rank": 18,
-    "repo": "kajisho5/ffmpeg-skill",
-    "stars": "13,361",
-    "gain": "8,776"
+    "repo": "blader/humanizer",
+    "stars": "76,073",
+    "gain": "12,816"
    },
    {
     "rank": 19,
+    "repo": "Niko1221/Strata",
+    "stars": "49,955",
+    "gain": "12,514"
+   },
+   {
+    "rank": 20,
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "stars": "237,933",
+    "gain": "10,654"
+   },
+   {
+    "rank": 21,
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "stars": "147,203",
+    "gain": "10,596"
+   },
+   {
+    "rank": 22,
     "repo": "vercel-labs/agent-browser",
-    "stars": "54,975",
-    "gain": "9,950"
+    "stars": "55,056",
+    "gain": "10,009"
+   },
+   {
+    "rank": 23,
+    "repo": "Donchitos/Claude-Code-Game-Studios",
+    "stars": "41,746",
+    "gain": "9,825"
+   },
+   {
+    "rank": 24,
+    "repo": "addyosmani/agent-skills",
+    "stars": "121,946",
+    "gain": "9,763"
+   },
+   {
+    "rank": 25,
+    "repo": "mjmirza/app-store-compliance",
+    "stars": "10,367",
+    "gain": "9,762"
+   },
+   {
+    "rank": 26,
+    "repo": "kajisho5/ffmpeg-skill",
+    "stars": "13,528",
+    "gain": "9,066"
+   },
+   {
+    "rank": 27,
+    "repo": "JustVugg/colibri",
+    "stars": "54,266",
+    "gain": "8,832"
+   },
+   {
+    "rank": 28,
+    "repo": "AgriciDaniel/claude-seo",
+    "stars": "34,075",
+    "gain": "8,692"
+   },
+   {
+    "rank": 29,
+    "repo": "Vincentwei1021/video-shotcraft",
+    "stars": "24,152",
+    "gain": "8,402"
+   },
+   {
+    "rank": 30,
+    "repo": "xerj-org/xerj",
+    "stars": "23,281",
+    "gain": "7,657"
    }
   ],
   "verdicts": {
@@ -487,7 +643,229 @@
     "what": "有料の時計の文字盤を、本来の手順を経ずに使えるようにするものです。",
     "why": "正規の使い方ではないので、おすすめしません。",
     "fit": 0
+   },
+   "obra/superpowers": {
+    "v": "ref",
+    "one": "AIに仕事を頼む段取りの型",
+    "what": "AIに開発を任せるときの進め方を、手順ごとのスキルにまとめたものです。",
+    "why": "いきなり作らせず、計画と確認を挟む段取りは、開発以外の仕事にもそのまま使えます。",
+    "fit": 45,
+    "area": "作業"
+   },
+   "mattpocock/skills": {
+    "v": "skip",
+    "one": "エンジニアの手持ちスキル集",
+    "what": "有名なエンジニアが自分で使っているAI向けのスキルを公開したものです。",
+    "why": "中身はプログラミングの作法が中心で、作る仕事に使うのはまだ先で大丈夫です。",
+    "fit": 20
+   },
+   "zhouxiaoka/autoclip": {
+    "v": "consider",
+    "one": "長い動画を縦の切り抜きに",
+    "what": "講座や対談などの長い動画から、短い縦動画を自動で切り出し、字幕や表紙まで付ける道具です。",
+    "why": "長い収録を切り分ける地味な作業を、素材を外に出さず手元のパソコンだけで任せられます。",
+    "fit": 90,
+    "area": "動画",
+    "case": {
+     "title": "講座動画の切り抜き",
+     "ask": "この60分の講座動画から、30秒前後の縦動画を5本切り出して。字幕も付けて。",
+     "result": "話の山場から切り出した縦動画が5本並び、字幕と表紙の案まで付いてきます。"
+    }
+   },
+   "affaan-m/ECC": {
+    "v": "skip",
+    "one": "AI作業環境の総合調整",
+    "what": "AIに開発させる環境を、記憶や安全面まで含めて細かく整える仕組みです。",
+    "why": "開発を本業にする人の道具で、使う側が今そろえる必要はありません。",
+    "fit": 20
+   },
+   "jingyaogong/minimind": {
+    "v": "ref",
+    "one": "小さなAIを2時間で育てる",
+    "what": "小さな言語モデルを、ゼロから2時間ほどで学習させられる教材です。",
+    "why": "AIがどうやって言葉を覚えるのか、仕組みを手で確かめたい人の読み物になります。",
+    "fit": 15
+   },
+   "addyosmani/agent-skills": {
+    "v": "skip",
+    "one": "開発者向けのAIスキル集",
+    "what": "AIにプログラムを書かせるときの品質を上げる、開発者向けのスキル集です。",
+    "why": "作るものがコードでない限り、出番はほとんどありません。",
+    "fit": 25
+   },
+   "JuliusBrussee/caveman": {
+    "v": "ref",
+    "one": "AIの返事を短くして節約",
+    "what": "AIの答えや道具の出力を短く削り、使用量を減らす仕組みです。",
+    "why": "利用枠がすぐ尽きる悩みには、こういう節約の発想もある、と知っておくと役立ちます。",
+    "fit": 40,
+    "area": "作業"
+   },
+   "VoltAgent/awesome-design-md": {
+    "v": "ref",
+    "one": "有名ブランドの見た目の決まり集",
+    "what": "有名ブランドの色や文字の決まりを、AIが読める形でまとめた見本集です。",
+    "why": "「あのブランドっぽく」と頼むより、手本を一枚渡すほうが話が早い、ということがよく分かります。",
+    "fit": 70,
+    "area": "デザイン"
+   },
+   "ZhuLinsen/daily_stock_analysis": {
+    "v": "ng",
+    "one": "株の分析を自動で行う",
+    "what": "AIが株価やニュースを集めて、売買の判断材料を毎日まとめる仕組みです。",
+    "why": "お金の判断をAIに任せるのは危ないので、おすすめしません。",
+    "fit": 0
+   },
+   "coreyhaines31/marketingskills": {
+    "v": "consider",
+    "one": "売るための文章をAIに教える",
+    "what": "広告の文章やSEO、数字の見方など、マーケティングの仕事をAIに教えるスキル集です。",
+    "why": "SNSの投稿文を頼むとき、読んだ人に動いてもらうための型を最初から踏まえて書いてくれます。",
+    "fit": 80,
+    "area": "SNS",
+    "case": {
+     "title": "新商品のインスタ投稿",
+     "ask": "この新商品の写真と特徴から、インスタの投稿文を3パターン作って。保存したくなる一言も入れて。",
+     "result": "書き出しの違う投稿文が3つ並び、それぞれが狙っている反応の説明も添えられます。"
+    }
+   },
+   "Anil-matcha/Open-Generative-AI": {
+    "v": "ng",
+    "one": "制限なしの画像・動画生成",
+    "what": "内容の制限を外して、画像や動画を作れるとうたう生成ツールです。",
+    "why": "安全のための制限を外す作りで、権利や規約の面で問題になりやすいのでおすすめしません。",
+    "fit": 0
+   },
+   "ggml-org/llama.cpp": {
+    "v": "skip",
+    "one": "AIを自分のパソコンで動かす",
+    "what": "言語モデルを、手元のパソコンで動かすための土台になるソフトです。",
+    "why": "多くの道具の裏側で使われていますが、自分で触る必要はまずありません。",
+    "fit": 20
+   },
+   "openvinotoolkit/openvino": {
+    "v": "skip",
+    "one": "AIを速く動かす開発キット",
+    "what": "Intel製の、AIの処理を速くするための開発キットです。",
+    "why": "AIを組み込んだ製品を作る人のためのもので、使う側には縁が薄いです。",
+    "fit": 10
+   },
+   "JustVugg/colibri": {
+    "v": "skip",
+    "one": "大きなAIを手元の機械で",
+    "what": "大きな言語モデルを、手持ちのパソコンの部品を組み合わせて動かす仕組みです。",
+    "why": "技術としては面白いのですが、準備に専門の知識がいります。",
+    "fit": 15
+   },
+   "CopilotKit/OpenBot": {
+    "v": "skip",
+    "one": "自前で立てるAIチャット",
+    "what": "自分のサーバーに置いて使う、AIチャットの土台です。",
+    "why": "会社で独自のチャットを作る人向けで、個人で使うなら既存のアプリで足ります。",
+    "fit": 20
+   },
+   "vercel-labs/agent-desktop": {
+    "v": "skip",
+    "one": "AIがパソコンを操作する",
+    "what": "AIにパソコンの画面操作をさせるための、開発者向けの道具です。",
+    "why": "同じことはClaudeのアプリでもできるようになっていて、改めて入れる必要は少なめです。",
+    "fit": 25
+   },
+   "Leonxlnx/taste-skill": {
+    "v": "ref",
+    "one": "見本を見せて作らせるデザイン",
+    "what": "見本の画像やブラウザでの確認を使って、ありきたりでない画面をAIに作らせるスキルです。",
+    "why": "「見本を渡して、仕上がりを目で確かめさせる」という頼み方は、どの道具でも真似できます。",
+    "fit": 75,
+    "area": "デザイン"
+   },
+   "tashfeenahmed/freellmapi": {
+    "v": "ng",
+    "one": "無料のAIを束ねる中継",
+    "what": "たくさんの無料のAIサービスを、一つの窓口からまとめて使えるようにするものです。",
+    "why": "各サービスの規約に触れる恐れがあり、入力した内容の行き先も追いにくいのでおすすめしません。",
+    "fit": 0
+   },
+   "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "v": "ref",
+    "one": "画面づくりの決まりごと集",
+    "what": "アプリやサイトの画面を作るための、デザインの決まりごとを詰め込んだスキルです。",
+    "why": "配色や余白の考え方が網羅されていて、デザインの基礎を学ぶ読み物として使えます。",
+    "fit": 60,
+    "area": "デザイン"
+   },
+   "blader/humanizer": {
+    "v": "consider",
+    "one": "AIっぽい文章を人の文に",
+    "what": "文章から、AIが書いたような決まり文句や癖を見つけて直すスキルです。",
+    "why": "AIに下書きさせたブログや投稿を、自分の声に戻す仕上げの一手間を任せられます。",
+    "fit": 85,
+    "area": "作業",
+    "case": {
+     "title": "ブログ記事の仕上げ",
+     "ask": "この下書きのAIっぽい言い回しを直して。意味は変えずに、私の話し方に寄せて。",
+     "result": "決まり文句が消えた文章と一緒に、どこをなぜ変えたかの一覧が返ってきます。"
+    }
+   },
+   "Niko1221/Strata": {
+    "v": "skip",
+    "one": "中国製AIを手元で動かす",
+    "what": "特定の言語モデルを、家庭用のパソコンで動かすための仕組みです。",
+    "why": "準備に手間がかかるうえ、普段使いならアプリ版のAIで十分です。",
+    "fit": 10
+   },
+   "multica-ai/andrej-karpathy-skills": {
+    "v": "ref",
+    "one": "AIとのつき合い方を1枚に",
+    "what": "著名な研究者の気づきをもとに、AIにコードを書かせるときの注意を1枚の設定にまとめたものです。",
+    "why": "短いので一度読んでみてください。頼み方の勘所は、作る仕事にも通じます。",
+    "fit": 45,
+    "area": "作業"
+   },
+   "harry0703/MoneyPrinterTurbo": {
+    "v": "ref",
+    "one": "テーマから短い動画を自動生成",
+    "what": "テーマを入れるだけで、台本から映像、音声までそろった短い動画を作る仕組みです。",
+    "why": "そのまま投稿すると似た動画になりがちです。自動化の流れを知る教材として見るのがちょうどいい距離です。",
+    "fit": 60,
+    "area": "動画"
+   },
+   "Donchitos/Claude-Code-Game-Studios": {
+    "v": "skip",
+    "one": "AIでゲームを作るチーム",
+    "what": "Claude Codeに、ゲーム会社のような役割分担を持たせる仕組みです。",
+    "why": "ゲーム開発に特化していて、映像やデザインの仕事とは方向が違います。",
+    "fit": 15
+   },
+   "mjmirza/app-store-compliance": {
+    "v": "skip",
+    "one": "アプリ審査の落とし穴集",
+    "what": "アプリストアの審査で落ちやすい点と、その直し方をまとめたものです。",
+    "why": "自分でアプリを出す段階になったら役立ちます。今は覚えておくだけで十分です。",
+    "fit": 15
+   },
+   "Vincentwei1021/video-shotcraft": {
+    "v": "consider",
+    "one": "カメラワークで指示する商品動画",
+    "what": "Remotionで商品紹介の映像を作るための、カット割りの型と動きの見本を集めたスキルです。",
+    "why": "「ゆっくり寄る」「横に流す」といった撮り方の言葉で、AIに映像を頼めるようになります。",
+    "fit": 85,
+    "area": "動画",
+    "case": {
+     "title": "ハンドクリームの紹介動画",
+     "ask": "この商品写真で15秒の紹介動画を作って。最初はゆっくり寄って、最後に商品名を出して。",
+     "result": "カットごとに動きの付いた試作が返ってきます。音楽の拍に合わせた切り替えも入っています。"
+    }
+   },
+   "xerj-org/xerj": {
+    "v": "skip",
+    "one": "AI向けの検索エンジン",
+    "what": "資料やコードをまとめて検索できるようにする、AI向けの検索の仕組みです。",
+    "why": "たくさんの資料を扱う開発者向けで、個人の作業ではまだ出番がありません。",
+    "fit": 15
    }
-  }
+  },
+  "scanned": 577,
+  "ai": 194
  }
 ]
