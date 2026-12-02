@@ -53,7 +53,7 @@ section{padding-block:clamp(56px,8vw,104px)}
 .top{display:flex;align-items:center;gap:14px;padding-block:22px;font:500 13px var(--f-en)}
 .brand{font:700 14px var(--f-en);letter-spacing:.24em;color:var(--ink);text-decoration:none}
 .top .sub{color:var(--ink-2);margin-right:auto;letter-spacing:.04em;white-space:nowrap}
-@media (max-width:420px){.top .sub{display:none}.top select{margin-left:auto}}
+@media (max-width:420px){.top .sub{display:none}.top select{margin-left:auto}.top{gap:8px}.top .brand{letter-spacing:.16em}.top .home{padding:6px 10px}.top .home svg{display:none}.top select{padding:6px 8px}}
 .top select{font:600 13px var(--f-en);color:var(--ink);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
 
 /* 表紙 */
@@ -233,6 +233,10 @@ footer{padding-block:clamp(56px,8vw,96px);color:var(--ink-2);font-size:14px;line
 footer .in-wrap{display:grid;gap:12px}
 footer p{margin:0;max-width:44em}
 footer .brand{font-size:13px}
+.top .home{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--f-jp);letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);white-space:nowrap}
+.top .home:hover{border-color:var(--matcha);color:var(--matcha)}
+.back{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;font:700 14px var(--f-jp);color:#F4F7F2;background:var(--matcha);padding:12px 22px;border-radius:8px;text-decoration:none}
+.back:hover{background:var(--matcha-2)}
 
 @media (max-width:640px){
   .row>summary{grid-template-columns:34px 38px minmax(0,1fr);gap:6px 12px;padding:18px 0}
@@ -254,6 +258,7 @@ footer .brand{font-size:13px}
 <header class="in-wrap top">
   <a class="brand" href="/">NOKTOA</a><span class="sub">AI Tool Radar</span>
   <select id="week" aria-label="週を選ぶ"></select>
+  <a class="home" href="/"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H2M5.5 1.5 2 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>トップへ戻る</a>
 </header>
 
 <main lang="ja">
@@ -318,6 +323,7 @@ footer .brand{font-size:13px}
     <p class="jp">毎週月曜の朝に更新します。</p>
     <p class="jp">判定は、公開されている説明を読んだうえでのNOKTOAの見立てです。手元でまだ試していない道具もあるので、使う前に利用条件を確かめてください。</p>
     <p class="jp">「入れてみる」で選んだ結果は、この端末の中にだけ残ります。</p>
+    <a class="back" href="/"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H2M5.5 1.5 2 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>NOKTOAのトップへ戻る</a>
   </div>
 </footer>
 
