@@ -466,7 +466,7 @@ document.addEventListener("click", e => {
 });
 
 fetch("reports.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
-  reports = d.sort((a, b) => b.date.localeCompare(a.date));
+  reports = (Array.isArray(d) ? d : d.weeks.map(w => ({...w, verdicts: d.verdicts}))).sort((a, b) => b.date.localeCompare(a.date));
   $("week").innerHTML = reports.map((w, i) => `<option value="${i}">${esc(w.date.replaceAll("-", "."))}</option>`).join("");
   $("week").onchange = e => { wi = +e.target.value; renderAll(); };
   renderAll();
