@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>個人情報の取り扱い｜GOOD SPEED株式会社</title>
+<meta name="description" content="GOOD SPEED株式会社の、個人情報の取り扱いについて。">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="color-scheme" content="only light">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+/* GOOD SPEED v3（2026-12-07）共通
+   型：白基調（サンローラン型）× 通電。動きは縦だけ・点滅なし。?reduce=1 で全停止。 */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{
+  --bg:#FAFAF8;--ink:#111110;--sub:#5F5D57;--line:#E1DFD9;--body2:#3E3D39;
+  --pos:#C8302A;--neg:#E2B53A; /* 船のDC配線色：プラス=赤／マイナス=黄 */
+  --en:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+  --ja:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  --e:cubic-bezier(.16,1,.3,1);
+  --pad:64px;--wx:28px;
+  interpolate-size:allow-keywords;
+  color-scheme:only light;
+  accent-color:var(--pos);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:var(--ja);font-size:16px;line-height:1.95;letter-spacing:.02em;
+  word-break:keep-all;line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:contents}
+:focus-visible{outline:2px solid var(--pos);outline-offset:3px}
+.num{font-family:var(--en);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}
+.wrap{max-width:1760px;margin:0 auto;padding:0 var(--pad) 0 calc(var(--pad) + 16px)}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;font-size:13px;transition:top .3s var(--e)}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+h1,h2,h3{font-feature-settings:"palt";text-wrap:balance}
+h2{font-weight:600;font-size:clamp(32px,4.45vw,64px);line-height:1.32;letter-spacing:.015em}
+h3{font-weight:600}
+.lead{font-size:16px;color:var(--body2);max-width:29em;text-wrap:pretty}
+section{padding:152px 0;position:relative}
+
+/* ボタンと文字リンク */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:56px;padding:0 34px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;letter-spacing:.06em;transition:background .35s}
+.btn:hover{background:var(--pos)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.55;cursor:progress}
+.ar{flex:none;width:22px;height:9px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .6s var(--e)}
+a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
+.tx{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-weight:600;letter-spacing:.06em;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
+
+/* 画面左を走る一本の線（読み進んだ量） */
+#wire{position:fixed;left:var(--wx);top:0;width:1px;height:100vh;height:100lvh;background:var(--line);z-index:15;pointer-events:none}
+#wire i{position:absolute;inset:0;background:var(--pos);transform-origin:top;transform:scaleY(var(--p,0))}
+#wire b{position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--pos);top:calc(var(--p,0)*100% - 3px)}
+@keyframes wire-i{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wire-b{from{top:-3px}to{top:calc(100% - 4px)}}
+.sda #wire i{animation:wire-i linear both;animation-timeline:scroll(root block)}
+.sda #wire b{animation:wire-b linear both;animation-timeline:scroll(root block)}
+
+/* ───────── ヘッダー ───────── */
+.hd{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding:14px var(--pad) 14px calc(var(--pad) + 16px);color:#fff;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .35s,color .35s}
+.hd.hide{transform:translateY(-101%)}
+.hd.solid{color:var(--ink);background:rgba(250,250,248,.96);box-shadow:0 1px 0 var(--line)}
+.hd-logo{grid-column:2;font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.4em;margin-right:-.4em;padding:12px 4px;view-transition-name:gs-logo}
+.hd-menu,.hd-cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.1em}
+.hd-menu{justify-self:start}
+.hd-cta{justify-self:end;white-space:nowrap}
+.hd-menu i{display:grid;gap:6px;width:24px}
+.hd-menu i::before,.hd-menu i::after{content:"";height:1.2px;background:currentColor;transition:transform .5s var(--e)}
+.hd-menu:hover i::after{transform:scaleX(.6);transform-origin:left}
+.hd-cta span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .5s var(--e)}
+.hd-cta:hover span{background-size:100% 1px}
+.hd-cta .num{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:inline-grid;place-items:center;padding:0 6px;margin-left:-4px}
+.hd-cta .num[data-n="0"]{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+
+/* ───────── メニュー（Popover API） ───────── */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto;
+  opacity:0;transition:opacity .45s var(--e),overlay .45s allow-discrete,display .45s allow-discrete}
+.menu:popover-open{opacity:1}
+@starting-style{.menu:popover-open{opacity:0}}
+.menu::backdrop{background:transparent}
+.menu-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad) 14px calc(var(--pad) + 16px)}
+.menu-bar .hd-logo{view-transition-name:none}
+.menu-x{justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.1em}
+.menu-x i{position:relative;width:20px;height:20px}
+.menu-x i::before,.menu-x i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.2px;background:currentColor;transform:rotate(45deg)}
+.menu-x i::after{transform:rotate(-45deg)}
+.menu-in{max-width:1760px;margin:0 auto;padding:7vh var(--pad) 56px calc(var(--pad) + 16px);display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:end;min-height:calc(100% - 73px)}
+.menu ul{list-style:none}
+.menu li{opacity:0;transform:translateY(14px);transition:opacity .7s var(--e) calc(.05s*var(--i) + .12s),transform .7s var(--e) calc(.05s*var(--i) + .12s)}
+.menu:popover-open li{opacity:1;transform:none}
+@starting-style{.menu:popover-open li{opacity:0;transform:translateY(14px)}}
+.menu li a{display:inline-block;padding:10px 0;font-size:clamp(28px,4.2vw,56px);font-weight:600;letter-spacing:.015em;line-height:1.35;font-feature-settings:"palt"}
+.menu li a b{font-weight:600;background:linear-gradient(var(--pos),var(--pos)) 0 100%/0 2px no-repeat;transition:background-size .6s var(--e)}
+.menu li a:hover b{background-size:100% 2px}
+.menu-side{display:grid;gap:6px;font-size:16px;justify-items:start}
+.menu-side a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ───────── フォーム ───────── */
+#contact{padding:144px 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:104px;margin-top:72px;align-items:start}
+.chips{border:0;margin:0 0 36px;display:flex;flex-wrap:wrap;gap:10px}
+.chips legend{font-size:14px;margin-bottom:12px;color:var(--body2)}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;box-shadow:inset 0 0 0 1px #C9C6BE;font-size:15px;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.chips label:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
+.chips input:checked+span{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--pos);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.fld{display:block;margin-bottom:30px}
+.fld>span{display:block;font-size:14px;color:var(--body2);margin-bottom:2px}
+.fld em{font-style:normal;font-size:13px;margin-left:10px;color:var(--sub)}
+.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #A8A59D;color:inherit;font:inherit;font-size:17px;padding:10px 0;border-radius:0;caret-color:var(--pos);transition:border-color .3s}
+.fld textarea{resize:vertical;min-height:128px;field-sizing:content;max-height:420px}
+.fld input:hover,.fld textarea:hover{border-color:var(--ink)}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--pos)}
+.fld input:focus-visible,.fld textarea:focus-visible{outline:0;box-shadow:0 1px 0 var(--pos)}
+.fld .bad{border-color:var(--pos)}
+.fld .err{display:none;font-size:13px;color:var(--pos);margin-top:6px}
+.fld:has(.bad) .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{min-width:240px;margin-top:6px}
+.note{font-size:14px;color:var(--sub);margin-top:18px;line-height:1.85;text-wrap:pretty}
+.note a{text-decoration:underline;text-underline-offset:4px}
+.cf-done{border-top:2px solid var(--pos);padding-top:32px}
+.cf-done h3{font-size:24px;margin-bottom:10px}
+.cside dt{font-size:14px;color:var(--sub)}
+.cside dd{margin:0 0 30px}
+.cside .ml{display:inline-flex;align-items:center;min-height:48px;font-family:var(--en);font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:0;word-break:break-all;background:linear-gradient(var(--pos),var(--pos)) 0 calc(100% - 4px)/100% 2px no-repeat}
+.cside .tl{display:inline-flex;align-items:center;min-height:44px;font-family:var(--en);font-size:20px;letter-spacing:.03em}
+
+/* ───────── よくある質問 ───────── */
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:72px;align-items:start}
+.faqw>h2,.faqw>h3{font-size:clamp(24px,2.3vw,32px);line-height:1.5;letter-spacing:.02em}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;min-height:44px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:24px;line-height:1.75}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:0 0 15px;height:15px;margin-top:8px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.3px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.3px 100% no-repeat;transition:transform .5s var(--e)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size .55s var(--e),opacity .55s var(--e),content-visibility .55s allow-discrete}
+.faq details[open]::details-content{block-size:auto;opacity:1}
+.faq details p{padding:0 48px 28px 0;color:var(--body2);text-wrap:pretty}
+
+/* ───────── フッター：大きな社名が、下から灯る ───────── */
+.ft{position:relative;background:#0B0B0B;color:#F4F3EF;--line:#2A2A27;--sub:#A9A7A1;padding:112px 0 0;overflow:hidden}
+.ft-top{display:grid;grid-template-columns:1.45fr 1fr;gap:72px;align-items:start}
+.ft-top p{font-size:15px;line-height:1.95}
+.ft-top a{display:inline-flex;align-items:center;min-height:36px}
+.ft-nav{list-style:none;columns:2;column-gap:40px;font-size:15px}
+.ft-nav li{break-inside:avoid}
+.ft-nav a{min-height:42px;white-space:nowrap;background:linear-gradient(var(--pos),var(--pos)) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .6s var(--e)}
+.ft-nav a:hover{background-size:100% 1px}
+.ft-mark{position:relative;margin-top:104px;font-family:var(--en);font-weight:700;font-size:13vw;line-height:.8;letter-spacing:-.04em;white-space:nowrap;padding:0 var(--pad) 0 calc(var(--pad) + 16px - .06em);user-select:none}
+.ft-mark span{display:inline-block;color:transparent;-webkit-text-stroke:1px #3A3A37}
+.ft-mark span+span{position:absolute;inset:0;padding:inherit;color:#F4F3EF;-webkit-text-stroke:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--e)}
+.ft-mark.v span+span{clip-path:inset(0 0 0 0)}
+@keyframes fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sda .ft-mark span+span{transition:none;animation:fill linear both;animation-timeline:view();animation-range:entry 15% entry 135%}
+.ft-tm{font-size:13px;color:var(--sub);line-height:1.85;padding:40px var(--pad) 0 calc(var(--pad) + 16px);text-wrap:pretty}
+.ft-tm a{text-decoration:underline;text-underline-offset:3px}
+.ft-bottom{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px var(--pad) 28px calc(var(--pad) + 16px);margin-top:30px;font-size:13px;color:var(--sub)}
+.ft-bottom a{min-height:44px;display:inline-flex;align-items:center}
+.ft-bottom a:hover{color:#fff}
+
+.sp-cta{display:none}
+
+@media (max-width:860px){
+  :root{--pad:20px;--wx:10px}
+  body{font-size:15px}
+  .wrap,.ft-tm{padding-left:30px}
+  .hd,.menu-bar{padding:6px 14px 6px 26px;gap:8px}
+  .hd-logo{font-size:12px;letter-spacing:.3em;margin-right:-.3em}
+  .hd-menu span,.menu-x span{display:none}
+  .hd-cta{letter-spacing:.02em;gap:9px}
+  .hd-cta .num{margin-left:0}
+  .menu-in{grid-template-columns:1fr;gap:36px;padding:4vh 20px 48px 30px;align-items:start;min-height:0}
+  section{padding:96px 0}
+  h2{font-size:clamp(30px,8.6vw,40px);line-height:1.36}
+  .lead{font-size:15px}
+  #contact{padding:96px 0}
+  .cgrid{grid-template-columns:1fr;gap:64px;margin-top:40px}
+  .two{grid-template-columns:1fr}
+  .send{width:100%}
+  .faqw{grid-template-columns:1fr;gap:24px}
+  .faq summary{font-size:16px;padding:20px 0}
+  .faq details p{padding-right:8px}
+  .ft{padding-top:80px}
+  .ft-top{grid-template-columns:1fr;gap:44px}
+  .ft-nav{column-gap:18px;letter-spacing:0}
+  .ft-nav a,.ft-top a{min-height:44px}
+  .ft-mark{margin-top:72px;padding:0 14px 0 28px}
+  .ft-bottom{padding:12px 20px calc(88px + env(safe-area-inset-bottom)) 30px;flex-wrap:wrap}
+  .sp-cta{display:grid;grid-template-columns:1.5fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);
+    background:var(--bg);color:var(--ink);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .5s var(--e)}
+  .sp-cta.on{transform:none}
+  .sp-cta a{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:600;font-size:15px;letter-spacing:.04em}
+  .sp-cta a:first-child{background:var(--ink);color:#fff}
+  .sp-cta a+a+a{box-shadow:-1px 0 0 var(--line)}
+}
+
+/* ページ間の切り替え：静かに溶ける */
+::view-transition-old(root){animation:.35s var(--e) both vt-out}
+::view-transition-new(root){animation:.55s var(--e) .05s both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+
+.reduce{scroll-behavior:auto}
+.reduce *,.reduce *::before,.reduce *::after{transition:none!important;animation:none!important}
+.reduce .ft-mark span+span{clip-path:none}
+
+/* 文章だけのページ（個人情報・404） */
+.tp h1{font-weight:600;font-size:clamp(31px,4vw,56px);line-height:1.36;letter-spacing:.015em}
+.txt{padding-top:176px;padding-bottom:152px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:72px;align-items:start}
+.bd-t{max-width:38em}
+.bd-t h2{font-size:20px;line-height:1.6;letter-spacing:.02em;margin:52px 0 8px}
+.bd-t p{color:var(--body2);text-wrap:pretty}
+.bd-t p+p{margin-top:14px}
+.bd-t a{text-decoration:underline;text-underline-offset:5px;display:inline-flex;min-height:44px;align-items:center}
+.nf{min-height:86svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-top:120px;padding-bottom:96px}
+.nf>svg{width:min(640px,100%);overflow:visible;margin-bottom:24px;fill:none;stroke-width:1.6}
+.nf .p{stroke:var(--pos);stroke-width:3}
+.nf .k,.nf .o{stroke:var(--ink)}
+.nf p{color:var(--body2)}
+.nf .btn{color:#fff}
+@media (max-width:860px){
+  .txt{grid-template-columns:1fr;gap:32px;padding-top:120px;padding-bottom:96px}
+}
+
+</style>
+</head>
+<body class="tp">
+<a class="skip" href="#main">本文へ移動</a>
+<div id="wire" aria-hidden="true"><i></i><b></b></div>
+<header class="hd solid" id="hd" data-solid="1">
+  <button class="hd-menu" type="button" popovertarget="menu" aria-label="メニューを開く"><i aria-hidden="true"></i><span>メニュー</span></button>
+  <a href="../" class="hd-logo" aria-label="GOOD SPEED トップへ">GOOD SPEED</a>
+  <a href="../#contact" class="hd-cta"><span>お問い合わせ</span></a>
+</header>
+<div id="menu" class="menu" popover aria-label="メニュー">
+  <div class="menu-bar">
+    <button class="menu-x" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="メニューを閉じる"><i aria-hidden="true"></i><span>閉じる</span></button>
+    <a href="../#top" class="hd-logo">GOOD SPEED</a>
+  </div>
+  <div class="menu-in">
+    <nav aria-label="メイン">
+      <ul>
+        <li style="--i:0"><a href="../garmin/"><b>Garmin 取扱製品</b></a></li>
+        <li style="--i:1"><a href="../#service"><b>船の電気工事</b></a></li>
+        <li style="--i:2"><a href="../#flow"><b>ご相談からお渡しまで</b></a></li>
+        <li style="--i:3"><a href="../#company"><b>会社概要</b></a></li>
+        <li style="--i:4"><a href="../#contact"><b>お問い合わせ</b></a></li>
+      </ul>
+    </nav>
+    <div class="menu-side">
+      <a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a>
+      <a href="tel:09042214430">090-4221-4430</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <div class="wrap txt" id="top">
+    <h1>個人情報の<wbr>取り扱い</h1>
+    <div class="bd-t">
+      <p>GOOD SPEED株式会社は、<wbr>お問い合わせで<wbr>お預かりした<wbr>個人情報を、<wbr>次のとおり取り扱います。</p>
+      <h2>お預かりする情報</h2>
+      <p>お名前、<wbr>メールアドレス、<wbr>電話番号、<wbr>船や機器についての情報、<wbr>ご相談の内容。<wbr>いずれも、<wbr>お問い合わせフォームに<wbr>ご自身で<wbr>入力いただいたものです。</p>
+      <h2>使いみち</h2>
+      <p>ご相談への返信、<wbr>お見積り、<wbr>工事や機器の手配のために<wbr>使います。<wbr>それ以外の目的では<wbr>使いません。</p>
+      <h2>第三者への提供</h2>
+      <p>法令にもとづく場合を除き、<wbr>ご本人の同意なく<wbr>第三者に<wbr>提供することはありません。</p>
+      <h2>このサイトが記録するもの</h2>
+      <p>迷惑な送信を防ぐため、<wbr>フォームを送信した方の<wbr>接続元を、<wbr>符号に変えて<wbr>一時的に記録します。<wbr>アクセス解析や<wbr>広告のための記録は<wbr>していません。</p>
+      <p>文字の表示に<wbr>Google&nbsp;Fontsを、<wbr>製品写真の表示に<wbr>Garmin&nbsp;Japanの<wbr>サイトを利用しており、<wbr>ページを開くと<wbr>それぞれに<wbr>接続が発生します。</p>
+      <h2>開示や削除のご希望</h2>
+      <p>お預かりした情報の<wbr>確認、<wbr>訂正、<wbr>削除をご希望のときは、<wbr>下記までご連絡ください。<wbr>ご本人であることを<wbr>確かめたうえで<wbr>対応します。</p>
+      <p>GOOD SPEED株式会社<br>代表取締役 黒﨑 淳之介<br><a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a></p>
+    </div>
+  </div>
+</main>
+<footer class="ft">
+  <div class="wrap ft-top">
+    <div>
+      <p>GOOD SPEED株式会社<br>〒212-0024<br>神奈川県川崎市幸区塚越2-260-20</p>
+      <p style="margin-top:16px"><a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a><br><a href="tel:09042214430">090-4221-4430</a></p>
+    </div>
+    <nav aria-label="フッター">
+      <ul class="ft-nav">
+        <li><a href="../garmin/">Garmin 取扱製品</a></li>
+        <li><a href="../#service">船の電気工事</a></li>
+        <li><a href="../#flow">ご相談からお渡しまで</a></li>
+        <li><a href="../#company">会社概要</a></li>
+        <li><a href="../#contact">お問い合わせ</a></li>
+        <li><a href="../privacy/">個人情報の取り扱い</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="ft-mark" aria-hidden="true" id="ftm"><span>GOOD SPEED</span><span>GOOD SPEED</span></p>
+  <p class="ft-tm">Garmin、Garminロゴおよび各製品名は、<wbr>Garmin&nbsp;Ltd.または<wbr>その子会社の商標です。</p>
+  <div class="ft-bottom">
+    <span>© 2026 GOOD SPEED Co., Ltd.</span>
+    <a href="#top">ページの先頭へ</a>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const R=/[?&]reduce=1/.test(location.search);
+const SP=matchMedia('(max-width:860px)'),HOV=matchMedia('(hover:hover)');
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const SDA=!R&&window.CSS&&CSS.supports('animation-timeline: scroll()');
+if(SDA)root.classList.add('sda');
+if(R)root.classList.add('reduce','on');
+
+/* メニュー：項目を押したら閉じる */
+const menu=$('#menu');
+if(!('popover' in HTMLElement.prototype)){$('.hd-menu').addEventListener('click',()=>location.hash='#contact')}
+else $$('a',menu).forEach(a=>a.addEventListener('click',()=>menu.hidePopover()));
+
+/* フッターの社名を幅いっぱいに */
+const ftm=$('#ftm'),fit=()=>{const sp=ftm.firstElementChild,cs=getComputedStyle(ftm);ftm.style.fontSize='100px';
+  const w=ftm.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);ftm.style.fontSize=(100*w/sp.getBoundingClientRect().width*.995)+'px'};
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+if(!SDA)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');o.disconnect()}}),{threshold:.6}).observe(ftm);
+
+/* フォーム（送信先があれば直接送信、なければメールを立ち上げる） */
+const form=(cf,opt={})=>{
+  const note=$('.note',cf),done=cf.nextElementSibling;
+  if(/[?&]sent=1/.test(location.search)){cf.hidden=true;done.hidden=false}
+  if(/[?&]sent=0/.test(location.search))note.textContent='送信できませんでした。お手数ですが、メールかお電話でご連絡ください。';
+  cf.elements.t.value=Date.now();
+  const chk=el=>{const v=el.value.trim();const b=!v||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));el.classList.toggle('bad',b);el.setAttribute('aria-invalid',String(b));return !b};
+  $$('[required]',cf).forEach(el=>{el.addEventListener('blur',()=>el.value&&chk(el));el.addEventListener('input',()=>el.classList.contains('bad')&&chk(el))});
+  cf.addEventListener('submit',async ev=>{ev.preventDefault();
+    let ok=true;$$('[required]',cf).forEach(el=>{if(!chk(el)&&ok){ok=false;el.focus()}});
+    if(!ok){note.textContent='入力が足りない項目があります。';return}
+    const ep=cf.dataset.endpoint,btn=$('.send',cf);
+    if(!ep){const d=Object.fromEntries(new FormData(cf));
+      const L=[`お名前：${d.name}`,`メール：${d.email}`,`電話：${d.tel||'なし'}`,`船：${d.boat||'なし'}`];
+      if(d.gear)L.push(`いまの機器：${d.gear}`);
+      if(d.install)L.push(`取付：${d.install}`);
+      if(d.models)L.push('見積りの機種：'+d.models);
+      location.href='mailto:kurosaki@gs-boat.com?subject='+encodeURIComponent(`【HPより】${d.kind}のご相談`)+'&body='+encodeURIComponent(L.join('\n')+'\n\n'+(d.msg||''));
+      note.textContent='メールが立ち上がりました。そのまま送信してください。';return}
+    btn.disabled=true;note.textContent='送信しています。';
+    try{const r=await fetch(ep,{method:'POST',body:new FormData(cf),headers:{'Accept':'application/json'}});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.ok)throw 0;
+      cf.hidden=true;done.hidden=false;done.focus();opt.done&&opt.done()}
+    catch(e){btn.disabled=false;note.textContent='送信できませんでした。お手数ですが、メールかお電話でご連絡ください。'}
+  });
+};
+
+/* 共通のスクロール：左の線・ヘッダー・下のボタン */
+const wire=$('#wire'),hd=$('#hd'),spcta=$('#spcta');
+let inContact=false,ly=scrollY,tk=0;const onScroll=[],onContact=[];
+const tick=()=>{tk=0;const y=scrollY,vh=innerHeight,m=root.scrollHeight-vh;
+  if(!SDA)wire.style.setProperty('--p',m>0?y/m:0);
+  spcta&&spcta.classList.toggle('on',y>vh*.8&&!inContact);
+  const keep=hd.dataset.solid?120:vh*.9;
+  if(!hd.dataset.solid)hd.classList.toggle('solid',y>keep);
+  if(y<=keep)hd.classList.remove('hide');else if(y>ly+4)hd.classList.add('hide');else if(y<ly-4)hd.classList.remove('hide');
+  ly=y;onScroll.forEach(f=>f(y,vh))};
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});
+addEventListener('resize',()=>{if(!tk)tk=requestAnimationFrame(tick)});
+if($('#contact'))new IntersectionObserver(es=>es.forEach(e=>{inContact=e.isIntersecting;onContact.forEach(f=>f());tick()}),{threshold:.05}).observe($('#contact'));
+const seen=(els,th=.2)=>{if(R){els.forEach(e=>e.classList.add('v'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:th});els.forEach(e=>io.observe(e))};
+
+tick();
+})();
+</script>
+</body>
+</html>
