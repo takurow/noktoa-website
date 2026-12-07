@@ -128,3 +128,13 @@ html.theater-on #fx { opacity: 0; }
 html.js:not(.reduce-motion) .steps.tl .step.in { opacity: .28; transition: opacity .9s var(--ease), transform 1.3s var(--ease); }
 html.js:not(.reduce-motion) .steps.tl .step.in.is-now { opacity: 1; }
 .reduce-motion .steps.tl::after, .reduce-motion .tl-head { display: none; }
+
+/* 携帯・狭い窓でも上部メニューを出す（2026-12-07）。ロゴと相談ボタンの下に1段足す */
+@media (max-width: 859px) {
+    :root { --header-h: 94px; }
+    .hwrap { grid-template-rows: 52px 42px; }
+    .site-header .hnav { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; }
+    .site-header .hnav a { min-height: 42px; font-size: 13px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: #434343; }
+    .hwrap .logo, .hwrap .btn { grid-row: 1; }
+    .feature .f-jacket { top: calc(var(--header-h) + 20px); }
+}
