@@ -39,6 +39,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 picture{display:contents}
+main{overflow-x:clip}
 :focus-visible{outline:2px solid var(--pos);outline-offset:3px}
 .num{font-family:var(--en);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}
 .wrap{max-width:1760px;margin:0 auto;padding:0 var(--pad) 0 calc(var(--pad) + 16px)}
@@ -76,6 +77,8 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
   padding:14px var(--pad) 14px calc(var(--pad) + 16px);color:#fff;
   transition:transform .55s cubic-bezier(.2,.7,.2,1),background-color .35s,color .35s}
 .hd.hide{transform:translateY(-101%)}
+/* 最初の映像の上で戻したとき、下の文字と重ならないように */
+.hd.dim{background:#000}
 .hd.solid{color:var(--ink);background:rgba(250,250,248,.96);box-shadow:0 1px 0 var(--line)}
 .hd-logo{grid-column:2;font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.4em;margin-right:-.4em;padding:12px 4px;view-transition-name:gs-logo}
 .hd-menu,.hd-cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.1em}
@@ -115,7 +118,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
 /* ───────── フォーム ───────── */
 #contact{padding:144px 0}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:104px;margin-top:72px;align-items:start}
-.chips{border:0;margin:0 0 36px;display:flex;flex-wrap:wrap;gap:10px}
+.chips{border:0;min-width:0;margin:0 0 36px;display:flex;flex-wrap:wrap;gap:10px}
 .chips legend{font-size:14px;margin-bottom:12px;color:var(--body2)}
 .chips label{position:relative}
 .chips input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -191,19 +194,19 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
   .hd-menu span,.menu-x span{display:none}
   .hd-cta{letter-spacing:.02em;gap:9px}
   .hd-cta .num{margin-left:0}
-  .menu-in{grid-template-columns:1fr;gap:36px;padding:4vh 20px 48px 30px;align-items:start;min-height:0}
+  .menu-in{grid-template-columns:minmax(0,1fr);gap:36px;padding:4vh 20px 48px 30px;align-items:start;min-height:0}
   section{padding:96px 0}
   h2{font-size:clamp(30px,8.6vw,40px);line-height:1.36}
   .lead{font-size:15px}
   #contact{padding:96px 0}
-  .cgrid{grid-template-columns:1fr;gap:64px;margin-top:40px}
-  .two{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:minmax(0,1fr);gap:64px;margin-top:40px}
+  .two{grid-template-columns:minmax(0,1fr)}
   .send{width:100%}
-  .faqw{grid-template-columns:1fr;gap:24px}
+  .faqw{grid-template-columns:minmax(0,1fr);gap:24px}
   .faq summary{font-size:16px;padding:20px 0}
   .faq details p{padding-right:8px}
   .ft{padding-top:80px}
-  .ft-top{grid-template-columns:1fr;gap:44px}
+  .ft-top{grid-template-columns:minmax(0,1fr);gap:44px}
   .ft-nav{column-gap:18px;letter-spacing:0}
   .ft-nav a,.ft-top a{min-height:44px}
   .ft-mark{margin-top:72px;padding:0 14px 0 28px}
@@ -215,6 +218,8 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
   .sp-cta a:first-child{background:var(--ink);color:#fff}
   .sp-cta a+a+a{box-shadow:-1px 0 0 var(--line)}
 }
+
+@media (max-width:359px){.ft-nav{columns:1}}
 
 /* ページ間の切り替え：静かに溶ける */
 ::view-transition-old(root){animation:.35s var(--e) both vt-out}
@@ -273,7 +278,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
 .cell+.cell{box-shadow:-1px 0 0 var(--line)}
 .cell::before{content:"";position:absolute;left:50%;top:0;width:3px;height:44px;margin-left:-1.5px;background:var(--pos);transform-origin:top;transform:scaleY(0);transition:transform .8s var(--e) calc(.5s + var(--i)*.28s)}
 .shelf.v .cell::before{transform:none}
-.cell .ph{aspect-ratio:1/1.06;display:grid;place-items:center;padding-top:52px}
+.cell .ph{aspect-ratio:1/1.06;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding-top:52px}
 .cell .ph img{width:100%;height:auto;max-width:400px;object-fit:contain;transition:transform 1.1s var(--e)}
 .cell:hover .ph img{transform:translateY(-8px)}
 .cell h3{font-size:clamp(18px,1.6vw,23px);letter-spacing:.02em;line-height:1.5}
@@ -359,15 +364,15 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
   .hero .sub{flex-direction:column;align-items:flex-start;gap:18px;padding:20px 20px 0 30px}
   .hero .sub nav{gap:28px}
   .slit{height:150vh}
-  .slit .copy{grid-template-columns:1fr;gap:22px;align-content:end;padding:0 20px 84px 30px}
+  .slit .copy{grid-template-columns:minmax(0,1fr);gap:22px;align-content:end;padding:0 20px 84px 30px}
   .slit .ap{clip-path:inset(calc(50% - var(--o,0)*50%) 0)}
   .slit .ap img{object-position:34% 50%}
   .slit .w{left:0;top:50%;width:100%;height:1px;margin:0;transform-origin:left;transform:scaleX(var(--dr,0))}
   .slit h2{font-size:10.4vw}
   .slit p{font-size:15px}
   #garmin{padding-top:96px}
-  .ghd,.sch{grid-template-columns:1fr;gap:26px}
-  .shelf{margin-top:56px;grid-template-columns:1fr 1fr}
+  .ghd,.sch{grid-template-columns:minmax(0,1fr);gap:26px}
+  .shelf{margin-top:56px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .cell{padding:0 16px 26px}
   .cell:nth-child(odd of .cell){box-shadow:none}
   .cell:nth-child(n+3 of .cell){border-top:1px solid var(--line)}
@@ -386,20 +391,20 @@ a:hover>.ar,button:hover>.ar{transform:translateX(5px)}
   .bd.has .l.on{stroke-width:7}
   .bd.draw .hull{stroke-width:5}
   .nds{display:none}
-  .svs{grid-template-columns:1fr;margin-top:24px}
+  .svs{grid-template-columns:minmax(0,1fr);margin-top:24px}
   .sv{padding:20px 0 24px}
   .sv button{font-size:20px}
   .sv p{margin-top:4px}
   .night{height:62vh}
   .night img{object-position:78% 50%}
-  .steps{grid-template-columns:1fr;gap:26px;margin-top:44px;padding:0 0 0 34px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:44px;padding:0 0 0 34px}
   .steps::before{left:5px;right:auto;top:14px;bottom:14px;width:1px;height:auto}
   .steps::after{left:4px;right:auto;top:14px;bottom:14px;width:3px;height:auto;transform-origin:top;transform:scaleY(var(--fp,0))}
   .steps li::before{left:-34px;top:9px}
   #flow{padding-bottom:88px}
   #flow .faqw{margin-top:80px}
-  .co{grid-template-columns:1fr;gap:30px}
-  .co dl{grid-template-columns:6.4em 1fr}
+  .co{grid-template-columns:minmax(0,1fr);gap:30px}
+  .co dl{grid-template-columns:6.4em minmax(0,1fr)}
   .co dt,.co dd{padding:18px 0}
   .co dd a{min-height:44px}
 }
@@ -729,8 +734,8 @@ let inContact=false,ly=scrollY,tk=0;const onScroll=[],onContact=[];
 const tick=()=>{tk=0;const y=scrollY,vh=innerHeight,m=root.scrollHeight-vh;
   if(!SDA)wire.style.setProperty('--p',m>0?y/m:0);
   spcta&&spcta.classList.toggle('on',y>vh*.8&&!inContact);
-  const keep=hd.dataset.solid?120:vh*.9;
-  if(!hd.dataset.solid)hd.classList.toggle('solid',y>keep);
+  const keep=hd.dataset.solid?120:24;
+  if(!hd.dataset.solid){hd.classList.toggle('solid',y>vh*.9);hd.classList.toggle('dim',y>24&&y<=vh*.9)}
   if(y<=keep)hd.classList.remove('hide');else if(y>ly+4)hd.classList.add('hide');else if(y<ly-4)hd.classList.remove('hide');
   ly=y;onScroll.forEach(f=>f(y,vh))};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});
