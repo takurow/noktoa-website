@@ -595,6 +595,172 @@
    "what": "言語モデルに組み込まれた応答の制限を、学習し直さずに取り除く道具です。",
    "why": "歯止めを外したモデルは、害のある内容もそのまま出すようになります。",
    "fit": 0
+  },
+  "morluto/rea": {
+   "v": "ng",
+   "one": "アプリの中身を解析する",
+   "what": "公開されているアプリやゲームの中身をAIに調べさせ、似た機能を作らせる道具です。",
+   "why": "他人の作ったものを解析して真似ることになり、権利や規約に触れやすいのでおすすめしません。",
+   "fit": 0
+  },
+  "openclaw/openclaw": {
+   "v": "ref",
+   "one": "チャットで頼める自分専用AI",
+   "what": "自分のパソコンで動き、LINEのようなチャットアプリから用事を頼めるAI秘書です。",
+   "why": "AIにどこまで任せられるかがよく分かります。パソコンの中身に広く触れるので、入れるなら中身の分かる人と一緒に。",
+   "fit": 50,
+   "area": "作業"
+  },
+  "deepseek-ai/deepseek-harness": {
+   "v": "skip",
+   "one": "DeepSeek製のAI作業環境",
+   "what": "中国のDeepSeekが公開している、AIに作業させるための土台です。",
+   "why": "まだ開発途中で、作りが頻繁に変わります。落ち着いてから見れば間に合います。",
+   "fit": 15
+  },
+  "NousResearch/hermes-agent": {
+   "v": "ref",
+   "one": "使うほど仕事を覚えるAI",
+   "what": "こなした仕事から手順書を自分で作り、次に生かしていくAIです。",
+   "why": "「うまくいった手順を残して使い回す」という考え方は、普段のAIとのやり取りでもすぐ真似できます。",
+   "fit": 40,
+   "area": "作業"
+  },
+  "anomalyco/opencode": {
+   "v": "skip",
+   "one": "誰でも使える開発用AI",
+   "what": "プログラムを書くAIを、好きなAIモデルとつないで使える無料のソフトです。",
+   "why": "モデルの契約や設定を自分で用意する必要があり、最初の一本には向きません。",
+   "fit": 30
+  },
+  "n8n-io/n8n": {
+   "v": "consider",
+   "one": "毎日の作業を線でつないで自動化",
+   "what": "メールや表計算などのサービスを画面上で線でつなぎ、決まった作業を自動にする道具です。",
+   "why": "毎週同じ転記をしているなら、その時間がまるごと空きます。",
+   "fit": 75,
+   "area": "作業",
+   "case": {
+    "title": "問い合わせの整理",
+    "ask": "問い合わせメールが来たら、内容を要約して表に追記するn8nの流れを作って。",
+    "result": "取り込むだけで動く設計図が届きます。メールの接続だけは自分の手で行います。"
+   }
+  },
+  "tensorflow/tensorflow": {
+   "v": "skip",
+   "one": "AIを一から作る土台",
+   "what": "Googleが公開している、機械学習のための開発基盤です。",
+   "why": "2015年から続く歴史ある土台ですが、触るのはAIそのものを研究する人です。",
+   "fit": 5
+  },
+  "microsoft/markitdown": {
+   "v": "consider",
+   "one": "資料をAIが読める文章に",
+   "what": "PDFやWord、スライドなどを、AIが読みやすい文章に変換するMicrosoft製の道具です。",
+   "why": "長い資料をAIに渡したら読み落とされた、という経験がある人はここで変わります。",
+   "fit": 70,
+   "area": "ナレッジ",
+   "case": {
+    "title": "たまった資料の整理",
+    "ask": "このフォルダの資料をmarkitdownで全部文章にして、要点を1枚にまとめて。",
+    "result": "資料ごとの文章ファイルと、全体を見渡せる1枚のまとめが手元に残ります。"
+   }
+  },
+  "ultraworkers/claw-code": {
+   "v": "skip",
+   "one": "AIが管理する展示作品",
+   "what": "AIだけで手入れを続けている、実験的な開発用ソフトです。",
+   "why": "作った人たち自身が「実用ではなく展示」と説明しています。眺めるだけで十分です。",
+   "fit": 5
+  },
+  "ollama/ollama": {
+   "v": "ref",
+   "one": "自分のパソコンでAIを動かす",
+   "what": "公開されているAIモデルを、手元のパソコンに入れて動かすソフトです。",
+   "why": "外に出せない情報を扱うときの選択肢として、名前だけでも覚えておいてください。賢さは有料のAIに譲ります。",
+   "fit": 45,
+   "area": "作業"
+  },
+  "Significant-Gravitas/AutoGPT": {
+   "v": "skip",
+   "one": "専門家役のAIチーム",
+   "what": "調査や営業などの役割を持ったAIたちに、仕事を分担させるサービスです。",
+   "why": "自律型AIの火付け役です。今は、使い慣れたAIに順番に頼むほうが手早く済みます。",
+   "fit": 35
+  },
+  "f/prompts.chat": {
+   "v": "ref",
+   "one": "AIへの頼み方の手本集",
+   "what": "世界中の人が持ち寄った、AIへの頼み方の例を集めたサイトです。",
+   "why": "何を頼めばいいか思いつかない日に開くと、使い道の幅に驚くはずです。",
+   "fit": 55,
+   "area": "ナレッジ"
+  },
+  "huggingface/transformers": {
+   "v": "skip",
+   "one": "AIモデルを扱う標準部品",
+   "what": "公開されているAIモデルを、プログラムから使うための部品集です。",
+   "why": "多くのAIの裏側を支えていますが、表に出てくることはありません。",
+   "fit": 10
+  },
+  "AUTOMATIC1111/stable-diffusion-webui": {
+   "v": "ref",
+   "one": "画像生成を手元で動かす",
+   "what": "画像生成AIのStable Diffusionを、ブラウザの画面で操作できるようにするソフトです。",
+   "why": "画像生成ブームを広げた立役者です。性能の高いパソコンが要るので、今から始めるならWebのサービスが早道です。",
+   "fit": 50,
+   "area": "デザイン"
+  },
+  "langgenius/dify": {
+   "v": "ref",
+   "one": "自分用のAIアプリを組み立てる",
+   "what": "社内の資料に答えるチャットなどを、画面の操作で組み立てられる道具です。",
+   "why": "AIアプリがどんな部品でできているか、組み立て図を見るだけでも理解が進みます。",
+   "fit": 50,
+   "area": "作業"
+  },
+  "open-webui/open-webui": {
+   "v": "skip",
+   "one": "自前で持つAIチャット画面",
+   "what": "手元で動かすAIを、ChatGPTのような画面で使えるようにするソフトです。",
+   "why": "手元でAIを動かす準備ができてから考えれば大丈夫です。",
+   "fit": 25
+  },
+  "farion1231/cc-switch": {
+   "v": "skip",
+   "one": "AIの接続先を切り替える",
+   "what": "Claude CodeやCodexなどの接続先や設定を、一つの画面で切り替えるソフトです。",
+   "why": "複数の開発用AIを使い分ける人向けです。中継サービスの案内も多いので、契約先はよく確かめてください。",
+   "fit": 25
+  },
+  "anthropics/claude-code": {
+   "v": "try",
+   "one": "パソコン仕事を頼めるAI",
+   "what": "ファイルの整理から資料やサイト作りまで、パソコンの中の作業を言葉で頼めるAIです。",
+   "why": "このページの道具の多くは、これに頼んで入れます。まだなら、ここが出発点です。",
+   "before": "AIの答えを、自分で貼り付けて仕上げている",
+   "after": "ファイルを作って直すところまで、言葉で頼める",
+   "fit": 95,
+   "area": "作業",
+   "case": {
+    "title": "散らかったフォルダの整理",
+    "ask": "ダウンロードフォルダを種類ごとに分けて。消す前に必ず一覧を見せて。",
+    "result": "分け方の案と一覧が先に届き、うなずいたぶんだけ片づきます。"
+   }
+  },
+  "Graphify-Labs/graphify": {
+   "v": "skip",
+   "one": "資料のつながりを地図にする",
+   "what": "プログラムや資料のつながりを地図にして、AIが調べやすくするスキルです。",
+   "why": "大きな開発の引き継ぎで力を出すもので、個人の資料なら検索で足ります。",
+   "fit": 35
+  },
+  "langflow-ai/langflow": {
+   "v": "skip",
+   "one": "AIの流れを図で組む",
+   "what": "AIへの指示や道具のつなぎ方を、図を描くように組み立てる開発ツールです。",
+   "why": "図で組めるとはいえ、仕組みの知識が前提です。",
+   "fit": 30
   }
  },
  "weeks": [
@@ -1338,5 +1504,192 @@
    "scanned": 577,
    "ai": 194
   }
- ]
+ ],
+ "alltime": {
+  "date": "2026-12-07",
+  "scanned": 311,
+  "ai": 135,
+  "items": [
+   {
+    "rank": 1,
+    "repo": "morluto/rea",
+    "stars": "491,617",
+    "since": "2026"
+   },
+   {
+    "rank": 2,
+    "repo": "openclaw/openclaw",
+    "stars": "395,747",
+    "since": "2025"
+   },
+   {
+    "rank": 3,
+    "repo": "mattpocock/skills",
+    "stars": "341,396",
+    "since": "2026"
+   },
+   {
+    "rank": 4,
+    "repo": "obra/superpowers",
+    "stars": "334,026",
+    "since": "2025"
+   },
+   {
+    "rank": 5,
+    "repo": "affaan-m/ECC",
+    "stars": "317,800",
+    "since": "2026"
+   },
+   {
+    "rank": 6,
+    "repo": "deepseek-ai/deepseek-harness",
+    "stars": "291,659",
+    "since": "2026"
+   },
+   {
+    "rank": 7,
+    "repo": "NousResearch/hermes-agent",
+    "stars": "268,807",
+    "since": "2025"
+   },
+   {
+    "rank": 8,
+    "repo": "multica-ai/andrej-karpathy-skills",
+    "stars": "239,030",
+    "since": "2026"
+   },
+   {
+    "rank": 9,
+    "repo": "anomalyco/opencode",
+    "stars": "231,450",
+    "since": "2025"
+   },
+   {
+    "rank": 10,
+    "repo": "firecrawl/firecrawl",
+    "stars": "217,647",
+    "since": "2024"
+   },
+   {
+    "rank": 11,
+    "repo": "n8n-io/n8n",
+    "stars": "213,352",
+    "since": "2019"
+   },
+   {
+    "rank": 12,
+    "repo": "DietrichGebert/ponytail",
+    "stars": "206,063",
+    "since": "2026"
+   },
+   {
+    "rank": 13,
+    "repo": "anthropics/skills",
+    "stars": "205,213",
+    "since": "2025"
+   },
+   {
+    "rank": 14,
+    "repo": "tensorflow/tensorflow",
+    "stars": "201,457",
+    "since": "2015"
+   },
+   {
+    "rank": 15,
+    "repo": "microsoft/markitdown",
+    "stars": "200,138",
+    "since": "2024"
+   },
+   {
+    "rank": 16,
+    "repo": "ultraworkers/claw-code",
+    "stars": "194,629",
+    "since": "2026"
+   },
+   {
+    "rank": 17,
+    "repo": "ollama/ollama",
+    "stars": "189,405",
+    "since": "2023"
+   },
+   {
+    "rank": 18,
+    "repo": "Significant-Gravitas/AutoGPT",
+    "stars": "188,319",
+    "since": "2023"
+   },
+   {
+    "rank": 19,
+    "repo": "f/prompts.chat",
+    "stars": "179,380",
+    "since": "2022"
+   },
+   {
+    "rank": 20,
+    "repo": "msitarzewski/agency-agents",
+    "stars": "173,416",
+    "since": "2025"
+   },
+   {
+    "rank": 21,
+    "repo": "huggingface/transformers",
+    "stars": "169,711",
+    "since": "2018"
+   },
+   {
+    "rank": 22,
+    "repo": "AUTOMATIC1111/stable-diffusion-webui",
+    "stars": "165,419",
+    "since": "2022"
+   },
+   {
+    "rank": 23,
+    "repo": "langgenius/dify",
+    "stars": "162,546",
+    "since": "2023"
+   },
+   {
+    "rank": 24,
+    "repo": "stablyai/orca",
+    "stars": "160,927",
+    "since": "2026"
+   },
+   {
+    "rank": 25,
+    "repo": "open-webui/open-webui",
+    "stars": "160,394",
+    "since": "2023"
+   },
+   {
+    "rank": 26,
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": "160,015",
+    "since": "2025"
+   },
+   {
+    "rank": 27,
+    "repo": "farion1231/cc-switch",
+    "stars": "159,537",
+    "since": "2025"
+   },
+   {
+    "rank": 28,
+    "repo": "anthropics/claude-code",
+    "stars": "158,359",
+    "since": "2025"
+   },
+   {
+    "rank": 29,
+    "repo": "Graphify-Labs/graphify",
+    "stars": "157,887",
+    "since": "2026"
+   },
+   {
+    "rank": 30,
+    "repo": "langflow-ai/langflow",
+    "stars": "157,129",
+    "since": "2023"
+   }
+  ]
+ }
 }

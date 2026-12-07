@@ -171,7 +171,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 
 /* ランキング */
 .switch{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,rgba(238,243,240,0));padding-block:14px 18px;margin-top:clamp(28px,4vw,44px)}
-.modes{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:4px;max-width:100%}
+.modes{display:inline-grid;grid-template-columns:repeat(3,auto);background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:4px;max-width:100%}
 .modes button{font:700 15px var(--f-jp);background:none;border:0;padding:10px clamp(14px,3vw,26px);border-radius:7px;color:var(--ink-2);cursor:pointer;text-align:left;transition:background .4s var(--ease),color .4s}
 .modes button small{display:block;font:500 12.5px var(--f-jp)}
 .modes button[aria-pressed="false"] small{color:var(--ink-2)}
@@ -245,7 +245,8 @@ footer .brand{font-size:13px}
   .row.hi .one{font-size:18px}
   .row .body{padding:0 0 22px}
   .row .one{font-size:17px}
-  .modes{display:grid;width:100%}
+  .modes{display:grid;width:100%;grid-template-columns:repeat(3,1fr)}
+  .modes button{padding:10px 4px;text-align:center;font-size:14px}.modes button small{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -298,12 +299,13 @@ footer .brand{font-size:13px}
   <section class="in-wrap mix" id="mix"></section>
 
   <section class="in-wrap" id="ranking">
-    <div class="head"><h2 class="h2 jp">伸びている順に、全部並べました。</h2><p class="jp">名前を押すと、何ができて、なぜその判定なのかが開きます。</p></div>
+    <div class="head"><h2 class="h2 jp">順番を変えて、全部見られます。</h2><p class="jp">名前を押すと、何ができて、なぜその判定なのかが開きます。</p></div>
     <p class="basis jp" id="basis"></p>
     <div class="switch">
       <div class="modes" role="group" aria-label="ランキングの種類">
-        <button type="button" data-m="all" aria-pressed="true">総合<small>スターの伸びた順</small></button>
+        <button type="button" data-m="all" aria-pressed="true">急上昇<small>スターの伸びた順</small></button>
         <button type="button" data-m="fit" aria-pressed="false">現場向け<small>映像やSNS、デザインに効く順</small></button>
+        <button type="button" data-m="total" aria-pressed="false">トータル<small>歴代のスターが多い順</small></button>
       </div>
       <div class="subbar">
         <div class="periods" id="periods" role="group" aria-label="期間">
@@ -354,7 +356,7 @@ https://github.com/${x.repo}
 4. 使い始めの一歩を一つだけ教える`;
 async function copyAsk(x){ try { await navigator.clipboard.writeText(prompt(x)); copied[x.repo] = "ok"; } catch (e) { copied[x.repo] = "manual"; } }
 const chooser = x => {
-  if (x.v !== "try" && x.v !== "consider") return "";
+  if ((x.v !== "try" && x.v !== "consider") || x.repo === "anthropics/claude-code") return "";
   const c = choices[x.repo];
   return `<div class="choose" data-repo="${esc(x.repo)}">
     <button type="button" data-c="yes" aria-pressed="${c === "yes"}">入れてみる</button>
@@ -368,6 +370,7 @@ const chooser = x => {
 function rowsFor(r){
   const withV = x => ({...x, ...(r.verdicts[x.repo] || {v:"ref", one:x.repo, fit:0})});
   if (mode === "all") return (r[period] || []).map(withV);
+  if (mode === "total") return (r.alltime?.items || []).map(withV);
   const best = {};
   [...(r.weekly || []), ...(r.monthly || [])].forEach(x => { if (!best[x.repo] || num(x.gain) > num(best[x.repo].gain)) best[x.repo] = x; });
   return Object.values(best).map(withV).filter(x => (x.fit || 0) >= 40 && x.v !== "ng")
@@ -408,7 +411,7 @@ function renderRank(){
   const r = reports[wi];
   document.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
   document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === period));
-  $("periods").hidden = mode === "fit";
+  $("periods").hidden = mode !== "all";
   const list = rowsFor(r);
   const seen = [...new Set([...(r.weekly || []), ...(r.monthly || [])].map(x => x.repo))].map(k => (r.verdicts[k] || {v:"ref"}).v);
   const cnt = k => seen.filter(v => v === k).length;
@@ -418,17 +421,21 @@ function renderRank(){
   mixObserve();
   const yes = Object.values(choices).filter(c => c === "yes").length;
   $("mine").innerHTML = yes ? `入れてみると決めた道具 <b>${yes}</b>` : "";
-  const maxGain = Math.max(1, ...list.map(x => num(x.gain)));
+  const score = x => mode === "fit" ? (x.fit || 0) : num(mode === "total" ? x.stars : x.gain);
+  const maxScore = mode === "fit" ? 100 : Math.max(1, ...list.map(score));
+  const stat = x => mode === "fit" ? `${x.fit || 0}<small>点</small>` : mode === "total" ? `★ ${esc(x.stars)}<small>合計</small>` : `★ +${esc(x.gain)}<small>${per}</small>`;
+  const note = x => mode === "total" ? (x.since ? `　${esc(x.since)}年公開` : "") : x.stars ? `　累計 ★${esc(x.stars)}` : "";
   const per = period === "weekly" ? "今週" : "今月";
   $("basis").textContent = mode === "fit"
     ? "現場向けは、映像やSNS、デザイン、サイトづくりにどれだけ効くかを、NOKTOAが100点満点で見立てた順です。点数が同じなら、スターの伸びが大きい順にしています。"
+    : mode === "total" ? `トータルは、公開されてから今日までに集めたスターの合計が多い順です。${r.alltime ? r.alltime.date.split("-").map(Number).join("年").replace(/年(\d+)$/, "月\u2060$1日") + "時点の数で、" : ""}AIに関係する道具だけを30件並べています。昔からの定番も、今年出たばかりの話題作も混ざります。人気と使いやすさは別なので、判定も一緒に見てください。`
     : `並び順の根拠は、GitHubで${per}増えたスターの数です。スターは、開発者が「良い」と思った道具に付けるしるしで、ブックマークに近いものです。AIに関係する道具だけを、上から30件まで並べています。`;
   $("board").innerHTML = list.length ? list.map((x, i) => `<details class="row v-${x.v}${x.rank <= 3 ? " hi" : ""}" style="--d:${(i % 8) * .06}s"${x.v === "try" ? " open" : ""}>
       <summary><span class="n">${String(x.rank).padStart(2, "0")}</span>
       <img class="av" src="${img(x.repo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
       <span class="t"><span class="one jp">${esc(x.one)}</span>
-        <span class="meta">${x.area ? esc(x.area) + "　" : ""}${esc(x.repo)}${x.stars ? `　累計 ★${esc(x.stars)}` : ""}</span>
-        <span class="why-n"><span class="stat">${mode === "fit" ? `${x.fit || 0}<small>点</small>` : `★ +${esc(x.gain)}<small>${per}</small>`}</span><span class="gain"><span style="width:${(mode === "fit" ? (x.fit || 0) : num(x.gain) / maxGain * 100).toFixed(1)}%"></span></span></span></span>
+        <span class="meta">${x.area ? esc(x.area) + "　" : ""}${esc(x.repo)}${note(x)}</span>
+        <span class="why-n"><span class="stat">${stat(x)}</span><span class="gain"><span style="width:${(score(x) / maxScore * 100).toFixed(1)}%"></span></span></span></span>
       <span class="k">${LABEL[x.v]}</span></summary>
       <div class="body">${ba(x)}<p class="jp">${esc(x.what)}${esc(x.why)}</p>${chooser(x)}</div>
     </details>`).join("") : `<p class="empty">この期間に表示できる道具はありません。</p>`;
@@ -466,7 +473,7 @@ document.addEventListener("click", e => {
 });
 
 fetch("reports.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
-  reports = (Array.isArray(d) ? d : d.weeks.map(w => ({...w, verdicts: d.verdicts}))).sort((a, b) => b.date.localeCompare(a.date));
+  reports = (Array.isArray(d) ? d : d.weeks.map(w => ({...w, verdicts: d.verdicts, alltime: d.alltime}))).sort((a, b) => b.date.localeCompare(a.date));
   $("week").innerHTML = reports.map((w, i) => `<option value="${i}">${esc(w.date.replaceAll("-", "."))}</option>`).join("");
   $("week").onchange = e => { wi = +e.target.value; renderAll(); };
   renderAll();
