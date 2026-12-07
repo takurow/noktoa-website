@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AI Tool Radar｜NOKTOA</title>
-<meta name="description" content="GitHubで今伸びているAIの道具を、毎週えらんで紹介します。試す価値があるか、使うと何が変わるかを、具体的な使い方の例と一緒に。">
+<meta name="description" content="GitHubで今伸びているAIツールを、毎週えらんで紹介します。試す価値があるか、使うと何が変わるかを、具体的な使い方の例と一緒に。">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="AI Tool Radar｜NOKTOA">
 <meta property="og:type" content="website">
@@ -266,7 +266,7 @@ footer .brand{font-size:13px}
   <section class="hero in-wrap">
     <svg class="radar" viewBox="0 0 760 760" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="380" cy="380" r="370" stroke-width="1"/><circle cx="380" cy="380" r="280" stroke-width="1"/><circle cx="380" cy="380" r="190" stroke-width="1"/><circle cx="380" cy="380" r="100" stroke-width="1"/><path d="M380 10v740M10 380h740" stroke-width=".6" stroke-dasharray="2 6"/><defs><linearGradient id="rw" x1="1" y1="0" x2="0" y2=".35"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><g class="sweep"><path d="M380 380L380 10A370 370 0 0 0 142.2 96.6Z" fill="url(#rw)" stroke="none"/><path d="M380 380V10" stroke-width="1.6"/></g><circle class="blip" style="--t:1s" cx="512" cy="248" r="6" fill="currentColor" stroke="none"/><circle class="blip" style="--t:2.6s" cx="560" cy="470" r="4.5" fill="currentColor" stroke="none"/><circle class="blip" style="--t:7.5s" cx="300" cy="190" r="4" fill="currentColor" stroke="none"/></svg>
     <div class="mast"><span class="wm">AI Tool Radar</span><span class="issue" id="issue"></span></div>
-    <h1 class="jp"><span class="l"><span>AIの道具を、</span></span><span class="l"><span><em>毎週、見極める。</em></span></span></h1>
+    <h1 class="jp"><span class="l"><span>AIツールを、</span></span><span class="l"><span><em>毎週、見極める。</em></span></span></h1>
     <p class="catch jp" id="headline">読み込んでいます。</p>
     <div class="glance">
       <h2 class="gt jp">今週の答え</h2>
@@ -276,10 +276,10 @@ footer .brand{font-size:13px}
     <div class="key">
       <h2 class="kt jp">判定の見方</h2>
       <dl>
-        <dt class="t-try">試す</dt><dd class="jp">今週いちばん勧めたい道具です。まず一度、触ってみてください。</dd>
+        <dt class="t-try">試す</dt><dd class="jp">今週いちばん勧めたいツールです。まず一度、触ってみてください。</dd>
         <dt class="t-consider">注目</dt><dd class="jp">目的が合えば効きます。</dd>
         <dt class="t-ref">参考</dt><dd class="jp">使わなくても、作りの考え方は盗めます。</dd>
-        <dt class="t-skip">様子見</dt><dd class="jp">手元の道具で足りているので、今は追わなくて大丈夫です。</dd>
+        <dt class="t-skip">様子見</dt><dd class="jp">手元のツールで足りているので、今は追わなくて大丈夫です。</dd>
         <dt class="t-ng">おすすめしない</dt><dd class="jp">安全や規約に不安があります。</dd>
       </dl>
     </div>
@@ -323,7 +323,7 @@ footer .brand{font-size:13px}
   <div class="in-wrap">
     <a class="brand" href="/">NOKTOA</a>
     <p class="jp">毎週月曜の朝に更新します。</p>
-    <p class="jp">判定は、公開されている説明を読んだうえでのNOKTOAの見立てです。手元でまだ試していない道具もあるので、使う前に利用条件を確かめてください。</p>
+    <p class="jp">判定は、公開されている説明を読んだうえでのNOKTOAの見立てです。手元でまだ試していないツールもあるので、使う前に利用条件を確かめてください。</p>
     <p class="jp">「入れてみる」で選んだ結果は、この端末の中にだけ残ります。</p>
     <a class="back" href="/"><svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H2M5.5 1.5 2 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>NOKTOAのトップへ戻る</a>
   </div>
@@ -393,8 +393,8 @@ function renderTop(){
   const total = r.scanned || shown;
   $("glance").innerHTML = picks.map((x, i) => `<a class="pick" href="#pick-${i + 1}"><img src="${img(x.repo)}" alt="" onerror="this.remove()"><span class="pt">${x.area ? `<span class="ar">${esc(x.area)}</span>` : ""}<b class="jp">${esc(x.one)}</b><small>${esc(x.repo)}</small></span><svg class="go" width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h17M13 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>`).join("");
   $("sum").innerHTML = r.scanned
-    ? `今週はGitHubで伸びている<b>${fmt(total)}</b>件に目を通し、AIに関係する<b>${fmt(r.ai)}</b>件のうち、勢いのある<b>${shown}</b>件を詳しく読みました。そこから<b>${picks.length}</b>件を「試す」、<b>${cons.length}</b>件を「注目」にしています。GitHubは、世界中の作り手が道具を公開している場所です。`
-    : `今週はGitHubでよく保存された<b>${total}</b>件に目を通し、<b>${picks.length}</b>件を「試す」、<b>${cons.length}</b>件を「注目」にしました。GitHubは、世界中の作り手が道具を公開している場所です。`;
+    ? `今週はGitHubで伸びている<b>${fmt(total)}</b>件に目を通し、AIに関係する<b>${fmt(r.ai)}</b>件のうち、勢いのある<b>${shown}</b>件を詳しく読みました。そこから<b>${picks.length}</b>件を「試す」、<b>${cons.length}</b>件を「注目」にしています。GitHubは、世界中の作り手がツールを公開している場所です。`
+    : `今週はGitHubでよく保存された<b>${total}</b>件に目を通し、<b>${picks.length}</b>件を「試す」、<b>${cons.length}</b>件を「注目」にしました。GitHubは、世界中の作り手がツールを公開している場所です。`;
   $("answer").hidden = !picks.length;
   $("answer-h").textContent = picks.length === 1 ? "今週は、この1つから始めてください。" : `今週は、この${picks.length}つから始めてください。`;
   $("features").innerHTML = picks.map((x, i) => `<article class="feature" id="pick-${i + 1}">
@@ -420,7 +420,7 @@ function renderRank(){
     <div class="legend">${ORDER.filter(cnt).map(k => `<span><i class="c-${k}"></i>${LABEL[k]}<b>${cnt(k)}</b></span>`).join("")}</div>`;
   mixObserve();
   const yes = Object.values(choices).filter(c => c === "yes").length;
-  $("mine").innerHTML = yes ? `入れてみると決めた道具 <b>${yes}</b>` : "";
+  $("mine").innerHTML = yes ? `入れてみると決めたツール <b>${yes}</b>` : "";
   const score = x => mode === "fit" ? (x.fit || 0) : num(mode === "total" ? x.stars : x.gain);
   const maxScore = mode === "fit" ? 100 : Math.max(1, ...list.map(score));
   const stat = x => mode === "fit" ? `${x.fit || 0}<small>点</small>` : mode === "total" ? `★ ${esc(x.stars)}<small>合計</small>` : `★ +${esc(x.gain)}<small>${per}</small>`;
@@ -428,8 +428,8 @@ function renderRank(){
   const per = period === "weekly" ? "今週" : "今月";
   $("basis").textContent = mode === "fit"
     ? "現場向けは、映像やSNS、デザイン、サイトづくりにどれだけ効くかを、NOKTOAが100点満点で見立てた順です。点数が同じなら、スターの伸びが大きい順にしています。"
-    : mode === "total" ? `トータルは、公開されてから今日までに集めたスターの合計が多い順です。${r.alltime ? r.alltime.date.split("-").map(Number).join("年").replace(/年(\d+)$/, "月\u2060$1日") + "時点の数で、" : ""}AIに関係する道具だけを30件並べています。昔からの定番も、今年出たばかりの話題作も混ざります。人気と使いやすさは別なので、判定も一緒に見てください。`
-    : `並び順の根拠は、GitHubで${per}増えたスターの数です。スターは、開発者が「良い」と思った道具に付けるしるしで、ブックマークに近いものです。AIに関係する道具だけを、上から30件まで並べています。`;
+    : mode === "total" ? `トータルは、公開されてから今日までに集めたスターの合計が多い順です。${r.alltime ? r.alltime.date.split("-").map(Number).join("年").replace(/年(\d+)$/, "月\u2060$1日") + "時点の数で、" : ""}AIに関係するツールだけを30件並べています。昔からの定番も、今年出たばかりの話題作も混ざります。人気と使いやすさは別なので、判定も一緒に見てください。`
+    : `並び順の根拠は、GitHubで${per}増えたスターの数です。スターは、開発者が「良い」と思ったツールに付けるしるしで、ブックマークに近いものです。AIに関係するツールだけを、上から30件まで並べています。`;
   $("board").innerHTML = list.length ? list.map((x, i) => `<details class="row v-${x.v}${x.rank <= 3 ? " hi" : ""}" style="--d:${(i % 8) * .06}s"${x.v === "try" ? " open" : ""}>
       <summary><span class="n">${String(x.rank).padStart(2, "0")}</span>
       <img class="av" src="${img(x.repo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
@@ -438,7 +438,7 @@ function renderRank(){
         <span class="why-n"><span class="stat">${stat(x)}</span><span class="gain"><span style="width:${(score(x) / maxScore * 100).toFixed(1)}%"></span></span></span></span>
       <span class="k">${LABEL[x.v]}</span></summary>
       <div class="body">${ba(x)}<p class="jp">${esc(x.what)}${esc(x.why)}</p>${chooser(x)}</div>
-    </details>`).join("") : `<p class="empty">この期間に表示できる道具はありません。</p>`;
+    </details>`).join("") : `<p class="empty">この期間に表示できるツールはありません。</p>`;
   observe();
 }
 const renderAll = () => { renderTop(); renderRank(); observe(); };
