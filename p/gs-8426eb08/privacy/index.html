@@ -140,7 +140,12 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
 .cside .ml,.cside .tl{display:inline-flex;align-items:center;min-height:44px;font-family:var(--en);font-size:clamp(18px,1.5vw,22px);letter-spacing:.02em;word-break:break-all;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
 .cside .tl{background:none}
 .cside .lnb{margin-top:12px}
-@media(max-width:860px){.cside.ln{order:-1}.cside .lnb{width:100%}}
+.lni{width:40px;height:40px;flex:none}
+.btn.lnb{background:#fff;color:var(--ink);border:1px solid var(--ink);min-height:68px;padding:0 28px;font-size:16px;letter-spacing:.06em}
+.btn.lnb:hover{background:#F3F2EF}
+.lnw{margin-top:22px}
+.menu-side .mln{gap:14px;min-height:60px}
+@media(max-width:860px){.cside.ln{order:-1}.btn.lnb{width:100%}.sp-cta .lni{margin-right:9px}}
 
 /* ───────── よくある質問 ───────── */
 .faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,120px);align-items:start}
@@ -195,7 +200,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
   .ft-nav{column-gap:18px;letter-spacing:0}
   .ft-nav a,.ft-top a{min-height:44px}
   .ft-bottom{padding-bottom:calc(88px + env(safe-area-inset-bottom));flex-wrap:wrap}
-  .sp-cta{display:grid;grid-template-columns:1.5fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);
+  .sp-cta{display:grid;grid-template-columns:1.3fr 1.2fr .9fr;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);
     background:#fff;color:var(--ink);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .6s var(--e)}
   .sp-cta.on{transform:none}
   .sp-cta a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:500;font-size:14px;letter-spacing:.08em}
@@ -257,7 +262,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
       </ul>
     </nav>
     <div class="menu-side">
-      <a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINEで相談する</a>
+      <a class="mln" href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener"><img class="lni" src="../assets/img/line-icon.png" width="40" height="40" alt="">LINEで相談する</a>
       <a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a>
       <a href="tel:09042214430">090-4221-4430</a>
     </div>
