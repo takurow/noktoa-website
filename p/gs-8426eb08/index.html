@@ -140,6 +140,8 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
 .cside dd{margin:0 0 28px}
 .cside .ml,.cside .tl{display:inline-flex;align-items:center;min-height:44px;font-family:var(--en);font-size:clamp(18px,1.5vw,22px);letter-spacing:.02em;word-break:break-all;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
 .cside .tl{background:none}
+.cside .lnb{margin-top:12px}
+@media(max-width:860px){.cside.ln{order:-1}.cside .lnb{width:100%}}
 
 /* ───────── よくある質問 ───────── */
 .faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,120px);align-items:start}
@@ -411,6 +413,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
       </ul>
     </nav>
     <div class="menu-side">
+      <a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINEで相談する</a>
       <a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a>
       <a href="tel:09042214430">090-4221-4430</a>
     </div>
@@ -506,7 +509,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
             <path class="l" data-k="plot"  style="--d:1.15s" pathLength="1" d="M422 170 H714 V256 H784"/>
             <path class="l" data-k="inst"  style="--d:1.3s"  pathLength="1" d="M422 170 H706 V288 H752"/>
             <path class="l" data-k="sonar" style="--d:1.45s" pathLength="1" d="M422 170 H698 V320 H470 V304"/>
-            <path class="l" data-k="pilot" style="--d:1.6s"  pathLength="1" d="M410 196 V328 H124 V284"/>
+            <path class="l" data-k="pilot" style="--d:1.6s"  pathLength="1" d="M410 196 V328 H111 V284"/>
           </g>
           <g class="lamps">
             <circle class="hl" data-k="bat" style="--d:.1s" cx="165" cy="230" r="15"/><circle class="lp" data-k="bat" style="--d:.1s" cx="165" cy="230" r="4.5"/>
@@ -609,9 +612,10 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
             <p>ありがとうございます。内容を確認のうえ、ご連絡いたします。</p>
           </div>
         </div>
-        <dl class="cside">
+        <dl class="cside ln">
+          <dt>LINE</dt><dd><a class="btn lnb" href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINEで相談する <svg class="ar" viewBox="0 0 22 9" aria-hidden="true"><path d="M0 4.5h21M17 .8l4 3.7-4 3.7"/></svg></a><p class="note" style="margin-top:10px">配線や機器の<wbr>写真も<wbr>送っていただけます。</p></dd>
           <dt>メール</dt><dd><a class="ml" href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a></dd>
-          <dt>電話</dt><dd><a class="tl" href="tel:09042214430">090-4221-4430</a><p class="note" style="margin-top:4px">作業中は出られないことがあります。<wbr>メールやフォームのほうが確実です。</p></dd>
+          <dt>電話</dt><dd><a class="tl" href="tel:09042214430">090-4221-4430</a><p class="note" style="margin-top:4px">作業中は出られないことがあります。<wbr>LINEやフォームのほうが<wbr>確実です。</p></dd>
         </dl>
       </div>
     </div>
@@ -642,7 +646,7 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
   </div>
 </footer>
 
-<nav class="sp-cta" id="spcta" aria-label="お問い合わせ"><a href="#contact">相談する</a><a href="mailto:kurosaki@gs-boat.com">メール</a><a href="tel:09042214430">電話</a></nav>
+<nav class="sp-cta" id="spcta" aria-label="お問い合わせ"><a href="#contact">相談する</a><a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINE</a><a href="tel:09042214430">電話</a></nav>
 <script>
 (()=>{
 const R=/[?&]reduce=1/.test(location.search);

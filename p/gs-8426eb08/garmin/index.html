@@ -139,6 +139,8 @@ a:hover>.ar,button:hover>.ar{transform:translateX(6px)}
 .cside dd{margin:0 0 28px}
 .cside .ml,.cside .tl{display:inline-flex;align-items:center;min-height:44px;font-family:var(--en);font-size:clamp(18px,1.5vw,22px);letter-spacing:.02em;word-break:break-all;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
 .cside .tl{background:none}
+.cside .lnb{margin-top:12px}
+@media(max-width:860px){.cside.ln{order:-1}.cside .lnb{width:100%}}
 
 /* ───────── よくある質問 ───────── */
 .faqw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,120px);align-items:start}
@@ -470,6 +472,7 @@ table.cp .hi{font-weight:500}
       </ul>
     </nav>
     <div class="menu-side">
+      <a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINEで相談する</a>
       <a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a>
       <a href="tel:09042214430">090-4221-4430</a>
     </div>
@@ -634,7 +637,7 @@ table.cp .hi{font-weight:500}
           <ul id="lst"></ul>
           <p class="note" id="lse">まだ空です。<wbr>機種を決めずに、<wbr>このまま<wbr>ご相談いただけます。</p>
           <a class="tx" href="#products">製品を見る <svg class="ar" viewBox="0 0 22 9" aria-hidden="true"><path d="M0 4.5h21M17 .8l4 3.7-4 3.7"/></svg></a>
-          <p class="note">お急ぎの方は<br><a href="tel:09042214430">090-4221-4430</a><br><a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a></p>
+          <p class="note">お急ぎの方は<br><a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINEで相談する</a><br><a href="tel:09042214430">090-4221-4430</a><br><a href="mailto:kurosaki@gs-boat.com">kurosaki@gs-boat.com</a></p>
         </aside>
       </div>
     </div>
@@ -681,7 +684,7 @@ table.cp .hi{font-weight:500}
 
 <dialog class="sheet" id="sheet" aria-labelledby="sh-h"><div class="sh-in" id="shin"></div></dialog>
 <div class="bar" id="bar" hidden><span class="th" id="barth" aria-hidden="true"></span><p><span class="num" id="barn">0</span>点を<wbr>見積りリストに<wbr>入れました</p><a class="btn" href="#contact">見積りを頼む <svg class="ar" viewBox="0 0 22 9" aria-hidden="true"><path d="M0 4.5h21M17 .8l4 3.7-4 3.7"/></svg></a></div>
-<nav class="sp-cta two" id="spcta" aria-label="お問い合わせ"><a href="#contact">見積りを頼む<b class="num" id="spn" hidden></b></a><a href="tel:09042214430">電話</a></nav>
+<nav class="sp-cta" id="spcta" aria-label="お問い合わせ"><a href="#contact">見積りを頼む<b class="num" id="spn" hidden></b></a><a href="https://line.me/R/ti/p/%40434lrmjo" target="_blank" rel="noopener">LINE</a><a href="tel:09042214430">電話</a></nav>
 <script>
 (()=>{
 const R=/[?&]reduce=1/.test(location.search);
