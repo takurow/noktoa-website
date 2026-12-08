@@ -761,9 +761,452 @@
    "what": "AIへの指示やツールのつなぎ方を、図を描くように組み立てる開発ツールです。",
    "why": "図で組めるとはいえ、仕組みの知識が前提です。",
    "fit": 30
+  },
+  "BitterSecurity/Decepticon": {
+   "v": "ng",
+   "one": "攻撃役のAIで侵入を試す",
+   "what": "システムの弱点を、AIが攻撃する側に立って自動で探すツールです。",
+   "why": "許可のない相手に向けると法に触れるおそれがあるため、学習用には選びません。",
+   "fit": 0
+  },
+  "Infisical/infisical": {
+   "v": "skip",
+   "one": "パスワードや鍵をまとめて守る",
+   "what": "APIキーや証明書をチームで安全に保管し、必要な人とAIにだけ渡す管理基盤です。",
+   "why": "鍵をファイルに直接書かない習慣は早めに身につけたいものの、一人で学ぶ段階には規模が大きめです。",
+   "fit": 25
+  },
+  "Jakeschincariol/instagram-agent-skill": {
+   "v": "try",
+   "one": "インスタ運用をClaudeに相談",
+   "what": "リールの台本からキャプション、プロフィールの見直しまでを手伝う、Claude用の13個のスキル集です。",
+   "why": "投稿は自分の手で行う作りなので、アカウントを預けずに企画の壁打ちから始められます。英語向けの型が多く、日本語の言い回しは手直しが要ります。",
+   "fit": 88,
+   "area": "SNS",
+   "before": "リールの出だしが毎回思いつきになり、何が良かったのか振り返れません。",
+   "after": "撮る前に出だしの候補を点数つきで見比べ、納得した一本から撮影に入れます。",
+   "case": {
+    "title": "リールの出だし選び",
+    "ask": "カフェの新作ラテを紹介する30秒リール、出だしを5案考えて点数もつけて",
+    "result": "点数のついた出だしが5つ届きます。選んだ案は、そのまま台本に広げてもらえます。"
+   }
+  },
+  "MengTo/Skills": {
+   "v": "ref",
+   "one": "動きのあるサイト表現の作例集",
+   "what": "デザイナーが自作のサイトやゲームで使った表現を、AIに渡せる手順書として公開したものです。",
+   "why": "雨粒が流れるボタンやインクがにじむ絵など、頼み方の言葉に困ったときの見本帳になります。",
+   "fit": 72,
+   "area": "サイト"
+  },
+  "jackwener/OpenCLI": {
+   "v": "skip",
+   "one": "ログイン中のChromeをAIで操作",
+   "what": "普段使っているChromeを通して、さまざまなサイトをAIから操作できるようにするツールです。",
+   "why": "ログインしたままの画面をAIに任せるので、誤操作やアカウント制限の怖さを分かってから触りたいところです。",
+   "fit": 38
+  },
+  "magnitudedev/magnitude": {
+   "v": "skip",
+   "one": "手元のパソコンでAIを動かす",
+   "what": "メモリやSSDに処理を振り分け、大きなAIモデルを普通のパソコンで動かすためのエンジンです。",
+   "why": "ネットに出せない資料を扱う人には気になる存在ですが、まずはClaudeに慣れてからで遅くありません。",
+   "fit": 30
+  },
+  "tt-a1i/archify": {
+   "v": "try",
+   "one": "話した内容を動く図にする",
+   "what": "計画や仕組みを言葉で伝えると、クリックして読み進められる図や1枚の解説ページにしてくれるスキルです。",
+   "why": "プログラムがなくても、旅の行程や講座の流れのような身近な題材で使えます。日本語の案内も用意されています。",
+   "fit": 84,
+   "area": "デザイン",
+   "before": "頭の中では分かっている段取りも、文章で送ると相手にうまく伝わりません。",
+   "after": "順を追って開ける図を1枚渡すだけで、説明の行き違いが減ります。",
+   "case": {
+    "title": "撮影の段取り共有",
+    "ask": "Archifyで、打ち合わせから納品までの撮影の流れを図にして。初めてのお客様向けに",
+    "result": "ブラウザで開ける図が1枚できます。「色を明るく」と続けて頼めば、その場で直ります。"
+   }
+  },
+  "unslothai/unsloth": {
+   "v": "skip",
+   "one": "AIモデルを自分用に鍛える",
+   "what": "公開されているAIモデルを、手元の画面で動かしたり追加で学習させたりできるツールです。",
+   "why": "自分の文体を覚えさせるといった夢はあるものの、機材と予備知識がかなり求められます。",
+   "fit": 32
   }
  },
  "weeks": [
+  {
+   "date": "2026-12-08",
+   "headline": "インスタの企画も段取りの図も、Claudeに話すところから始められます",
+   "scanned": 575,
+   "ai": 193,
+   "weekly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "165,297",
+     "gain": "15,894"
+    },
+    {
+     "rank": 2,
+     "repo": "elementalsouls/Claude-BugHunter",
+     "stars": "36,564",
+     "gain": "6,959"
+    },
+    {
+     "rank": 3,
+     "repo": "VoltAgent/awesome-design-md",
+     "stars": "137,182",
+     "gain": "6,680"
+    },
+    {
+     "rank": 4,
+     "repo": "Niko1221/Strata",
+     "stars": "57,220",
+     "gain": "6,488"
+    },
+    {
+     "rank": 5,
+     "repo": "mattpocock/skills",
+     "stars": "342,495",
+     "gain": "5,874"
+    },
+    {
+     "rank": 6,
+     "repo": "RinDig/icm-architect",
+     "stars": "9,570",
+     "gain": "5,720"
+    },
+    {
+     "rank": 7,
+     "repo": "obra/superpowers",
+     "stars": "334,745",
+     "gain": "5,405"
+    },
+    {
+     "rank": 8,
+     "repo": "affaan-m/ECC",
+     "stars": "318,977",
+     "gain": "5,241"
+    },
+    {
+     "rank": 9,
+     "repo": "thesysdev/openui",
+     "stars": "21,164",
+     "gain": "4,419"
+    },
+    {
+     "rank": 10,
+     "repo": "cathrynlavery/diagram-design",
+     "stars": "80,626",
+     "gain": "4,403"
+    },
+    {
+     "rank": 11,
+     "repo": "mvanhorn/last30days-skill",
+     "stars": "82,180",
+     "gain": "3,959"
+    },
+    {
+     "rank": 12,
+     "repo": "zhouxiaoka/autoclip",
+     "stars": "23,211",
+     "gain": "3,834"
+    },
+    {
+     "rank": 13,
+     "repo": "tt-a1i/archify",
+     "stars": "106,114",
+     "gain": "3,666"
+    },
+    {
+     "rank": 14,
+     "repo": "Alishahryar1/free-claude-code",
+     "stars": "78,094",
+     "gain": "3,528"
+    },
+    {
+     "rank": 15,
+     "repo": "google-labs-code/stitch-skills",
+     "stars": "17,289",
+     "gain": "2,534"
+    },
+    {
+     "rank": 16,
+     "repo": "p-e-w/heretic",
+     "stars": "46,345",
+     "gain": "2,245"
+    },
+    {
+     "rank": 17,
+     "repo": "ayghri/i-have-adhd",
+     "stars": "65,410",
+     "gain": "2,113"
+    },
+    {
+     "rank": 18,
+     "repo": "magnitudedev/magnitude",
+     "stars": "12,390",
+     "gain": "2,079"
+    },
+    {
+     "rank": 19,
+     "repo": "ChromeDevTools/chrome-devtools-mcp",
+     "stars": "61,986",
+     "gain": "1,989"
+    },
+    {
+     "rank": 20,
+     "repo": "Infisical/infisical",
+     "stars": "33,288",
+     "gain": "1,977"
+    },
+    {
+     "rank": 21,
+     "repo": "obsidianmd/obsidian-skills",
+     "stars": "57,281",
+     "gain": "1,817"
+    },
+    {
+     "rank": 22,
+     "repo": "unslothai/unsloth",
+     "stars": "82,352",
+     "gain": "1,815"
+    },
+    {
+     "rank": 23,
+     "repo": "WhiteTowerAI/ohmygame",
+     "stars": "5,856",
+     "gain": "1,790"
+    },
+    {
+     "rank": 24,
+     "repo": "coreyhaines31/marketingskills",
+     "stars": "65,118",
+     "gain": "1,449"
+    },
+    {
+     "rank": 25,
+     "repo": "msitarzewski/agency-agents",
+     "stars": "173,599",
+     "gain": "1,342"
+    },
+    {
+     "rank": 26,
+     "repo": "BitterSecurity/Decepticon",
+     "stars": "8,901",
+     "gain": "1,309"
+    },
+    {
+     "rank": 27,
+     "repo": "jesdga95/basalt",
+     "stars": "4,359",
+     "gain": "1,296"
+    },
+    {
+     "rank": 28,
+     "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+     "stars": "11,761",
+     "gain": "1,126"
+    },
+    {
+     "rank": 29,
+     "repo": "jackwener/OpenCLI",
+     "stars": "32,537",
+     "gain": "1,018"
+    },
+    {
+     "rank": 30,
+     "repo": "MengTo/Skills",
+     "stars": "9,729",
+     "gain": "871"
+    }
+   ],
+   "monthly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "165,298",
+     "gain": "45,210"
+    },
+    {
+     "rank": 2,
+     "repo": "pingdotgg/t3code",
+     "stars": "92,999",
+     "gain": "42,034"
+    },
+    {
+     "rank": 3,
+     "repo": "Ebony-Vinyl/dsh-our-free-model",
+     "stars": "95,933",
+     "gain": "32,992"
+    },
+    {
+     "rank": 4,
+     "repo": "elementalsouls/Claude-BugHunter",
+     "stars": "36,564",
+     "gain": "31,033"
+    },
+    {
+     "rank": 5,
+     "repo": "mattpocock/skills",
+     "stars": "342,496",
+     "gain": "25,376"
+    },
+    {
+     "rank": 6,
+     "repo": "obra/superpowers",
+     "stars": "334,746",
+     "gain": "24,541"
+    },
+    {
+     "rank": 7,
+     "repo": "meta/astryx",
+     "stars": "35,471",
+     "gain": "20,751"
+    },
+    {
+     "rank": 8,
+     "repo": "affaan-m/ECC",
+     "stars": "318,977",
+     "gain": "20,522"
+    },
+    {
+     "rank": 9,
+     "repo": "firecrawl/firecrawl",
+     "stars": "218,204",
+     "gain": "19,316"
+    },
+    {
+     "rank": 10,
+     "repo": "anthropics/skills",
+     "stars": "205,733",
+     "gain": "17,676"
+    },
+    {
+     "rank": 11,
+     "repo": "Leonxlnx/taste-skill",
+     "stars": "126,990",
+     "gain": "15,689"
+    },
+    {
+     "rank": 12,
+     "repo": "mvanhorn/last30days-skill",
+     "stars": "82,181",
+     "gain": "15,187"
+    },
+    {
+     "rank": 13,
+     "repo": "cathrynlavery/diagram-design",
+     "stars": "80,627",
+     "gain": "14,996"
+    },
+    {
+     "rank": 14,
+     "repo": "tashfeenahmed/freellmapi",
+     "stars": "63,421",
+     "gain": "14,905"
+    },
+    {
+     "rank": 15,
+     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "stars": "160,956",
+     "gain": "14,411"
+    },
+    {
+     "rank": 16,
+     "repo": "HKUDS/CLI-Anything",
+     "stars": "71,884",
+     "gain": "13,558"
+    },
+    {
+     "rank": 17,
+     "repo": "blader/humanizer",
+     "stars": "78,238",
+     "gain": "12,354"
+    },
+    {
+     "rank": 18,
+     "repo": "VoltAgent/awesome-design-md",
+     "stars": "137,184",
+     "gain": "11,298"
+    },
+    {
+     "rank": 19,
+     "repo": "jingyaogong/minimind",
+     "stars": "76,042",
+     "gain": "11,195"
+    },
+    {
+     "rank": 20,
+     "repo": "kajisho5/ffmpeg-skill",
+     "stars": "15,115",
+     "gain": "10,248"
+    },
+    {
+     "rank": 21,
+     "repo": "NVIDIA/auto-ontology",
+     "stars": "19,627",
+     "gain": "10,038"
+    },
+    {
+     "rank": 22,
+     "repo": "vercel-labs/agent-browser",
+     "stars": "55,847",
+     "gain": "9,426"
+    },
+    {
+     "rank": 23,
+     "repo": "multica-ai/andrej-karpathy-skills",
+     "stars": "239,339",
+     "gain": "9,369"
+    },
+    {
+     "rank": 24,
+     "repo": "ZhuLinsen/daily_stock_analysis",
+     "stars": "76,786",
+     "gain": "9,253"
+    },
+    {
+     "rank": 25,
+     "repo": "nightly-labs/openbot",
+     "stars": "15,250",
+     "gain": "8,924"
+    },
+    {
+     "rank": 26,
+     "repo": "google-labs-code/stitch-skills",
+     "stars": "17,289",
+     "gain": "8,521"
+    },
+    {
+     "rank": 27,
+     "repo": "Vincentwei1021/video-shotcraft",
+     "stars": "25,788",
+     "gain": "8,099"
+    },
+    {
+     "rank": 28,
+     "repo": "AgriciDaniel/claude-seo",
+     "stars": "35,126",
+     "gain": "7,940"
+    },
+    {
+     "rank": 29,
+     "repo": "JuliusBrussee/caveman",
+     "stars": "125,530",
+     "gain": "7,840"
+    },
+    {
+     "rank": 30,
+     "repo": "Jakeschincariol/instagram-agent-skill",
+     "stars": "12,635",
+     "gain": "7,307"
+    }
+   ]
+  },
   {
    "date": "2026-12-07",
    "headline": "今週は、言葉で頼むだけで図解が仕上がるツールが新しく加わりました。",
@@ -1506,188 +1949,188 @@
   }
  ],
  "alltime": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "scanned": 311,
   "ai": 135,
   "items": [
    {
     "rank": 1,
     "repo": "morluto/rea",
-    "stars": "491,617",
+    "stars": "493,123",
     "since": "2026"
    },
    {
     "rank": 2,
     "repo": "openclaw/openclaw",
-    "stars": "395,747",
+    "stars": "395,841",
     "since": "2025"
    },
    {
     "rank": 3,
     "repo": "mattpocock/skills",
-    "stars": "341,396",
+    "stars": "342,496",
     "since": "2026"
    },
    {
     "rank": 4,
     "repo": "obra/superpowers",
-    "stars": "334,026",
+    "stars": "334,746",
     "since": "2025"
    },
    {
     "rank": 5,
     "repo": "affaan-m/ECC",
-    "stars": "317,800",
+    "stars": "318,977",
     "since": "2026"
    },
    {
     "rank": 6,
     "repo": "deepseek-ai/deepseek-harness",
-    "stars": "291,659",
+    "stars": "292,203",
     "since": "2026"
    },
    {
     "rank": 7,
     "repo": "NousResearch/hermes-agent",
-    "stars": "268,807",
+    "stars": "269,156",
     "since": "2025"
    },
    {
     "rank": 8,
     "repo": "multica-ai/andrej-karpathy-skills",
-    "stars": "239,030",
+    "stars": "239,339",
     "since": "2026"
    },
    {
     "rank": 9,
     "repo": "anomalyco/opencode",
-    "stars": "231,450",
+    "stars": "231,764",
     "since": "2025"
    },
    {
     "rank": 10,
     "repo": "firecrawl/firecrawl",
-    "stars": "217,647",
+    "stars": "218,205",
     "since": "2024"
    },
    {
     "rank": 11,
     "repo": "n8n-io/n8n",
-    "stars": "213,352",
+    "stars": "213,461",
     "since": "2019"
    },
    {
     "rank": 12,
     "repo": "DietrichGebert/ponytail",
-    "stars": "206,063",
+    "stars": "206,947",
     "since": "2026"
    },
    {
     "rank": 13,
     "repo": "anthropics/skills",
-    "stars": "205,213",
+    "stars": "205,734",
     "since": "2025"
    },
    {
     "rank": 14,
     "repo": "tensorflow/tensorflow",
-    "stars": "201,457",
+    "stars": "201,446",
     "since": "2015"
    },
    {
     "rank": 15,
     "repo": "microsoft/markitdown",
-    "stars": "200,138",
+    "stars": "200,352",
     "since": "2024"
    },
    {
     "rank": 16,
     "repo": "ultraworkers/claw-code",
-    "stars": "194,629",
+    "stars": "194,635",
     "since": "2026"
    },
    {
     "rank": 17,
     "repo": "ollama/ollama",
-    "stars": "189,405",
+    "stars": "189,580",
     "since": "2023"
    },
    {
     "rank": 18,
     "repo": "Significant-Gravitas/AutoGPT",
-    "stars": "188,319",
+    "stars": "188,356",
     "since": "2023"
    },
    {
     "rank": 19,
     "repo": "f/prompts.chat",
-    "stars": "179,380",
+    "stars": "179,499",
     "since": "2022"
    },
    {
     "rank": 20,
     "repo": "msitarzewski/agency-agents",
-    "stars": "173,416",
+    "stars": "173,599",
     "since": "2025"
    },
    {
     "rank": 21,
     "repo": "huggingface/transformers",
-    "stars": "169,711",
+    "stars": "169,742",
     "since": "2018"
    },
    {
     "rank": 22,
     "repo": "AUTOMATIC1111/stable-diffusion-webui",
-    "stars": "165,419",
+    "stars": "165,407",
     "since": "2022"
    },
    {
     "rank": 23,
-    "repo": "langgenius/dify",
-    "stars": "162,546",
-    "since": "2023"
-   },
-   {
-    "rank": 24,
     "repo": "stablyai/orca",
-    "stars": "160,927",
+    "stars": "165,300",
     "since": "2026"
    },
    {
-    "rank": 25,
-    "repo": "open-webui/open-webui",
-    "stars": "160,394",
+    "rank": 24,
+    "repo": "langgenius/dify",
+    "stars": "162,635",
     "since": "2023"
    },
    {
-    "rank": 26,
+    "rank": 25,
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "stars": "160,015",
+    "stars": "160,956",
     "since": "2025"
+   },
+   {
+    "rank": 26,
+    "repo": "open-webui/open-webui",
+    "stars": "160,526",
+    "since": "2023"
    },
    {
     "rank": 27,
     "repo": "farion1231/cc-switch",
-    "stars": "159,537",
+    "stars": "159,860",
     "since": "2025"
    },
    {
     "rank": 28,
     "repo": "anthropics/claude-code",
-    "stars": "158,359",
+    "stars": "158,487",
     "since": "2025"
    },
    {
     "rank": 29,
     "repo": "Graphify-Labs/graphify",
-    "stars": "157,887",
+    "stars": "158,373",
     "since": "2026"
    },
    {
     "rank": 30,
     "repo": "langflow-ai/langflow",
-    "stars": "157,129",
+    "stars": "157,157",
     "since": "2023"
    }
   ]
