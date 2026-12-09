@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/base.css?v=20261202">
-    <link rel="stylesheet" href="/site.css?v=20261202">
+    <link rel="stylesheet" href="/site.css?v=20261210">
 <!-- analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WC19TT5BD2"></script>
 <script>if(location.hostname==='noktoa.com'){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WC19TT5BD2');
@@ -96,6 +96,9 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
                     <p>メールでのご相談も歓迎です。フォームと同じ窓口につながります。</p>
                     <p class="direct">メールアドレスは <a href="mailto:info@noktoa.com?subject=NOKTOA%E3%81%B8%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">info@noktoa.com</a> です。</p>
                     <p>ご相談内容が固まっていない場合は、一行だけでも構いません。こちらから伺います。</p>
+                    <div class="line-slot" id="line-slot" hidden>
+                        <p>LINEからも、お気軽にどうぞ。</p>
+                    </div>
                 </div>
 
                 <form id="contact-form" method="POST" novalidate>
@@ -287,6 +290,7 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
             });
         })();
     </script>
+    <script src="/line.js?v=20261210" defer></script>
 </body>
 
 </html>
