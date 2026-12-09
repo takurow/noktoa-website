@@ -461,10 +461,6 @@ dialog::backdrop { background: rgba(2, 3, 4, .78); backdrop-filter: blur(8px); -
 .roots__list p { margin: 0; font-size: 15px; line-height: 1.8; }
 
 /* ---------- 07 いま ---------- */
-.now { background: var(--black); overflow: hidden; }
-.now__bg { position: absolute; inset: 0; }
-.now__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .32; filter: grayscale(.4); }
-.now__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--black), rgba(4, 5, 6, .45) 45%, var(--black)); }
 .latest { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
 .next { margin-top: clamp(52px, 8vh, 84px); display: grid; gap: 10px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .next p { margin: 0; }
@@ -550,7 +546,7 @@ dialog::backdrop { background: rgba(2, 3, 4, .78); backdrop-filter: blur(8px); -
    写真は暗い路地の色にそろえる（彩度を少し落とし、コントラストを少し足す）。動きは縦と明暗だけ
    ===================================================================== */
 .profile__photo, .name__fig, .road__fig, .pl, .words__fig { margin: 0; }
-.profile__photo img, .name__fig img, .road__fig img, .pl img, .words__fig img, .now__bg img {
+.profile__photo img, .name__fig img, .road__fig img, .pl img, .words__fig img {
   display: block; width: 100%; height: auto; background: var(--deep);
   filter: saturate(.86) contrast(1.05);
 }
@@ -646,8 +642,7 @@ dialog::backdrop { background: rgba(2, 3, 4, .78); backdrop-filter: blur(8px); -
 
 /* ===== v3b（2026-11-14）: 脈絡と写真の整え =====
    写真は7枚。黒とロゴの黄に合わせ、すべて同じ階調（モノトーン・影は青緑）にそろえた。章の終わりに次へつなぐ一文を置く */
-.profile__photo img, .name__fig img, .road__fig img, .words__fig img, .now__bg img { filter: none; }
-.now__bg img { opacity: .5; }
+.profile__photo img, .name__fig img, .road__fig img, .words__fig img { filter: none; }
 .thesis { margin: 0; font-family: var(--f-min); font-weight: 800; font-size: clamp(1.5rem, 3.2vw, 2.6rem); line-height: 1.6; letter-spacing: .04em; }
 .thesis + .ch-lead { margin-top: 22px; }
 
@@ -1052,7 +1047,7 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 
 /* 新曲 KILL’EM ALL（2026-11-27）
    地はサイトと同じ黒。赤はジャケットの絵と、細い線・日付だけに使う（「赤すぎ」2026-11-25 本人）*/
-.release { --red: #e2221c; background: var(--black); color: var(--paper); padding: clamp(88px, 14vh, 160px) var(--gutter); border-top: 1px solid rgba(226, 34, 28, .5); }
+.release { --red: #e2221c; position: relative; background: var(--black); color: var(--paper); padding: clamp(88px, 14vh, 160px) var(--gutter); border-top: 1px solid rgba(226, 34, 28, .5); }
 .release__in { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
 .release__cover { margin: 0; }
 .release__cover img { display: block; width: 100%; height: auto; box-shadow: 0 40px 120px rgba(226, 34, 28, .14); }
@@ -1156,48 +1151,20 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .release__label { color: #8f8f8c; }
 .release__label time { color: #f0443d; }
 
-/* ---------- 猫の目に入る（2026-12-10 試作） ---------- */
-.gate.is-diving { overflow: hidden; }
-.gate.is-diving .gate__logo {
-  animation: none; will-change: transform; /* 寄りは js/eye.js が毎コマ描く */
-}
-.gate.is-diving .gate__glint { animation: none; opacity: 0; }
-.gate.is-diving .gate__kicker, .gate.is-diving .gate__enter, .gate.is-diving .gate__calm { opacity: 0; transition: opacity .35s var(--ease); }
-/* 瞳の黒：寄りの終わりに画面を一度暗くする */
-.gate::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #000 0 38%, rgba(0, 0, 0, 0) 72%); opacity: 0; pointer-events: none; }
-.gate.is-diving::after { opacity: 1; transition: opacity .5s ease-in .95s; }
-
-.eyemv { position: fixed; inset: 0; z-index: 130; background: #000; overflow: hidden; transition: opacity 1.2s var(--ease); }
-.eyemv[hidden] { display: none; }
-.eyemv.is-leaving { opacity: 0; pointer-events: none; }
-.eyemv__clip { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); transition: clip-path 1.3s cubic-bezier(.2, .7, .2, 1); }
-.eyemv.is-open .eyemv__clip { clip-path: circle(76% at 50% 50%); }
-.eyemv__video { width: 100%; height: 100%; object-fit: cover; background: #000; }
-@media (orientation: portrait) { .eyemv__video { object-fit: contain; } }
-/* 虹彩の縁：開きながら黄の輪が外へ抜けていく */
-.eyemv__iris {
-  position: absolute; left: 50%; top: 50%; width: 152vmax; aspect-ratio: 1; border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0); pointer-events: none;
-  box-shadow: 0 0 0 2px var(--eye), 0 0 48px 10px rgba(187, 179, 113, .45), inset 0 0 60px 18px rgba(187, 179, 113, .35);
-  opacity: 0;
-}
-.eyemv.is-open .eyemv__iris { animation: iris 1.3s cubic-bezier(.2, .7, .2, 1) forwards; }
-@keyframes iris { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 70% { opacity: .8; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
-.eyemv__ui {
-  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px;
+/* ---------- 瞳孔の奥のMV（スクロールで目に入りきったあと・2026-12-10） ---------- */
+.pro__mv {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px;
   padding: 60px var(--gutter) max(22px, env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0));
-  opacity: 0; transition: opacity .8s var(--ease) 1.1s;
+  background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
+  opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility 0s linear .7s;
 }
-.eyemv.is-open .eyemv__ui { opacity: 1; }
-.eyemv__now { display: grid; gap: 2px; margin: 0; }
-.eyemv__now b { font-family: var(--f-sans); font-weight: 600; font-size: clamp(1.1rem, 2.2vw, 1.5rem); letter-spacing: -.02em; color: var(--paper); }
-.eyemv__btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.eyemv__btns button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); font-family: var(--f-sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--paper); background: rgba(0, 0, 0, .3); transition: color .4s var(--ease), border-color .4s var(--ease), background .4s var(--ease); }
-.eyemv__btns button:hover, .eyemv__btns button:focus-visible { border-color: var(--paper); }
-.eyemv__site { border-color: var(--yellow) !important; color: var(--black) !important; background: var(--yellow) !important; }
-.eyemv__sound .off, .eyemv.is-muted .eyemv__sound .on { display: none; }
-.eyemv.is-muted .eyemv__sound .off { display: inline; }
+.pro__mv.is-on { opacity: 1; visibility: visible; transition: opacity .7s var(--ease), visibility 0s; }
+.pro__mvnow { display: grid; gap: 2px; margin: 0; }
+.pro__mvnow b { font-family: var(--f-sans); font-weight: 600; font-size: clamp(1.1rem, 2.2vw, 1.5rem); letter-spacing: -.02em; color: var(--paper); }
+.pro__mvbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+.pro__mvbtns button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); font-family: var(--f-sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--paper); background: rgba(0, 0, 0, .3); transition: border-color .4s var(--ease), color .4s var(--ease); }
+.pro__mvbtns button:hover, .pro__mvbtns button:focus-visible { border-color: var(--yellow); color: var(--yellow); }
+.calm .pro__mv, .no-gl .pro__mv, .no-js .pro__mv { display: none; }
 
 /* ---------- MV一覧 ---------- */
 .mvs { margin: 40px 0 84px; }
@@ -1231,4 +1198,3 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .mvplay__cap b { font-family: var(--f-sans); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .mvplay__cap a { font-size: 13px; color: var(--paper-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px; }
 .mvplay__cap a:hover { color: var(--yellow); }
-.calm .eyemv__clip, .calm .eyemv__iris { transition: none; animation: none; }

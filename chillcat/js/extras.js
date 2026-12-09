@@ -510,10 +510,11 @@
 
   /* ---------- 3. 九つの目 ---------- */
   const SPOTS = [ // [章のid, 横%, 縦%]
-    ["profile", 90, 8], ["names", 8, 70], ["roots", 90, 82], ["years", 90, 30], ["roads", 8, 88],
-    ["archive", 90, 55], ["words", 8, 40], ["people", 90, 12], ["now", 8, 78]
+    // 2026-12-10 章の整理で消えた章（names/roots/roads/words/now）の分を、今ある章へ置き直した
+    ["new", 92, 14], ["profile", 90, 8], ["profile", 6, 86], ["years", 90, 30], ["years", 6, 72],
+    ["archive", 92, 22], ["archive", 6, 64], ["people", 90, 12], ["follow", 8, 30]
   ];
-  const KEY = "cc-eyes-v1";
+  const KEY = "cc-eyes-v2";   // 置き場所を変えたので数え直す
   let found = new Set((store.get(KEY) || "").split(",").filter(Boolean));
   const secret = $("#secret");
   const hd = $(".hd");

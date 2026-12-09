@@ -23,8 +23,8 @@
     if (document.activeElement) document.activeElement.blur();
     setupAfterMode();
   }
-  // ENTER は猫の目に吸い込まれてから本編へ（js/eye.js）。目の演出が無ければこれまでどおり
-  $("#enter").addEventListener("click", () => (window.eyeDive ? window.eyeDive(() => leaveGate(false)) : leaveGate(false)));
+  // 瞳孔の奥のMVは音なしで流す（2026-12-10 本人指示）
+  $("#enter").addEventListener("click", () => leaveGate(false));
   $("#enter-calm").addEventListener("click", () => leaveGate(true));
   requestAnimationFrame(() => $("#enter").focus({ preventScroll: true }));
 
@@ -217,7 +217,7 @@
   function initGL() {
     if (glc || calm() || !window.createProloguGL) return;
     glc = window.createProloguGL($("#gl"), {
-      logo: "assets/img/logo_icon.webp", poster: "assets/img/sea_185.webp", video: proVideo,
+      logo: "assets/img/logo_icon.webp", poster: "assets/img/mv_eye_poster.webp", video: proVideo,
       eye: [.7658, .3585], eyeR: [.0226, .0105], maxDpr: VW < 720 ? 1.25 : 1.5,
     });
     if (!glc) html.classList.add("no-gl");
@@ -229,7 +229,7 @@
   const creedEn = $("#creed-en"), sign = $("#creed-sign"), creedBg = $("#creed-bg");
   const progress = $(".progress");
   const cssProgress = window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
-  let pS = 0, vS = 0, cS = 0, videoOn = false;
+  let pS = 0, vS = 0, cS = 0, videoOn = false, lastPg = 0;
 
   function renderPrologue(p, v, t) {
     const s1 = seg(p, .02, .1);
@@ -239,10 +239,21 @@
     const c = seg(p, .86, .92) * (1 - seg(p, .975, 1));
     if (cap) cap.style.opacity = c;
     if (cap) cap.style.setProperty("--capy", `${((1 - seg(p, .86, .92)) * 20).toFixed(1)}px`);
-    const want = p > .4 && p < .999;
-    if (want !== videoOn) { videoOn = want; want ? proVideo.play().catch(() => {}) : proVideo.pause(); }
+    // 目に入る動きは場面の前8割で終え、残りの2割はMVを画面いっぱいに見せたまま進む（2026-12-10）
+    const pg = Math.min(1, p / .8);
+    const want = pg > .5 && p < .999;
+    if (want !== videoOn) {
+      videoOn = want;
+      if (want) {
+        if (lastPg <= .5 || proVideo.ended) proVideo.currentTime = 0;   // 上から入ってきたときは頭から
+        proVideo.play().catch(() => {});
+      } else proVideo.pause();
+    }
+    lastPg = pg;
+    const proMv = $("#pro-mv");
+    if (proMv) proMv.classList.toggle("is-on", pg > .9 && p < .995);
     // 携帯は目が画面の中ほどに来るよう、ロゴを少し左下に置く（最初から固定。横には動かさない）
-    if (glc) glc.render(p, v, t, videoOn, [0, 0], VW < 720 ? .7 : .84);
+    if (glc) glc.render(pg, v, t, videoOn, [0, 0], VW < 720 ? .7 : .84);
   }
   function renderCreed(p) {
     if (!cre.sec) return; // 2026-11-25 信条の章は外した

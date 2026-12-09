@@ -1,6 +1,6 @@
 /* プロローグの WebGL2
    ロゴの黒猫へカメラが寄る → 黄色の筆文字が縦に垂れる（MVの題字の垂れ）→ 半分閉じた目が開き、虹彩が細かく見える
-   → 縦の瞳孔が裂けて、その奥から夜の海（本人が選んだMVの背景）が現れる。
+   → 縦の瞳孔が裂けて、その奥から「KILL’EM ALL」のMVが始まる（2026-12-10 夜の海から差し替え）。
    横には動かさない（寄り・縦の垂れ・縦の色ずれのみ）。描けない環境では null を返し、静止版に任せる。 */
 window.createProloguGL = function (canvas, opts) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" });
@@ -26,19 +26,14 @@ float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2.
 vec4 tex(vec2 L){ return texture(uLogo, L); }
 float yel(vec4 c){ return smoothstep(.22, .5, (c.r + c.g) * .5 - c.b) * c.a; }
 
+// 瞳孔の奥の映像（KILL’EM ALL）。どの画面でも上下左右いっぱいに覆う（黒い帯は出さない・2026-12-10 本人指示）
 vec3 seaAt(vec2 uv, float t){
   float ra = uRes.x / uRes.y;
   vec2 s = uv;
-  // 縦長の画面は、月と浮島（画像の左寄り）が入るように中心をずらす
-  if (ra > uSeaAsp) s.y = (uv.y - .5) * uSeaAsp / ra + .5; else s.x = (uv.x - .5) * ra / uSeaAsp + mix(.5, .3, step(ra, .8));
-  float hz = .444;                                           // 水平線（下から）
-  if (s.y < hz) {
-    float dep = (hz - s.y) / hz;
-    s.y += sin(s.y * 150. * (1. + dep * 1.4) - t * 1.4) * .0011 * (1. - dep * .4);
-  }
+  if (ra > uSeaAsp) s.y = (uv.y - .5) * uSeaAsp / ra + .5;   // 横に広い画面は上下を少し切る
+  else s.x = (uv.x - .5) * ra / uSeaAsp + .5;                // 縦長・4:3は左右を切って全面に
   return texture(uSea, s).rgb;
 }
-
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float asp = uRes.x / uRes.y;
