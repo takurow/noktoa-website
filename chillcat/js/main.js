@@ -23,7 +23,8 @@
     if (document.activeElement) document.activeElement.blur();
     setupAfterMode();
   }
-  $("#enter").addEventListener("click", () => leaveGate(false));
+  // ENTER は猫の目に吸い込まれてから本編へ（js/eye.js）。目の演出が無ければこれまでどおり
+  $("#enter").addEventListener("click", () => (window.eyeDive ? window.eyeDive(() => leaveGate(false)) : leaveGate(false)));
   $("#enter-calm").addEventListener("click", () => leaveGate(true));
   requestAnimationFrame(() => $("#enter").focus({ preventScroll: true }));
 
