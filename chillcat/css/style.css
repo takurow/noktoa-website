@@ -1198,3 +1198,16 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .mvplay__cap b { font-family: var(--f-sans); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
 .mvplay__cap a { font-size: 13px; color: var(--paper-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px; }
 .mvplay__cap a:hover { color: var(--yellow); }
+
+/* ===== 2026-12-10 配信先・SNSを公式ロゴで／Collaboratorsを詰める ===== */
+.links__name { display: inline-flex; align-items: center; gap: .55em; }
+.links__logo { flex: none; width: 1.05em; height: 1.05em; color: var(--paper-2); }
+.release .links__logo { width: 1.6em; height: 1.6em; }
+.release .links a { min-height: 60px; }
+/* Collaborators：名前を文のように流して詰める（区切りは細い斜線） */
+.people { padding-top: clamp(72px, 11vh, 120px); padding-bottom: clamp(64px, 10vh, 110px); }
+.people .ch-head { margin-bottom: clamp(20px, 3vh, 32px); }
+.roster { display: block; border-top: 0; max-width: 62em; line-height: 2; }
+.roster li { display: inline; padding: 0; border-bottom: 0; white-space: nowrap; }
+.roster li:not(:last-child)::after { content: "/"; margin: 0 .7em 0 .75em; color: var(--yellow); opacity: .55; font-weight: 400; }
+.roster__name { font-size: clamp(.95rem, 1.3vw, 1.1rem); }
