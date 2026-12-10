@@ -135,7 +135,8 @@
 .finale-copy .h1 { color: #fff; font-size: clamp(1.7rem, min(5.4vw, 7.4vh), 4rem); }
 .finale-copy .lead-d { margin-top: 22px; color: var(--text-d2); font-size: clamp(.98rem, 1.8vw, 1.2rem); }
 .finale-copy .btn { margin-top: 32px; }
-.js .finale-copy .lead-d, .js .finale-copy .btn { opacity: clamp(0, calc(var(--fcopy, 0) * 2.8 - 1.4), 1); transform: translateY(calc((1 - clamp(0, calc(var(--fcopy, 0) * 2.8 - 1.4), 1)) * 18px)); }
+.finale-copy .link-form { display: flex; justify-content: center; width: max-content; margin: 10px auto 0; }
+.js .finale-copy .lead-d, .js .finale-copy .btn, .js .finale-copy .link-form { opacity: clamp(0, calc(var(--fcopy, 0) * 2.8 - 1.4), 1); transform: translateY(calc((1 - clamp(0, calc(var(--fcopy, 0) * 2.8 - 1.4), 1)) * 18px)); }
 
 /* ---- Service index（LPOの内部リンク網。視覚的には隠す） ---- */
 .service-index { background: var(--paper); color: var(--text); }
@@ -167,7 +168,7 @@
 .fx-static #fx { position: absolute; height: 100svh; }
 .phero.static .phero-copy { position: relative; inset: auto; padding: 0 var(--gutter) 110px; pointer-events: auto; }
 .phero.static .phero-copy a, .finale.static .finale-copy a { pointer-events: auto; }
-.phero.static .hero-sub, .phero.static .hero-actions, .finale.static .lead-d, .finale.static .btn { opacity: 1; transform: none; }
+.phero.static .hero-sub, .phero.static .hero-actions, .finale.static .lead-d, .finale.static .btn, .finale.static .link-form { opacity: 1; transform: none; }
 .phero.static [data-lines] .li, .finale.static [data-lines] .li { transform: none; }
 .phero.static .phero-kicker, .phero.static .phero-cue { opacity: 1; }
 .phero.static .phero-cue i::after { animation: none; }

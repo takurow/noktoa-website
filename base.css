@@ -58,6 +58,11 @@ ul { list-style: none; }
 .btn-gold:hover { background: var(--shu-hi); }
 .btn-lg { min-height: 54px; padding: 0 36px; font-size: 1rem; }
 .btn-sm { min-height: 34px; padding: 0 16px; font-size: .78rem; }
+/* LINEで相談（2026-12-10）: 朱のボタンに公式アイコンを無加工・40pxで添える。フォームは文字のリンクで二番目に */
+.btn-line { gap: 12px; padding-left: 7px; }
+.btn-line img { width: 40px; height: 40px; flex: none; display: block; }
+.link-form { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-size: .92rem; font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 5px; transition: text-decoration-color .4s var(--ease); }
+.link-form:hover, .link-form:focus-visible { text-decoration-color: currentColor; }
 .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1rem; font-weight: 500; color: var(--white); }
 .link span { transition: transform .6s var(--ease); }
 .link:hover span { transform: translateX(5px); }

@@ -54,8 +54,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/base.css?v=20261210s">
-    <link rel="stylesheet" href="/site.css?v=20261210s">
+    <link rel="stylesheet" href="/base.css?v=20261210t">
+    <link rel="stylesheet" href="/site.css?v=20261210t">
 <!-- analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WC19TT5BD2"></script>
 <script>if(location.hostname==='noktoa.com'){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WC19TT5BD2');
@@ -64,7 +64,7 @@ if(h.indexOf('/contact/')>-1)gtag('event','cta_click',{cta_target:h,page:locatio
 else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.pathname});});}</script>
 <script>if(location.hostname==='noktoa.com')(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","yorl0bpxds");</script>
 <!-- analytics:end -->
-    <link rel="stylesheet" href="/tone-light.css?v=20261210s">
+    <link rel="stylesheet" href="/tone-light.css?v=20261210t">
 </head>
 
 <body>
@@ -84,7 +84,7 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
         <section class="hero">
             <div class="wrap">
                 <h1>ご相談・お見積もりは<br><span class="hl">無料</span>です</h1>
-                <p class="lead">「何をどう発信すべきか決まっていない」段階のご相談も歓迎です。<br>いただいた内容は代表の松本が直接確認し、通常1営業日以内にご返信します。<br>お急ぎの方、フォーム入力が煩わしい方は、下記メールアドレスへ直接ご連絡ください。</p>
+                <p class="lead">「何をどう発信すべきか決まっていない」段階のご相談も歓迎です。<br>いただいた内容は代表の松本が直接確認し、通常1営業日以内にご返信します。<br>いちばん気軽なのはLINEです。メールやフォームからも承ります。</p>
             </div>
         </section>
 
@@ -92,13 +92,17 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
             <div class="wrap form-wrap">
                 <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
 
+                <div class="line-first">
+                    <p class="lf-t">LINEで、ひとことから</p>
+                    <p>友だち追加のあと、ご相談の内容をお送りください。<br>代表の松本が、直接お返事します。</p>
+                    <a href="https://line.me/R/ti/p/%40817mckow" class="cta-btn btn-line" target="_blank" rel="noopener" data-place="contact"><img src="/assets/line-icon.png" alt="" width="40" height="40">LINEで相談する</a>
+                    <p class="lf-note">パソコンでは、QRコードを携帯で読み取ってください。</p>
+                </div>
+
                 <div class="alt-contact top">
                     <p>メールでのご相談も歓迎です。フォームと同じ窓口につながります。</p>
                     <p class="direct">メールアドレスは <a href="mailto:info@noktoa.com?subject=NOKTOA%E3%81%B8%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">info@noktoa.com</a> です。</p>
                     <p>ご相談内容が固まっていない場合は、一行だけでも構いません。こちらから伺います。</p>
-                    <div class="line-slot" id="line-slot" hidden>
-                        <p>LINEからも、お気軽にどうぞ。</p>
-                    </div>
                 </div>
 
                 <form id="contact-form" method="POST" novalidate>
@@ -290,7 +294,7 @@ else if(h.indexOf('mailto:')===0)gtag('event','mailto_click',{page:location.path
             });
         })();
     </script>
-    <script src="/line.js?v=20261210" defer></script>
+    <script src="/line.js?v=20261210b" defer></script>
 </body>
 
 </html>
