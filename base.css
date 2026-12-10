@@ -59,7 +59,7 @@ ul { list-style: none; }
 .btn-lg { min-height: 54px; padding: 0 36px; font-size: 1rem; }
 .btn-sm { min-height: 34px; padding: 0 16px; font-size: .78rem; }
 /* LINEで相談（2026-12-10）: グラファイトの地に公式アイコンを無加工・40pxで添える。LINEの緑と朱がぶつかるので差し色は使わない（本人指示）。フォームは文字のリンクで二番目に */
-.btn-line { gap: 12px; padding-left: 7px; }
+a.btn-line, a.btn.btn-line, a.cta-btn.btn-line { min-height: 60px; gap: 14px; padding: 0 28px 0 10px; }  /* アイコン40pxの上下左右に10pxの余白（2026-12-10 本人「ロゴと余白のバランス」） */
 .btn-line img { width: 40px; height: 40px; flex: none; display: block; }
 .btn-line, .btn.btn-line, .cta-btn.btn-line, .sticky-cta .sticky-line { background: #434343; color: #fff; box-shadow: none; }
 .btn-line:hover, .btn.btn-line:hover, .cta-btn.btn-line:hover, .sticky-cta .sticky-line:hover { background: #262626; }

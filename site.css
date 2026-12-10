@@ -286,6 +286,8 @@ main:not(.works-main) section .line-first p { margin: 0 auto 18px; max-width: 30
 main:not(.works-main) section .line-first p.lf-note { margin: 14px auto 0; font-size: .82rem; }
 @media (hover: none), (pointer: coarse) { main:not(.works-main) section .line-first p.lf-note { display: none; } }
 .sticky-row { display: flex; gap: 8px; align-items: center; }
-.sticky-cta .sticky-line { flex: 1; gap: 10px; padding: 0 18px 0 4px; }
+.sticky-cta .sticky-line { flex: 1; min-height: 60px; gap: 12px; padding: 0 20px 0 10px; }
+.sticky-cta .sticky-row > a { min-height: 60px; }
+body:has(.sticky-row) { padding-bottom: 104px; }
 .sticky-cta .sticky-line img { width: 40px; height: 40px; flex: none; display: block; }
 .sticky-cta .sticky-form { flex: none; padding: 0 18px; background: transparent; color: inherit; font-weight: 500; font-size: .86rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
