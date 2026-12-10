@@ -1211,3 +1211,9 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .roster li { display: inline; padding: 0; border-bottom: 0; white-space: nowrap; }
 .roster li:not(:last-child)::after { content: "/"; margin: 0 .7em 0 .75em; color: var(--yellow); opacity: .55; font-weight: 400; }
 .roster__name { font-size: clamp(.95rem, 1.3vw, 1.1rem); }
+/* 2026-12-10 誰なのかを言い切る一文（検索・AI向けの定義文。見た目は本文より一段控えめ） */
+.profile__about { margin: 1.1em 0 0; max-width: 30em; font-size: 14px; line-height: 1.95; color: var(--paper-2); word-break: keep-all; line-break: strict; overflow-wrap: anywhere; }
+
+/* JavaScriptが無い環境では、たたまずに22本すべて見せる */
+.no-js .mv.is-more { display: block; }
+.no-js .mvs__more { display: none; }

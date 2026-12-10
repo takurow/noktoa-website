@@ -17,7 +17,11 @@
   function leaveGate(asCalm) {
     // ENTER＝「動きを見る」を本人が選んだ。iPhoneの「視差効果を減らす」がオンでも、ここで動きを再生する（ShoSho HPと同じ）
     if (asCalm) html.classList.add("calm");
-    else { html.classList.remove("calm"); html.classList.add("motion"); }
+    else {
+      html.classList.remove("calm"); html.classList.add("motion");
+      // 瞳孔の奥のMV（約10MB）はENTERを押した人にだけ読み込む。最初の表示と検索の速度計測を軽くするため
+      if (proVideo && proVideo.preload !== "auto") { proVideo.preload = "auto"; proVideo.load(); }
+    }
     gate.classList.add("is-leaving");
     setTimeout(() => { html.classList.remove("gate-on"); gate.setAttribute("hidden", ""); measure(); }, 1200);
     if (document.activeElement) document.activeElement.blur();
@@ -241,7 +245,7 @@
     if (cap) cap.style.setProperty("--capy", `${((1 - seg(p, .86, .92)) * 20).toFixed(1)}px`);
     // 目に入る動きは場面の前8割で終え、残りの2割はMVを画面いっぱいに見せたまま進む（2026-12-10）
     const pg = Math.min(1, p / .8);
-    const want = pg > .5 && p < .999;
+    const want = pg > .5 && p < .999 && html.classList.contains("motion");   // ENTERを押す前は再生しない（読み込みもしない）
     if (want !== videoOn) {
       videoOn = want;
       if (want) {
