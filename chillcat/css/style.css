@@ -1,4 +1,4 @@
-/* CHILLCAT THE BASTET — Official Archive（v2）
+/* CHILLCAT THE BASTET — Official Web Site（v2）
    主役はMVのロゴ（丸くなった黒猫と黄色の筆文字）。色は「黒」と「ロゴの黄」だけで組む。黄は押せる場所・いまの位置・猫の目にだけ使う
    書体: 英字 Inter Tight／日本語の見出し Shippori Mincho B1／英文の詩 Instrument Serif／記録の札 IBM Plex Mono／本文 Zen Kaku Gothic New
    動き: 横に動かさない（縦・寄り・明暗・字の太さのみ）。prefers-reduced-motion・「動きなしで見る」・?reduce=1 で止める */
@@ -124,6 +124,7 @@ p, li, dd, dt, h1, h2, h3, h4, figcaption {
 }
 @keyframes glint { 0%, 70%, 100% { opacity: 0; } 78% { opacity: 1; } 88% { opacity: .2; } }
 .gate__kicker { margin-top: 6px; }
+.gate__sub { display: block; }
 .gate__enter {
   position: relative; overflow: hidden;
   min-width: 240px; min-height: 54px; padding: 0 34px;

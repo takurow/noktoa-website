@@ -1,4 +1,4 @@
-/* CHILLCAT THE BASTET — Official Archive（v2）
+/* CHILLCAT THE BASTET — Official Web Site（v2）
    スクロール位置から各場面の進み具合(0〜1)を出し、慣性をつけてなめらかに描く（スクロールそのものは乗っ取らない）。
    プロローグは WebGL（js/gl.js）。動きは縦・寄り・明暗・字の太さだけ。「動きなし」では止めて最後の状態を静かに見せる。 */
 (() => {
