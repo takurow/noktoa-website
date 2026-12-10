@@ -37,7 +37,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--black); }
+/* 端でスクロールが行き過ぎない（iPhoneで最下部を越えて黒い余白まで滑っていくのを止める） */
+html, body { overscroll-behavior-y: none; }
 body {
   margin: 0;
   background: var(--black);
