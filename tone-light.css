@@ -5,7 +5,7 @@
   --text:#434343; --text-2:#6a665f;
   --text-d:#434343; --text-d2:#6a665f;
   --line-l:#d6dbd9; --line-d:rgba(67,67,67,.14);
-  --matcha-d:#2b4421; --matcha-d-rgb:43,68,33;
+  --shu-d:#b3352b; --shu-d-rgb:179,53,43;
 }
 html,body{background:var(--ink);color:var(--text)}
 .site-header .logo img,.hd img,.gate-logo,.phero-fallback,.foot img{filter:invert(.74)}
@@ -82,7 +82,7 @@ html,body{background:var(--ink);color:var(--text)}
 .link { color: var(--text); }
 .fbrand img, .flogo img { filter: invert(.74); }
 /* 案件カードは先方ブランドの濃色のまま */
-.cs-panel { --ink:#0e0e0e; --ink-rgb:14,14,14; --text-d:#f1f5f3; --text-d2:#b9b7b2; --line-d:rgba(255,255,255,.16); --matcha-d:#a3b39b; }
+.cs-panel { --ink:#0e0e0e; --ink-rgb:14,14,14; --text-d:#f1f5f3; --text-d2:#b9b7b2; --line-d:rgba(255,255,255,.16); --shu-d:#e39a8b; }
 /* 2026-12-02 読みやすさ（impeccable検査）: 補助の文字はすべて4.5:1以上 */
 .foot-copy { opacity: 1; color: var(--text-2); }
 .foot-related .t { color: rgba(67,67,67,.8); }

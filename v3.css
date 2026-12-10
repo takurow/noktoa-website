@@ -32,7 +32,7 @@
 .scrub-tc { font: 500 .74rem/1 var(--font); letter-spacing: .08em; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .86); }
 .scrub-ruler { position: relative; height: 18px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .34) 0 1px, transparent 1px 8px) center / 100% 6px no-repeat; }
 .scrub-ruler::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .16); }
-.scrub-head { position: absolute; top: 0; bottom: 0; left: calc(var(--p, 0) * 100%); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--matcha-d); }
+.scrub-head { position: absolute; top: 0; bottom: 0; left: calc(var(--p, 0) * 100%); width: 2px; margin-left: -1px; border-radius: 2px; background: var(--shu-d); }
 .scrub-hint { font-size: .7rem; letter-spacing: .2em; color: rgba(255, 255, 255, .5); grid-column: 1 / -1; transition: opacity .8s var(--ease); }
 .scrub.moved .scrub-hint { opacity: 0; }
 @media (max-width: 820px) {
@@ -98,8 +98,8 @@ html.theater-on #fx { opacity: 0; }
 .scrub-tc { font-size: .82rem; }
 
 /* 章の金の光: 黒い章が上がってくるにつれ、右下から光が差す（面としての金） */
-.stack .chapter.dark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 62% at 88% calc(132% - var(--enter, 0) * 26%), rgba(var(--matcha-rgb), calc(.05 + min(1, var(--enter, 0)) * .2)), rgba(var(--matcha-rgb), 0) 68%); }
-.reduce-motion .stack .chapter.dark::after { background: radial-gradient(58% 62% at 88% 106%, rgba(var(--matcha-rgb), .22), rgba(var(--matcha-rgb), 0) 68%); }
+.stack .chapter.dark::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 62% at 88% calc(132% - var(--enter, 0) * 26%), rgba(var(--shu-rgb), calc(.05 + min(1, var(--enter, 0)) * .2)), rgba(var(--shu-rgb), 0) 68%); }
+.reduce-motion .stack .chapter.dark::after { background: radial-gradient(58% 62% at 88% 106%, rgba(var(--shu-rgb), .22), rgba(var(--shu-rgb), 0) 68%); }
 
 /* 数字で語る帯 */
 .figs { padding: clamp(120px, 17vw, 240px) 0; }
@@ -124,7 +124,7 @@ html.theater-on #fx { opacity: 0; }
 .steps.tl { position: relative; padding-left: clamp(30px, 4.4vw, 64px); }
 .steps.tl::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: var(--line-l); }
 .steps.tl::after { content: ""; position: absolute; left: 4px; top: 0; width: 1px; height: calc(var(--tp, 0) * 100%); background: var(--text); }
-.tl-head { position: absolute; left: 0; top: calc(var(--tp, 0) * 100%); width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--matcha); box-shadow: 0 0 0 5px rgba(var(--matcha-rgb), .22); z-index: 1; }
+.tl-head { position: absolute; left: 0; top: calc(var(--tp, 0) * 100%); width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--shu); box-shadow: 0 0 0 5px rgba(var(--shu-rgb), .22); z-index: 1; }
 html.js:not(.reduce-motion) .steps.tl .step.in { opacity: .28; transition: opacity .9s var(--ease), transform 1.3s var(--ease); }
 html.js:not(.reduce-motion) .steps.tl .step.in.is-now { opacity: 1; }
 .reduce-motion .steps.tl::after, .reduce-motion .tl-head { display: none; }

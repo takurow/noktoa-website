@@ -44,9 +44,9 @@
 .story-line:last-child { margin-bottom: 0; }
 .story-line .ch { color: rgba(255, 255, 255, .14); transition: color .8s var(--ease); }
 .story-line .ch.on { color: #fff; }
-.story-line .ch.accent.on { color: var(--matcha-d); }
+.story-line .ch.accent.on { color: var(--shu-d); }
 .story.static .story-line .ch { color: #fff; }
-.story.static .story-line .ch.accent { color: var(--matcha-d); }
+.story.static .story-line .ch.accent { color: var(--shu-d); }
 
 /* ---- Brand Film: 角丸の映像がスクロールで画面いっぱいに広がる ---- */
 .film { position: relative; height: 260vh; height: 260svh; background: var(--ink); }
