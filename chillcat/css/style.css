@@ -1220,3 +1220,11 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 /* JavaScriptが無い環境では、たたまずに22本すべて見せる */
 .no-js .mv.is-more { display: block; }
 .no-js .mvs__more { display: none; }
+
+/* 2026-12-15 本人の正式プロフィール全文 */
+.profile__full { margin-top: 22px; border-top: 1px solid var(--line); }
+.profile__full summary { cursor: pointer; padding: 14px 0; font-size: 13px; letter-spacing: .08em; color: var(--paper-2); list-style: none; }
+.profile__full summary::-webkit-details-marker { display: none; }
+.profile__full summary::after { content: "＋"; margin-left: .6em; color: var(--mist); }
+.profile__full[open] summary::after { content: "−"; }
+.profile__full p { margin: 0 0 1.2em; font-size: 14px; line-height: 2; color: var(--paper-2); max-width: 36em; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
