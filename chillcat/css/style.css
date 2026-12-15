@@ -1227,4 +1227,6 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .profile__full summary::-webkit-details-marker { display: none; }
 .profile__full summary::after { content: "＋"; margin-left: .6em; color: var(--mist); }
 .profile__full[open] summary::after { content: "−"; }
-.profile__full p { margin: 0 0 1.2em; font-size: 14px; line-height: 2; color: var(--paper-2); max-width: 36em; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+.profile__full p { margin: 0 0 1.9em; font-size: clamp(13px, 1.1vw, 14.5px); line-height: 2.1; letter-spacing: .04em; color: var(--paper-2); }
+.profile__about p { margin: 0 0 1.4em; }
+.profile__about p:last-child { margin-bottom: 0; }
