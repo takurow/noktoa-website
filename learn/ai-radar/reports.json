@@ -948,9 +948,503 @@
    "what": "多数のAIエージェントを群れのように協調させて、自律的に仕事を回す開発者向けの土台です。",
    "why": "仕組みが大きく、まずは一人のAIを使いこなしてからで遅くありません。",
    "fit": 25
+  },
+  "0x4m4/hexstrike-ai": {
+   "v": "ng",
+   "one": "攻撃診断をAIに自動で回す",
+   "what": "AIエージェントから150以上のセキュリティ診断ツールを動かすMCPサーバーです。",
+   "why": "他人のシステムに向ければ攻撃そのものになるため、学びの場ではおすすめしません。",
+   "fit": 0
+  },
+  "AlexsJones/llmfit": {
+   "v": "skip",
+   "one": "手元のPCで動くAIモデルを調べる",
+   "what": "自分のパソコンの性能で動かせるローカルAIモデルを一覧にしてくれるコマンドです。",
+   "why": "モデルを自前で動かしたい開発寄りの人向けで、普段の制作にはまだ遠い位置にあります。",
+   "fit": 20
+  },
+  "KeygraphHQ/shannon": {
+   "v": "ng",
+   "one": "AIが実際に攻撃して穴を探す",
+   "what": "ウェブアプリのコードを読み、本物の攻撃を試して弱点を示すAIペンテスターです。",
+   "why": "扱いを誤ると不正アクセスになりうる攻撃側のツールなので、受講の範囲では外しておきます。",
+   "fit": 0
+  },
+  "Leonxlnx/cinetic": {
+   "v": "consider",
+   "one": "コードで告知映像を作る",
+   "what": "コーディングエージェントに台本から動き、音楽への合わせ込みまで任せて、ローンチ映像を作らせるスキルです。",
+   "why": "サービス紹介や新機能の告知を自分で動かしたい人なら、映像ソフトなしで試作まで届きます。",
+   "fit": 75,
+   "area": "動画",
+   "case": {
+    "title": "新商品の告知動画",
+    "ask": "この商品説明から30秒の告知動画を作って。BGMの拍に合わせてカットして",
+    "result": "書き出したMP4と、文字や色をあとから直せる元のコード一式が手元に残ります。"
+   }
+  },
+  "Zaneris/passenger": {
+   "v": "skip",
+   "one": "C#向けの無料開発環境",
+   "what": "C#と.NETのための、無料で使える統合開発環境です。",
+   "why": "アプリ開発者のためのもので、映像やSNSの仕事とはほとんど交わりません。",
+   "fit": 5
+  },
+  "arjun988/blender-skills": {
+   "v": "consider",
+   "one": "Blender作業をAIに頼む",
+   "what": "モデリングから書き出しまで、Blenderの作業をClaude CodeなどにMCP経由で任せる94個のスキル集です。",
+   "why": "3Dに苦手意識がある人でも、言葉で指示して形のたたき台を得られるのが入口として心強いところです。",
+   "fit": 55,
+   "area": "デザイン",
+   "case": {
+    "title": "商品の3D置き場",
+    "ask": "Blenderで白い台座と柔らかい光の撮影セットを組んで、正面のカメラも置いて",
+    "result": "台座とライト、カメラが配置された.blendファイルができ、そのまま商品を置いて撮れます。"
+   }
+  },
+  "google-gemini/gemini-skills": {
+   "v": "skip",
+   "one": "Gemini API用のスキル集",
+   "what": "Gemini APIやSDKを使うときにエージェントが参照する手順集です。",
+   "why": "API経由で組み込む開発者向けで、画面から使う分には出番がありません。",
+   "fit": 25
+  },
+  "jub0t/Concat": {
+   "v": "consider",
+   "one": "無料の動画編集ソフト",
+   "what": "WindowsでもMacでもLinuxでも動く無料のオープンソース動画編集ソフトで、MCPからAIに操作を頼めます。",
+   "why": "有料ソフトを入れる前に、AIと組んで編集する感覚を試したい初心者にちょうどいい練習台になりそうです。",
+   "fit": 80,
+   "area": "動画",
+   "case": {
+    "title": "素材の粗つなぎ",
+    "ask": "このフォルダの動画を撮影順に並べて、無音の間を詰めた粗つなぎを作って",
+    "result": "クリップが並んだ編集プロジェクトが開き、細かな調整だけ自分の手で仕上げられます。"
+   }
+  },
+  "openai/codex": {
+   "v": "ref",
+   "one": "ターミナルで動くコーディングAI",
+   "what": "OpenAIが公開している、ターミナルで動くコーディングエージェントです。",
+   "why": "Claude Codeと設計の考え方を見比べると、エージェントに仕事を渡すコツが立体的に見えてきます。",
+   "fit": 45,
+   "area": "作業"
+  },
+  "openai/plugins": {
+   "v": "skip",
+   "one": "OpenAIのプラグイン集",
+   "what": "OpenAIのエージェント向けプラグインをまとめたリポジトリです。",
+   "why": "中身の説明がまだ少なく、使いどころがはっきりするまで待つのがよさそうです。",
+   "fit": 20
+  },
+  "openai/skills": {
+   "v": "ref",
+   "one": "Codex用スキルの見本集",
+   "what": "Codexで使うスキルを集めたカタログです。",
+   "why": "良いスキルの書き方を学ぶ教材として、自分用のスキルを作る前に一読の価値があります。",
+   "fit": 40,
+   "area": "作業"
+  },
+  "shanraisshan/claude-code-best-practice": {
+   "v": "consider",
+   "one": "Claude Codeの使い方の定石集",
+   "what": "Claude Codeを思いつき任せではなく設計して使うための実践ノウハウを集めたガイドです。",
+   "why": "触り始めて伸び悩んでいる受講生が、次の一段を上がるための地図として役立ちます。",
+   "fit": 65,
+   "area": "ナレッジ",
+   "case": {
+    "title": "自分の作業ルール作り",
+    "ask": "このガイドを読んで、私の動画編集の流れに合うCLAUDE.mdの案を作って",
+    "result": "手順や禁止事項が整理されたCLAUDE.mdの下書きが返り、次の作業からそのまま効きます。"
+   }
+  },
+  "shiyu-coder/Kronos": {
+   "v": "ng",
+   "one": "相場を予測するAIモデル",
+   "what": "金融市場の値動きを学習した予測モデルです。",
+   "why": "投資や取引の判断につながるため、この場ではおすすめしません。",
+   "fit": 0
+  },
+  "yikart/AiToEarn": {
+   "v": "skip",
+   "one": "多数のSNSへ一括投稿",
+   "what": "AIエージェントから国内外の多くのSNSへ投稿と収益化を進める外部サービスです。",
+   "why": "複数アカウントの認可を外部に預ける形なので、仕組みと規約を確かめてからでも遅くありません。",
+   "fit": 35
   }
  },
  "weeks": [
+  {
+   "date": "2026-12-21",
+   "headline": "編集ソフトもBlenderも、AIに言葉で頼んで動かす時代へ",
+   "scanned": 591,
+   "ai": 198,
+   "weekly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "198,792",
+     "gain": "19,157"
+    },
+    {
+     "rank": 2,
+     "repo": "heygen-com/hyperframes",
+     "stars": "111,022",
+     "gain": "11,687"
+    },
+    {
+     "rank": 3,
+     "repo": "BitterSecurity/Decepticon",
+     "stars": "21,082",
+     "gain": "9,188"
+    },
+    {
+     "rank": 4,
+     "repo": "mattpocock/skills",
+     "stars": "353,823",
+     "gain": "7,742"
+    },
+    {
+     "rank": 5,
+     "repo": "DietrichGebert/ponytail",
+     "stars": "217,185",
+     "gain": "6,668"
+    },
+    {
+     "rank": 6,
+     "repo": "mksglu/context-mode",
+     "stars": "43,219",
+     "gain": "5,515"
+    },
+    {
+     "rank": 7,
+     "repo": "Niko1221/Strata",
+     "stars": "66,865",
+     "gain": "5,100"
+    },
+    {
+     "rank": 8,
+     "repo": "magnitudedev/magnitude",
+     "stars": "23,380",
+     "gain": "4,755"
+    },
+    {
+     "rank": 9,
+     "repo": "hindsightai/hindsight",
+     "stars": "75,371",
+     "gain": "4,527"
+    },
+    {
+     "rank": 10,
+     "repo": "shanraisshan/claude-code-best-practice",
+     "stars": "74,424",
+     "gain": "4,166"
+    },
+    {
+     "rank": 11,
+     "repo": "NousResearch/hermes-agent",
+     "stars": "274,864",
+     "gain": "3,944"
+    },
+    {
+     "rank": 12,
+     "repo": "tt-a1i/archify",
+     "stars": "112,724",
+     "gain": "3,866"
+    },
+    {
+     "rank": 13,
+     "repo": "openai/plugins",
+     "stars": "12,436",
+     "gain": "3,634"
+    },
+    {
+     "rank": 14,
+     "repo": "Leonxlnx/cinetic",
+     "stars": "6,812",
+     "gain": "3,162"
+    },
+    {
+     "rank": 15,
+     "repo": "msitarzewski/agency-agents",
+     "stars": "177,063",
+     "gain": "2,704"
+    },
+    {
+     "rank": 16,
+     "repo": "koala73/worldmonitor",
+     "stars": "95,868",
+     "gain": "2,563"
+    },
+    {
+     "rank": 17,
+     "repo": "langbot-app/LangBot",
+     "stars": "26,302",
+     "gain": "2,531"
+    },
+    {
+     "rank": 18,
+     "repo": "jesdga95/basalt",
+     "stars": "8,885",
+     "gain": "2,194"
+    },
+    {
+     "rank": 19,
+     "repo": "KeygraphHQ/shannon",
+     "stars": "54,966",
+     "gain": "1,915"
+    },
+    {
+     "rank": 20,
+     "repo": "AlexsJones/llmfit",
+     "stars": "41,735",
+     "gain": "1,896"
+    },
+    {
+     "rank": 21,
+     "repo": "arjun988/blender-skills",
+     "stars": "8,810",
+     "gain": "1,598"
+    },
+    {
+     "rank": 22,
+     "repo": "google-gemini/gemini-skills",
+     "stars": "7,434",
+     "gain": "1,508"
+    },
+    {
+     "rank": 23,
+     "repo": "shiyu-coder/Kronos",
+     "stars": "50,390",
+     "gain": "1,443"
+    },
+    {
+     "rank": 24,
+     "repo": "yikart/AiToEarn",
+     "stars": "30,641",
+     "gain": "1,394"
+    },
+    {
+     "rank": 25,
+     "repo": "garrytan/gstack",
+     "stars": "145,144",
+     "gain": "1,361"
+    },
+    {
+     "rank": 26,
+     "repo": "openai/codex",
+     "stars": "139,347",
+     "gain": "1,258"
+    },
+    {
+     "rank": 27,
+     "repo": "Zaneris/passenger",
+     "stars": "2,388",
+     "gain": "1,232"
+    },
+    {
+     "rank": 28,
+     "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+     "stars": "13,075",
+     "gain": "1,203"
+    },
+    {
+     "rank": 29,
+     "repo": "0x4m4/hexstrike-ai",
+     "stars": "16,147",
+     "gain": "1,077"
+    },
+    {
+     "rank": 30,
+     "repo": "openai/skills",
+     "stars": "30,569",
+     "gain": "1,073"
+    }
+   ],
+   "monthly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "198,792",
+     "gain": "67,271"
+    },
+    {
+     "rank": 2,
+     "repo": "pingdotgg/t3code",
+     "stars": "106,633",
+     "gain": "40,427"
+    },
+    {
+     "rank": 3,
+     "repo": "BaaRai/ARTEX",
+     "stars": "47,684",
+     "gain": "36,442"
+    },
+    {
+     "rank": 4,
+     "repo": "elementalsouls/Claude-BugHunter",
+     "stars": "39,928",
+     "gain": "28,307"
+    },
+    {
+     "rank": 5,
+     "repo": "mattpocock/skills",
+     "stars": "353,823",
+     "gain": "25,911"
+    },
+    {
+     "rank": 6,
+     "repo": "heygen-com/hyperframes",
+     "stars": "111,022",
+     "gain": "24,103"
+    },
+    {
+     "rank": 7,
+     "repo": "DietrichGebert/ponytail",
+     "stars": "217,186",
+     "gain": "22,584"
+    },
+    {
+     "rank": 8,
+     "repo": "obra/superpowers",
+     "stars": "341,319",
+     "gain": "21,910"
+    },
+    {
+     "rank": 9,
+     "repo": "Niko1221/Strata",
+     "stars": "66,865",
+     "gain": "20,779"
+    },
+    {
+     "rank": 10,
+     "repo": "affaan-m/ECC",
+     "stars": "325,763",
+     "gain": "19,133"
+    },
+    {
+     "rank": 11,
+     "repo": "firecrawl/firecrawl",
+     "stars": "222,336",
+     "gain": "18,992"
+    },
+    {
+     "rank": 12,
+     "repo": "mvanhorn/last30days-skill",
+     "stars": "86,176",
+     "gain": "15,712"
+    },
+    {
+     "rank": 13,
+     "repo": "VoltAgent/awesome-design-md",
+     "stars": "143,308",
+     "gain": "14,999"
+    },
+    {
+     "rank": 14,
+     "repo": "magnitudedev/magnitude",
+     "stars": "23,380",
+     "gain": "14,947"
+    },
+    {
+     "rank": 15,
+     "repo": "cathrynlavery/diagram-design",
+     "stars": "83,224",
+     "gain": "14,848"
+    },
+    {
+     "rank": 16,
+     "repo": "HKUDS/CLI-Anything",
+     "stars": "74,976",
+     "gain": "14,808"
+    },
+    {
+     "rank": 17,
+     "repo": "tt-a1i/archify",
+     "stars": "112,724",
+     "gain": "14,749"
+    },
+    {
+     "rank": 18,
+     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "stars": "166,059",
+     "gain": "14,542"
+    },
+    {
+     "rank": 19,
+     "repo": "anthropics/skills",
+     "stars": "210,233",
+     "gain": "12,795"
+    },
+    {
+     "rank": 20,
+     "repo": "tashfeenahmed/freellmapi",
+     "stars": "67,520",
+     "gain": "12,464"
+    },
+    {
+     "rank": 21,
+     "repo": "blader/humanizer",
+     "stars": "82,887",
+     "gain": "11,605"
+    },
+    {
+     "rank": 22,
+     "repo": "jingyaogong/minimind",
+     "stars": "77,602",
+     "gain": "11,171"
+    },
+    {
+     "rank": 23,
+     "repo": "NousResearch/hermes-agent",
+     "stars": "274,864",
+     "gain": "11,107"
+    },
+    {
+     "rank": 24,
+     "repo": "mjmirza/app-store-compliance",
+     "stars": "12,176",
+     "gain": "10,465"
+    },
+    {
+     "rank": 25,
+     "repo": "jub0t/Concat",
+     "stars": "28,736",
+     "gain": "9,838"
+    },
+    {
+     "rank": 26,
+     "repo": "kajisho5/ffmpeg-skill",
+     "stars": "18,122",
+     "gain": "9,770"
+    },
+    {
+     "rank": 27,
+     "repo": "thesysdev/openui",
+     "stars": "24,647",
+     "gain": "9,295"
+    },
+    {
+     "rank": 28,
+     "repo": "mksglu/context-mode",
+     "stars": "43,219",
+     "gain": "8,666"
+    },
+    {
+     "rank": 29,
+     "repo": "msitarzewski/agency-agents",
+     "stars": "177,063",
+     "gain": "8,068"
+    },
+    {
+     "rank": 30,
+     "repo": "google-labs-code/stitch-skills",
+     "stars": "18,572",
+     "gain": "8,057"
+    }
+   ]
+  },
   {
    "date": "2026-12-14",
    "headline": "映像の作風をコードで選べる時代に。動画生成AIなしでも雰囲気は作れます",
@@ -2433,188 +2927,188 @@
   }
  ],
  "alltime": {
-  "date": "2026-12-14",
-  "scanned": 314,
-  "ai": 139,
+  "date": "2026-12-21",
+  "scanned": 317,
+  "ai": 140,
   "items": [
    {
     "rank": 1,
     "repo": "morluto/rea",
-    "stars": "498,403",
+    "stars": "505,646",
     "since": "2026"
    },
    {
     "rank": 2,
     "repo": "openclaw/openclaw",
-    "stars": "396,119",
+    "stars": "396,533",
     "since": "2025"
    },
    {
     "rank": 3,
     "repo": "mattpocock/skills",
-    "stars": "346,298",
+    "stars": "353,823",
     "since": "2026"
    },
    {
     "rank": 4,
     "repo": "obra/superpowers",
-    "stars": "337,316",
+    "stars": "341,319",
     "since": "2025"
    },
    {
     "rank": 5,
     "repo": "affaan-m/ECC",
-    "stars": "322,439",
+    "stars": "325,763",
     "since": "2026"
    },
    {
     "rank": 6,
     "repo": "deepseek-ai/deepseek-harness",
-    "stars": "294,463",
+    "stars": "297,956",
     "since": "2026"
    },
    {
     "rank": 7,
     "repo": "NousResearch/hermes-agent",
-    "stars": "271,643",
+    "stars": "274,864",
     "since": "2025"
    },
    {
     "rank": 8,
     "repo": "multica-ai/andrej-karpathy-skills",
-    "stars": "240,948",
+    "stars": "242,225",
     "since": "2026"
    },
    {
     "rank": 9,
     "repo": "anomalyco/opencode",
-    "stars": "232,854",
+    "stars": "234,804",
     "since": "2025"
    },
    {
     "rank": 10,
     "repo": "firecrawl/firecrawl",
-    "stars": "220,061",
+    "stars": "222,336",
     "since": "2024"
    },
    {
     "rank": 11,
-    "repo": "n8n-io/n8n",
-    "stars": "214,050",
-    "since": "2019"
+    "repo": "DietrichGebert/ponytail",
+    "stars": "217,187",
+    "since": "2026"
    },
    {
     "rank": 12,
-    "repo": "DietrichGebert/ponytail",
-    "stars": "211,898",
-    "since": "2026"
+    "repo": "n8n-io/n8n",
+    "stars": "214,791",
+    "since": "2019"
    },
    {
     "rank": 13,
     "repo": "anthropics/skills",
-    "stars": "207,748",
+    "stars": "210,233",
     "since": "2025"
    },
    {
     "rank": 14,
     "repo": "microsoft/markitdown",
-    "stars": "201,546",
+    "stars": "203,144",
     "since": "2024"
    },
    {
     "rank": 15,
     "repo": "tensorflow/tensorflow",
-    "stars": "201,316",
+    "stars": "200,278",
     "since": "2015"
    },
    {
     "rank": 16,
-    "repo": "ultraworkers/claw-code",
-    "stars": "194,540",
+    "repo": "stablyai/orca",
+    "stars": "198,792",
     "since": "2026"
    },
    {
     "rank": 17,
-    "repo": "ollama/ollama",
-    "stars": "190,116",
-    "since": "2023"
+    "repo": "ultraworkers/claw-code",
+    "stars": "194,252",
+    "since": "2026"
    },
    {
     "rank": 18,
-    "repo": "Significant-Gravitas/AutoGPT",
-    "stars": "188,496",
+    "repo": "ollama/ollama",
+    "stars": "190,871",
     "since": "2023"
    },
    {
     "rank": 19,
-    "repo": "f/prompts.chat",
-    "stars": "179,969",
-    "since": "2022"
+    "repo": "Significant-Gravitas/AutoGPT",
+    "stars": "188,649",
+    "since": "2023"
    },
    {
     "rank": 20,
-    "repo": "stablyai/orca",
-    "stars": "179,596",
-    "since": "2026"
+    "repo": "f/prompts.chat",
+    "stars": "180,437",
+    "since": "2022"
    },
    {
     "rank": 21,
     "repo": "msitarzewski/agency-agents",
-    "stars": "175,058",
+    "stars": "177,063",
     "since": "2025"
    },
    {
     "rank": 22,
     "repo": "huggingface/transformers",
-    "stars": "169,795",
+    "stars": "170,060",
     "since": "2018"
    },
    {
     "rank": 23,
-    "repo": "AUTOMATIC1111/stable-diffusion-webui",
-    "stars": "165,437",
-    "since": "2022"
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": "166,060",
+    "since": "2025"
    },
    {
     "rank": 24,
-    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "stars": "163,330",
-    "since": "2025"
+    "repo": "AUTOMATIC1111/stable-diffusion-webui",
+    "stars": "165,428",
+    "since": "2022"
    },
    {
     "rank": 25,
     "repo": "langgenius/dify",
-    "stars": "162,992",
+    "stars": "163,409",
     "since": "2023"
    },
    {
     "rank": 26,
-    "repo": "open-webui/open-webui",
-    "stars": "160,987",
-    "since": "2023"
+    "repo": "Graphify-Labs/graphify",
+    "stars": "163,215",
+    "since": "2026"
    },
    {
     "rank": 27,
     "repo": "farion1231/cc-switch",
-    "stars": "160,933",
+    "stars": "162,762",
     "since": "2025"
    },
    {
     "rank": 28,
-    "repo": "Graphify-Labs/graphify",
-    "stars": "160,599",
-    "since": "2026"
+    "repo": "open-webui/open-webui",
+    "stars": "161,598",
+    "since": "2023"
    },
    {
     "rank": 29,
     "repo": "anthropics/claude-code",
-    "stars": "159,173",
+    "stars": "159,896",
     "since": "2025"
    },
    {
     "rank": 30,
     "repo": "langflow-ai/langflow",
-    "stars": "157,249",
+    "stars": "157,403",
     "since": "2023"
    }
   ]
