@@ -37,7 +37,7 @@ function vid(){var v=document.querySelector(".hero__video.is-on")||document.quer
 function u(){var d=document.documentElement,t=document.querySelector(".hero__title");b.textContent=["w="+innerWidth+" dpr="+devicePixelRatio+" saveData="+(navigator.connection&&navigator.connection.saveData),"os-reduce(media)="+mm("(prefers-reduced-motion: reduce)"),"saved pref="+ls(),"html.class="+d.className,"gsap="+typeof window.gsap+" ST="+typeof window.ScrollTrigger+" Lenis="+typeof window.Lenis,"gateReady="+!!window.__gateReady+" gateInDOM="+!!document.getElementById("gate"),"hero title opacity="+(t?getComputedStyle(t).opacity:"-"),vid(),"clips playing="+document.querySelectorAll(".vclip.is-playing").length,"scrollY="+Math.round(scrollY),"errors:"].concat(errs.length?errs:["(none)"]).join("\n")}
 u();setInterval(u,700)})})();</script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223b">
 </head>
 <body>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
@@ -109,15 +109,15 @@ u();setInterval(u,700)})})();</script>
       <div class="hero__dim" aria-hidden="true"></div>
       <div class="hero__water" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none" focusable="false"><g class="wave__g" data-k="1"><path class="hw__fill" d="M0 60 C240 38 480 38 720 60 C960 82 1200 82 1440 60 C1680 38 1920 38 2160 60 C2400 82 2640 82 2880 60 L2880 120 L0 120 Z"/><path class="hw__line" d="M0 60 C240 38 480 38 720 60 C960 82 1200 82 1440 60 C1680 38 1920 38 2160 60 C2400 82 2640 82 2880 60"/></g></svg></div>
       <div class="hero__content">
-        <p class="hero__dealer"><img src="assets/img/brand/seabreeze-white.png" width="442" height="225" decoding="async" alt="SeaBreeze Boat Service" data-i18n-attr="alt:hero.badge.alt"><span data-i18n="hero.dealer">Offered by SeaBreeze Boat Service, Yokohama</span></p>
-        <p class="eyebrow hero__eyebrow" data-i18n="hero.eyebrow">Lying in Yokohama · 2025 · 100 engine hours</p>
-        <h1 class="hero__title" data-i18n="hero.title">Azimut Grande 26Metri<br>2025</h1>
+        <div class="hero__id">
+          <h1 class="hero__title"><img src="assets/img/brand/azimut-white.svg" width="161" height="38" alt="Azimut"><span>Grande 26M</span></h1>
+          <p class="hero__meta"><span class="hero__eyebrow" data-i18n="hero.eyebrow">Lying in Yokohama · 2025 · 100 engine hours</span><span class="hero__dealer" data-i18n="hero.dealer">Offered by SeaBreeze Boat Service, Yokohama</span></p>
+        </div>
         <div class="hero__sub">
           <dl class="hero__cap ja-only" lang="ja">
             <div><dt>乗船人数</dt><dd><span>最大</span><b>24</b><span>名まで</span></dd></div>
             <div><dt>平水区域では</dt><dd><b>43</b><span>名まで</span></dd></div>
           </dl>
-          <p data-i18n="hero.sub">Reported as imported new by the dealer. Now offered as the owner moves up in size. Viewing by arrangement; price on request.</p>
         </div>
         <div class="hero__actions">
           <a class="btn btn--light" href="#enquire" data-cta="hero" data-i18n="cta.hero">Request price &amp; private viewing</a>
