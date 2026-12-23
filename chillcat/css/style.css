@@ -1230,3 +1230,14 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .profile__full p { margin: 0 0 1.9em; font-size: clamp(13px, 1.1vw, 14.5px); line-height: 2.1; letter-spacing: .04em; color: var(--paper-2); }
 .profile__about p { margin: 0 0 1.4em; }
 .profile__about p:last-child { margin-bottom: 0; }
+
+/* 新曲の欄 LovinU（2026-12-22）。差し色をジャケットの夜明けの色に。次の新曲ではここを差し替える */
+.release { --red: #efc6ab; border-top-color: rgba(239, 198, 171, .35); }
+.release__label time { color: #efc6ab; }
+.release__cover img { box-shadow: 0 40px 120px rgba(239, 198, 171, .1); }
+.release__cover::before { background: radial-gradient(closest-side, rgba(239, 198, 171, .38), rgba(239, 198, 171, 0)); }
+.release__cover.rv { clip-path: circle(0% at 57% 38%); }
+.release__cover.rv.is-in { clip-path: circle(150% at 57% 38%); }
+.calm .release__cover.rv { clip-path: none; }
+@media (prefers-reduced-motion: reduce) { .release__cover.rv { clip-path: none; } }
+.release__feat { font-family: "Baskerville", "Big Caslon", "Libre Baskerville", "Times New Roman", serif; font-size: clamp(18px, 1.7vw, 25px); letter-spacing: .04em; color: var(--paper-2); margin: 0; }
