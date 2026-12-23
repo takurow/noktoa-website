@@ -786,3 +786,21 @@ html[lang="ja"] .gate__enter, html[lang="zh-Hant"] .gate__enter { letter-spacing
 .site-footer__motion { margin-top: 16px; }
 .form__status a { color: var(--ivory); border-bottom: 1px solid var(--ivory-45); }
 .form__status a:hover { border-bottom-color: var(--mint); }
+
+/* 乗船人数（日本語表示のみ。2026-12-23）: 人数は日本の航行区域に基づくため en / zh-Hant には出さない */
+.ja-only { display: none; }
+html[lang="ja"] tr.ja-only { display: table-row; }
+html[lang="ja"] .hero__cap { display: flex; flex-wrap: wrap; gap: 12px clamp(28px, 4vw, 56px); margin: 0 0 20px; color: var(--ivory); text-shadow: 0 1px 3px rgb(var(--shade-rgb) / .9), 0 2px 18px rgb(var(--shade-rgb) / .8); }
+.hero__sub > p { margin: 0; }
+.hero__cap dt { font-size: 15px; line-height: 1.5; color: var(--ivory); }
+.hero__cap dd { margin: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.15; }
+.hero__cap b { font-family: var(--font-num); font-weight: 400; font-size: clamp(60px, 6.4vw, 96px); line-height: .95; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+/* PC: 数字は右下の海の上（白い船体に重ねない）。スマホ: 船の上に文字が来るので下側の影を濃くする */
+@media (min-width: 701px) {
+  html[lang="ja"] .hero__sub { width: 100%; max-width: none; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  html[lang="ja"] .hero__sub > p { max-width: 48ch; }
+  html[lang="ja"] .hero__cap { margin: 0; flex-wrap: nowrap; }
+}
+@media (max-width: 700px) {
+  html[lang="ja"] .hero__shade { background: linear-gradient(180deg, rgb(var(--shade-rgb) / .5) 0%, rgb(var(--shade-rgb) / .05) 22%, rgb(var(--shade-rgb) / .45) 40%, rgb(var(--shade-rgb) / .72) 58%, rgb(var(--shade-rgb) / .92) 100%); }
+}

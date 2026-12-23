@@ -37,7 +37,7 @@ function vid(){var v=document.querySelector(".hero__video.is-on")||document.quer
 function u(){var d=document.documentElement,t=document.querySelector(".hero__title");b.textContent=["w="+innerWidth+" dpr="+devicePixelRatio+" saveData="+(navigator.connection&&navigator.connection.saveData),"os-reduce(media)="+mm("(prefers-reduced-motion: reduce)"),"saved pref="+ls(),"html.class="+d.className,"gsap="+typeof window.gsap+" ST="+typeof window.ScrollTrigger+" Lenis="+typeof window.Lenis,"gateReady="+!!window.__gateReady+" gateInDOM="+!!document.getElementById("gate"),"hero title opacity="+(t?getComputedStyle(t).opacity:"-"),vid(),"clips playing="+document.querySelectorAll(".vclip.is-playing").length,"scrollY="+Math.round(scrollY),"errors:"].concat(errs.length?errs:["(none)"]).join("\n")}
 u();setInterval(u,700)})})();</script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261014u">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223a">
 </head>
 <body>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
@@ -112,7 +112,13 @@ u();setInterval(u,700)})})();</script>
         <p class="hero__dealer"><img src="assets/img/brand/seabreeze-white.png" width="442" height="225" decoding="async" alt="SeaBreeze Boat Service" data-i18n-attr="alt:hero.badge.alt"><span data-i18n="hero.dealer">Offered by SeaBreeze Boat Service, Yokohama</span></p>
         <p class="eyebrow hero__eyebrow" data-i18n="hero.eyebrow">Lying in Yokohama · 2025 · 100 engine hours</p>
         <h1 class="hero__title" data-i18n="hero.title">Azimut Grande 26Metri<br>2025</h1>
-        <p class="hero__sub" data-i18n="hero.sub">Reported as imported new by the dealer. Now offered as the owner moves up in size. Viewing by arrangement; price on request.</p>
+        <div class="hero__sub">
+          <dl class="hero__cap ja-only" lang="ja">
+            <div><dt>乗船人数</dt><dd><span>最大</span><b>24</b><span>名まで</span></dd></div>
+            <div><dt>平水区域では</dt><dd><b>43</b><span>名まで</span></dd></div>
+          </dl>
+          <p data-i18n="hero.sub">Reported as imported new by the dealer. Now offered as the owner moves up in size. Viewing by arrangement; price on request.</p>
+        </div>
         <div class="hero__actions">
           <a class="btn btn--light" href="#enquire" data-cta="hero" data-i18n="cta.hero">Request price &amp; private viewing</a>
         </div>
@@ -585,6 +591,7 @@ u();setInterval(u,700)})})();</script>
           <summary data-i18n="specs.acc">Accommodation</summary>
           <table class="spec-table">
             <tbody>
+              <tr class="ja-only" lang="ja"><th>乗船人数</th><td>最大24名まで<br>平水区域では43名まで<br>日本国内での乗船人数です</td></tr>
               <tr><th data-i18n="spec.guestCabins">Guest cabins</th><td data-i18n="spec.guestCabinsVal">5: full-beam owner's suite on the main deck; two VIP and two guest cabins on the lower deck</td></tr>
               <tr><th data-i18n="spec.crew">Crew</th><td data-i18n="spec.crewVal">2 cabins (captain's cabin and crew cabin), separate crew circulation</td></tr>
               <tr><th data-i18n="spec.extDesign">Exterior design</th><td>Alberto Mancini</td></tr>
