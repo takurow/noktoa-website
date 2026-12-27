@@ -1072,9 +1072,582 @@
    "what": "AIエージェントから国内外の多くのSNSへ投稿と収益化を進める外部サービスです。",
    "why": "複数アカウントの認可を外部に預ける形なので、仕組みと規約を確かめてからでも遅くありません。",
    "fit": 35
+  },
+  "debpalash/VoiceStudio": {
+   "v": "consider",
+   "one": "声の制作を手元のパソコンで行えます",
+   "what": "声の複製や吹き替え、文字起こしを自分のパソコンの中で動かせる音声制作ツールです。",
+   "why": "ナレーションを外に預けたくない動画制作で候補になります。声を複製するときは、必ず本人の許可を取ってください。",
+   "fit": 72,
+   "area": "動画",
+   "case": {
+    "title": "ナレーションの仮録り",
+    "ask": "この台本をVoiceStudioで読み上げる手順を、初めての人向けに教えて",
+    "result": "導入から音声の書き出しまでの手順が届きます。編集前に、仮の声で間合いを確かめられます。"
+   }
+  },
+  "Jakubantalik/transitions.dev": {
+   "v": "consider",
+   "one": "画面の動きを上品に整えられます",
+   "what": "サイトの切り替えや開閉の動きを66種類集め、AIにも使い方を教えられるツールです。",
+   "why": "自作のサイトがどこか素っ気ないと感じたら、カードの開閉ひとつから試せます。一部の動きは有料です。",
+   "fit": 66,
+   "area": "サイト",
+   "case": {
+    "title": "サイトの動きを整える",
+    "ask": "transitions.devを参考に、このページのカードの開き方をなめらかにして",
+    "result": "カードがふわりと広がるように直ったページが返ります。動きを控えたい人への配慮も加えられます。"
+   }
+  },
+  "google-gemini/demolab": {
+   "v": "consider",
+   "one": "調査とサイト作りの手順をAIに渡せます",
+   "what": "Geminiのチームが公開した、調査や図解、サイト制作のためのスキル集です。",
+   "why": "奥行きのあるスクロール演出など、完成形を見ながら指示の書き方まで学べます。Gemini向けに調整されている点は覚えておきましょう。",
+   "fit": 64,
+   "area": "サイト",
+   "case": {
+    "title": "奥行きのある紹介ページ",
+    "ask": "demolabの視差のスキルを読んで、旅の写真で紹介ページの構成を考えて",
+    "result": "手前と奥の写真がずれて動くページの構成案が返ります。必要な写真の枚数も先につかめます。"
+   }
+  },
+  "fastrepl/anarlog": {
+   "v": "consider",
+   "one": "会議のメモを手元に残せます",
+   "what": "会議の音声からAIがメモを作り、記録を自分のパソコンに保存するツールです。",
+   "why": "打ち合わせに録音用の参加者を入れたくない人に向いています。録音することは、始める前に相手へ伝えておくと安心です。",
+   "fit": 60,
+   "area": "作業",
+   "case": {
+    "title": "打ち合わせの後始末",
+    "ask": "この会議メモから、決まったことと私の宿題を分けて書き出して",
+    "result": "決定事項と自分の宿題が分かれた一覧が返ります。お礼のメールもすぐ書き始められます。"
+   }
+  },
+  "Thysrael/Horizon": {
+   "v": "ref",
+   "one": "自分向けの朝のニュースを作れます",
+   "what": "選んだ情報源をAIが読み、重要度の順に毎日の要約を作るツールです。",
+   "why": "情報を集める、選ぶ、まとめるという流れの組み方が参考になります。要約は英語と中国語が中心です。",
+   "fit": 52,
+   "area": "ナレッジ"
+  },
+  "sickn33/agentic-awesome-skills": {
+   "v": "ref",
+   "one": "AIのスキルを4千件から探せます",
+   "what": "Claude CodeやCursorなどで使えるスキルを集めた大きなカタログです。",
+   "why": "どんな仕事をAIに任せられるのか、眺めるだけでも発想が広がります。入れる前に中身を読み、必要なものだけに絞りましょう。",
+   "fit": 48,
+   "area": "作業"
+  },
+  "google/skills": {
+   "v": "ref",
+   "one": "Googleの使い方をAIに教えられます",
+   "what": "Googleの製品や技術をAIが正しく扱うための、公式のスキル集です。",
+   "why": "公式がどんな粒度で手順を書いているかを見ると、自分のスキルを書くときの手本になります。",
+   "fit": 42,
+   "area": "作業"
+  },
+  "0x0funky/agent-sprite-forge": {
+   "v": "ref",
+   "one": "言葉から2Dゲームの絵を作れます",
+   "what": "キャラクターや動き、地図などのゲーム素材をAIに作らせるスキル集です。",
+   "why": "ゲームを作らない人でも、同じキャラクターを崩さず動かす指示の組み立て方は勉強になります。",
+   "fit": 44,
+   "area": "デザイン"
+  },
+  "Ikaleio/dubias": {
+   "v": "ref",
+   "one": "AIの正体を数字の癖で推測します",
+   "what": "AIに数字を並べさせ、その偏りからどのモデルかを推測するツールです。",
+   "why": "モデルごとに癖があると分かる、面白い教材です。結果は推測なので、証拠としては扱えません。",
+   "fit": 18
+  },
+  "google/GNM": {
+   "v": "skip",
+   "one": "人の頭や体を3Dで表せます",
+   "what": "人の形を数値で調整できる、Googleの3Dモデルと解析の仕組みです。",
+   "why": "3D制作や研究の土台になるもので、使うには専門知識が要ります。映像制作に降りてくる日を楽しみに待ちましょう。",
+   "fit": 30
+  },
+  "earendil-works/pi": {
+   "v": "skip",
+   "one": "自分用のAI助手を組み立てられます",
+   "what": "AIモデルの呼び出しから作業の進行までをまとめた、開発者向けの部品集です。",
+   "why": "仕組みから自作したい人のための土台です。普段の作業なら、完成しているアプリのほうが早く始められます。",
+   "fit": 25
+  },
+  "1jehuang/jcode": {
+   "v": "skip",
+   "one": "複数のAIに開発を任せられます",
+   "what": "何体ものAIを同時に動かしてコードを書くための、開発者向けのツールです。",
+   "why": "大きな開発を並行して進める人に向いています。はじめの一歩なら、AIひとりとのやり取りに慣れるところからで十分です。",
+   "fit": 20
+  },
+  "l0ng-ai/openidea": {
+   "v": "skip",
+   "one": "AIと並行して開発できる編集画面です",
+   "what": "コードの編集や確認をしながら、複数のAIを同時に動かせる開発ソフトです。",
+   "why": "毎日コードを書く人向けに機能がそろっています。文章や画像が中心の方には、少し大がかりです。",
+   "fit": 22
+  },
+  "ardia-browser/ardia": {
+   "v": "skip",
+   "one": "AIからも操作できるブラウザです",
+   "what": "横並びのタブと広告を防ぐ機能を備え、AIからの操作にも対応した無料のブラウザです。",
+   "why": "普段のブラウザには、ログイン情報が集まります。乗り換えを考えるなら、更新が続くかをしばらく見てからにしましょう。",
+   "fit": 34
+  },
+  "ccch1mneyyy/dsh-Go": {
+   "v": "skip",
+   "one": "スマホからAIに作業を頼めます",
+   "what": "スマホの中でAIを動かしたり、離れたパソコンのAIに指示したりできる有志のアプリです。",
+   "why": "外出先から頼める便利さの裏で、鍵やパソコンへの接続を預けることになります。仕組みが分かってから検討したいところです。",
+   "fit": 30
+  },
+  "kingcharleslzy-ai/dsh-purge": {
+   "v": "skip",
+   "one": "DeepSeek用の設定を管理します",
+   "what": "DeepSeek Harnessの指示文や設定を書き換えて管理する、有志の追加機能です。",
+   "why": "本体に手を加える作りのため、更新で動かなくなることも考えられます。まずは標準の設定で使い慣れてください。",
+   "fit": 8
+  },
+  "mlflow/mlflow": {
+   "v": "skip",
+   "one": "AIアプリの品質を見守れます",
+   "what": "AIを使ったアプリの動きを記録し、評価や改善につなげる開発者向けの基盤です。",
+   "why": "自分のアプリを多くの人に使ってもらう段階で役立ちます。作り始めたばかりなら、名前だけ覚えておけば足ります。",
+   "fit": 20
+  },
+  "deepseek-ai/3FS": {
+   "v": "skip",
+   "one": "AI開発用の大規模な保管庫です",
+   "what": "AIの学習で扱う膨大なデータを、多数の機械で高速に読み書きする仕組みです。",
+   "why": "データセンターの規模で働くものなので、個人のパソコンで試す場面はまずありません。",
+   "fit": 3
+  },
+  "HiveForensics-AI/knolo-core": {
+   "v": "skip",
+   "one": "AI同士で知識を共有できます",
+   "what": "知識をひとまとめにして、複数のAIから同じ内容を参照できるようにする仕組みです。",
+   "why": "何を根拠に答えたかを残す考え方は魅力的です。導入は開発者向けなので、個人の資料整理には手軽なノートから始めましょう。",
+   "fit": 28
+  },
+  "NVIDIA/garak": {
+   "v": "skip",
+   "one": "AIの弱点を点検できます",
+   "what": "AIモデルに試験用の質問を送り、危うい応答がないかを調べる診断ツールです。",
+   "why": "AIサービスを提供する側の安全確認に使います。試す相手は、自分が管理しているものだけに限ってください。",
+   "fit": 12
+  },
+  "Gamer92000/echo-dot-assist": {
+   "v": "skip",
+   "one": "古いEchoを家の操作係にできます",
+   "what": "一部のAmazon Echoを、家電操作の仕組みHome Assistant用の音声端末に変えるツールです。",
+   "why": "機器の中身を書き換えるため、元に戻せなくなる心配があります。電子工作に慣れた人の楽しみと考えてください。",
+   "fit": 10
+  },
+  "thisnick/agent-wechat": {
+   "v": "skip",
+   "one": "WeChatをAIから操作できます",
+   "what": "中国のメッセージアプリWeChatを、パソコンやAIから扱えるようにする非公式のツールです。",
+   "why": "非公式の接続は、アカウントの利用制限につながるおそれがあります。大事な連絡先が入ったものでは試さないでください。",
+   "fit": 10
+  },
+  "kalil0321/reverse-api-engineer": {
+   "v": "skip",
+   "one": "サイトの通信を読み解きます",
+   "what": "サイトの裏側の通信を調べ、プログラムから呼び出せる形にするツールです。",
+   "why": "相手のサイトの規約に触れる場合があります。公式の接続方法が用意されていないか、先に確かめる習慣をつけましょう。",
+   "fit": 15
+  },
+  "Goochbeater/Spiritual-Spell-Red-Teaming": {
+   "v": "ng",
+   "one": "AIの制限を外す指示文集です",
+   "what": "AIに設けられた安全のための制限を、指示文で外そうとする資料集です。",
+   "why": "利用規約に反し、アカウントを止められるおそれがあります。学習の題材には選ばないでください。",
+   "fit": 0
+  },
+  "HKUDS/Vibe-Trading": {
+   "v": "ng",
+   "one": "投資の判断をAIに手伝わせます",
+   "what": "相場の分析や売買の検討をAIに行わせるツールです。",
+   "why": "お金を失う危険があり、AIの答えは利益を約束しません。このページでは、投資の判断に使うものをおすすめしていません。",
+   "fit": 0
   }
  },
  "weeks": [
+  {
+   "date": "2026-12-28",
+   "headline": "声も会議メモも、手元のパソコンで扱えるAIが増えてきました",
+   "scanned": 619,
+   "ai": 193,
+   "weekly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "216,997",
+     "gain": "19,236"
+    },
+    {
+     "rank": 2,
+     "repo": "ccch1mneyyy/dsh-Go",
+     "stars": "81,748",
+     "gain": "15,270"
+    },
+    {
+     "rank": 3,
+     "repo": "Leonxlnx/cinetic",
+     "stars": "14,350",
+     "gain": "8,807"
+    },
+    {
+     "rank": 4,
+     "repo": "google/GNM",
+     "stars": "10,572",
+     "gain": "7,764"
+    },
+    {
+     "rank": 5,
+     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+     "stars": "173,825",
+     "gain": "7,219"
+    },
+    {
+     "rank": 6,
+     "repo": "kalil0321/reverse-api-engineer",
+     "stars": "13,881",
+     "gain": "6,164"
+    },
+    {
+     "rank": 7,
+     "repo": "debpalash/VoiceStudio",
+     "stars": "136,547",
+     "gain": "5,950"
+    },
+    {
+     "rank": 8,
+     "repo": "fastrepl/anarlog",
+     "stars": "14,892",
+     "gain": "3,827"
+    },
+    {
+     "rank": 9,
+     "repo": "HKUDS/Vibe-Trading",
+     "stars": "44,291",
+     "gain": "3,586"
+    },
+    {
+     "rank": 10,
+     "repo": "sickn33/agentic-awesome-skills",
+     "stars": "55,438",
+     "gain": "3,392"
+    },
+    {
+     "rank": 11,
+     "repo": "MengTo/Skills",
+     "stars": "14,362",
+     "gain": "3,007"
+    },
+    {
+     "rank": 12,
+     "repo": "google-gemini/demolab",
+     "stars": "11,283",
+     "gain": "2,905"
+    },
+    {
+     "rank": 13,
+     "repo": "Ikaleio/dubias",
+     "stars": "8,060",
+     "gain": "2,842"
+    },
+    {
+     "rank": 14,
+     "repo": "NVIDIA/garak",
+     "stars": "13,488",
+     "gain": "2,811"
+    },
+    {
+     "rank": 15,
+     "repo": "Thysrael/Horizon",
+     "stars": "20,980",
+     "gain": "2,691"
+    },
+    {
+     "rank": 16,
+     "repo": "alibaba/open-code-review",
+     "stars": "62,137",
+     "gain": "2,488"
+    },
+    {
+     "rank": 17,
+     "repo": "anomalyco/opencode",
+     "stars": "236,902",
+     "gain": "2,323"
+    },
+    {
+     "rank": 18,
+     "repo": "shanraisshan/claude-code-best-practice",
+     "stars": "76,426",
+     "gain": "2,180"
+    },
+    {
+     "rank": 19,
+     "repo": "earendil-works/pi",
+     "stars": "129,996",
+     "gain": "2,179"
+    },
+    {
+     "rank": 20,
+     "repo": "deepseek-ai/3FS",
+     "stars": "12,959",
+     "gain": "2,021"
+    },
+    {
+     "rank": 21,
+     "repo": "0x0funky/agent-sprite-forge",
+     "stars": "8,929",
+     "gain": "1,520"
+    },
+    {
+     "rank": 22,
+     "repo": "1jehuang/jcode",
+     "stars": "24,183",
+     "gain": "1,500"
+    },
+    {
+     "rank": 23,
+     "repo": "google/skills",
+     "stars": "27,806",
+     "gain": "1,462"
+    },
+    {
+     "rank": 24,
+     "repo": "Goochbeater/Spiritual-Spell-Red-Teaming",
+     "stars": "7,196",
+     "gain": "1,416"
+    },
+    {
+     "rank": 25,
+     "repo": "Gamer92000/echo-dot-assist",
+     "stars": "4,224",
+     "gain": "1,405"
+    },
+    {
+     "rank": 26,
+     "repo": "thisnick/agent-wechat",
+     "stars": "2,402",
+     "gain": "1,389"
+    },
+    {
+     "rank": 27,
+     "repo": "ardia-browser/ardia",
+     "stars": "6,206",
+     "gain": "1,250"
+    },
+    {
+     "rank": 28,
+     "repo": "mlflow/mlflow",
+     "stars": "30,628",
+     "gain": "1,207"
+    },
+    {
+     "rank": 29,
+     "repo": "Jakubantalik/transitions.dev",
+     "stars": "8,362",
+     "gain": "1,165"
+    },
+    {
+     "rank": 30,
+     "repo": "HiveForensics-AI/knolo-core",
+     "stars": "1,424",
+     "gain": "1,086"
+    }
+   ],
+   "monthly": [
+    {
+     "rank": 1,
+     "repo": "stablyai/orca",
+     "stars": "216,997",
+     "gain": "76,151"
+    },
+    {
+     "rank": 2,
+     "repo": "ccch1mneyyy/dsh-Go",
+     "stars": "81,749",
+     "gain": "48,794"
+    },
+    {
+     "rank": 3,
+     "repo": "pingdotgg/t3code",
+     "stars": "114,253",
+     "gain": "33,565"
+    },
+    {
+     "rank": 4,
+     "repo": "BaaRai/ARTEX",
+     "stars": "55,002",
+     "gain": "32,184"
+    },
+    {
+     "rank": 5,
+     "repo": "mattpocock/skills",
+     "stars": "358,594",
+     "gain": "25,612"
+    },
+    {
+     "rank": 6,
+     "repo": "heygen-com/hyperframes",
+     "stars": "115,021",
+     "gain": "24,179"
+    },
+    {
+     "rank": 7,
+     "repo": "DietrichGebert/ponytail",
+     "stars": "220,559",
+     "gain": "21,634"
+    },
+    {
+     "rank": 8,
+     "repo": "Niko1221/Strata",
+     "stars": "70,364",
+     "gain": "21,632"
+    },
+    {
+     "rank": 9,
+     "repo": "affaan-m/ECC",
+     "stars": "330,426",
+     "gain": "19,657"
+    },
+    {
+     "rank": 10,
+     "repo": "obra/superpowers",
+     "stars": "344,549",
+     "gain": "19,140"
+    },
+    {
+     "rank": 11,
+     "repo": "VoltAgent/awesome-design-md",
+     "stars": "147,273",
+     "gain": "17,967"
+    },
+    {
+     "rank": 12,
+     "repo": "elementalsouls/Claude-BugHunter",
+     "stars": "41,190",
+     "gain": "17,677"
+    },
+    {
+     "rank": 13,
+     "repo": "magnitudedev/magnitude",
+     "stars": "25,707",
+     "gain": "16,699"
+    },
+    {
+     "rank": 14,
+     "repo": "tt-a1i/archify",
+     "stars": "114,674",
+     "gain": "14,313"
+    },
+    {
+     "rank": 15,
+     "repo": "mvanhorn/last30days-skill",
+     "stars": "88,131",
+     "gain": "12,685"
+    },
+    {
+     "rank": 16,
+     "repo": "lemomo-ai/lemo-opuscar",
+     "stars": "33,886",
+     "gain": "12,209"
+    },
+    {
+     "rank": 17,
+     "repo": "anthropics/skills",
+     "stars": "212,821",
+     "gain": "12,154"
+    },
+    {
+     "rank": 18,
+     "repo": "NousResearch/hermes-agent",
+     "stars": "276,687",
+     "gain": "11,446"
+    },
+    {
+     "rank": 19,
+     "repo": "thesysdev/openui",
+     "stars": "27,345",
+     "gain": "10,996"
+    },
+    {
+     "rank": 20,
+     "repo": "google-gemini/demolab",
+     "stars": "11,283",
+     "gain": "10,474"
+    },
+    {
+     "rank": 21,
+     "repo": "mksglu/context-mode",
+     "stars": "44,857",
+     "gain": "10,371"
+    },
+    {
+     "rank": 22,
+     "repo": "kingcharleslzy-ai/dsh-purge",
+     "stars": "22,416",
+     "gain": "9,445"
+    },
+    {
+     "rank": 23,
+     "repo": "zhouxiaoka/autoclip",
+     "stars": "25,410",
+     "gain": "8,704"
+    },
+    {
+     "rank": 24,
+     "repo": "msitarzewski/agency-agents",
+     "stars": "178,370",
+     "gain": "8,356"
+    },
+    {
+     "rank": 25,
+     "repo": "langbot-app/LangBot",
+     "stars": "27,449",
+     "gain": "8,146"
+    },
+    {
+     "rank": 26,
+     "repo": "jesdga95/basalt",
+     "stars": "10,473",
+     "gain": "8,035"
+    },
+    {
+     "rank": 27,
+     "repo": "l0ng-ai/openidea",
+     "stars": "17,330",
+     "gain": "7,059"
+    },
+    {
+     "rank": 28,
+     "repo": "p-e-w/heretic",
+     "stars": "50,110",
+     "gain": "6,959"
+    },
+    {
+     "rank": 29,
+     "repo": "shanraisshan/claude-code-best-practice",
+     "stars": "76,426",
+     "gain": "6,823"
+    },
+    {
+     "rank": 30,
+     "repo": "obsidianmd/obsidian-skills",
+     "stars": "60,077",
+     "gain": "6,068"
+    }
+   ]
+  },
   {
    "date": "2026-12-21",
    "headline": "編集ソフトもBlenderも、AIに言葉で頼んで動かす時代へ",
@@ -2927,188 +3500,188 @@
   }
  ],
  "alltime": {
-  "date": "2026-12-21",
-  "scanned": 317,
-  "ai": 140,
+  "date": "2026-12-28",
+  "scanned": 320,
+  "ai": 143,
   "items": [
    {
     "rank": 1,
     "repo": "morluto/rea",
-    "stars": "505,646",
+    "stars": "512,705",
     "since": "2026"
    },
    {
     "rank": 2,
     "repo": "openclaw/openclaw",
-    "stars": "396,533",
+    "stars": "396,927",
     "since": "2025"
    },
    {
     "rank": 3,
     "repo": "mattpocock/skills",
-    "stars": "353,823",
+    "stars": "358,594",
     "since": "2026"
    },
    {
     "rank": 4,
     "repo": "obra/superpowers",
-    "stars": "341,319",
+    "stars": "344,549",
     "since": "2025"
    },
    {
     "rank": 5,
     "repo": "affaan-m/ECC",
-    "stars": "325,763",
+    "stars": "330,427",
     "since": "2026"
    },
    {
     "rank": 6,
     "repo": "deepseek-ai/deepseek-harness",
-    "stars": "297,956",
+    "stars": "301,161",
     "since": "2026"
    },
    {
     "rank": 7,
     "repo": "NousResearch/hermes-agent",
-    "stars": "274,864",
+    "stars": "276,688",
     "since": "2025"
    },
    {
     "rank": 8,
     "repo": "multica-ai/andrej-karpathy-skills",
-    "stars": "242,225",
+    "stars": "243,467",
     "since": "2026"
    },
    {
     "rank": 9,
     "repo": "anomalyco/opencode",
-    "stars": "234,804",
+    "stars": "236,902",
     "since": "2025"
    },
    {
     "rank": 10,
     "repo": "firecrawl/firecrawl",
-    "stars": "222,336",
+    "stars": "224,612",
     "since": "2024"
    },
    {
     "rank": 11,
     "repo": "DietrichGebert/ponytail",
-    "stars": "217,187",
+    "stars": "220,559",
     "since": "2026"
    },
    {
     "rank": 12,
-    "repo": "n8n-io/n8n",
-    "stars": "214,791",
-    "since": "2019"
+    "repo": "stablyai/orca",
+    "stars": "217,000",
+    "since": "2026"
    },
    {
     "rank": 13,
-    "repo": "anthropics/skills",
-    "stars": "210,233",
-    "since": "2025"
+    "repo": "n8n-io/n8n",
+    "stars": "215,752",
+    "since": "2019"
    },
    {
     "rank": 14,
-    "repo": "microsoft/markitdown",
-    "stars": "203,144",
-    "since": "2024"
+    "repo": "anthropics/skills",
+    "stars": "212,821",
+    "since": "2025"
    },
    {
     "rank": 15,
-    "repo": "tensorflow/tensorflow",
-    "stars": "200,278",
-    "since": "2015"
+    "repo": "microsoft/markitdown",
+    "stars": "204,859",
+    "since": "2024"
    },
    {
     "rank": 16,
-    "repo": "stablyai/orca",
-    "stars": "198,792",
-    "since": "2026"
+    "repo": "tensorflow/tensorflow",
+    "stars": "200,380",
+    "since": "2015"
    },
    {
     "rank": 17,
     "repo": "ultraworkers/claw-code",
-    "stars": "194,252",
+    "stars": "194,033",
     "since": "2026"
    },
    {
     "rank": 18,
     "repo": "ollama/ollama",
-    "stars": "190,871",
+    "stars": "191,623",
     "since": "2023"
    },
    {
     "rank": 19,
     "repo": "Significant-Gravitas/AutoGPT",
-    "stars": "188,649",
+    "stars": "188,775",
     "since": "2023"
    },
    {
     "rank": 20,
     "repo": "f/prompts.chat",
-    "stars": "180,437",
+    "stars": "181,666",
     "since": "2022"
    },
    {
     "rank": 21,
     "repo": "msitarzewski/agency-agents",
-    "stars": "177,063",
+    "stars": "178,370",
     "since": "2025"
    },
    {
     "rank": 22,
-    "repo": "huggingface/transformers",
-    "stars": "170,060",
-    "since": "2018"
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": "173,825",
+    "since": "2025"
    },
    {
     "rank": 23,
-    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "stars": "166,060",
-    "since": "2025"
+    "repo": "huggingface/transformers",
+    "stars": "170,420",
+    "since": "2018"
    },
    {
     "rank": 24,
-    "repo": "AUTOMATIC1111/stable-diffusion-webui",
-    "stars": "165,428",
-    "since": "2022"
-   },
-   {
-    "rank": 25,
-    "repo": "langgenius/dify",
-    "stars": "163,409",
-    "since": "2023"
-   },
-   {
-    "rank": 26,
     "repo": "Graphify-Labs/graphify",
-    "stars": "163,215",
+    "stars": "165,588",
     "since": "2026"
    },
    {
-    "rank": 27,
+    "rank": 25,
+    "repo": "AUTOMATIC1111/stable-diffusion-webui",
+    "stars": "165,534",
+    "since": "2022"
+   },
+   {
+    "rank": 26,
     "repo": "farion1231/cc-switch",
-    "stars": "162,762",
+    "stars": "164,439",
     "since": "2025"
+   },
+   {
+    "rank": 27,
+    "repo": "langgenius/dify",
+    "stars": "163,833",
+    "since": "2023"
    },
    {
     "rank": 28,
     "repo": "open-webui/open-webui",
-    "stars": "161,598",
+    "stars": "162,260",
     "since": "2023"
    },
    {
     "rank": 29,
     "repo": "anthropics/claude-code",
-    "stars": "159,896",
+    "stars": "160,694",
     "since": "2025"
    },
    {
     "rank": 30,
     "repo": "langflow-ai/langflow",
-    "stars": "157,403",
+    "stars": "157,555",
     "since": "2023"
    }
   ]
