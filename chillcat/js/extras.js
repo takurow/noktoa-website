@@ -618,3 +618,44 @@ document.querySelectorAll(".redact").forEach(b => b.addEventListener("click", ()
     addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   }
 })();
+
+/* ラジオの放送日：終わった回を隠す／ストーリーズへ画像を渡す（2026-12-28） */
+(() => {
+  const oa = document.getElementById("onair");
+  if (!oa) return;
+  // 放送が終わった時刻・日・局の順にたたむ。全部終わったら欄ごと隠す
+  const sweep = () => {
+    const now = Date.now();
+    oa.querySelectorAll("time[data-end]").forEach(t => { t.hidden = Date.parse(t.dataset.end) < now; });
+    oa.querySelectorAll(".oa__days li, .oa__st").forEach(el => { el.hidden = !el.querySelector("time:not([hidden])"); });
+    oa.hidden = !oa.querySelector(".oa__st:not([hidden])");
+  };
+  sweep();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) sweep(); });
+
+  // Webからストーリーズを直接開く入口は無いので、携帯では画像つきの共有画面を出し、PCでは画像を保存する
+  const ig = document.getElementById("share-ig"), note = document.getElementById("share-note");
+  let file = null;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (touch && navigator.canShare) {
+    // 押した瞬間に渡せるよう、欄が近づいたら画像を先に読んでおく（iPhoneは押してから読むと共有を断る）
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      fetch(ig.href).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => {
+        const f = new File([b], "LovinU_ONAIR.png", { type: "image/png" });
+        if (navigator.canShare({ files: [f] })) file = f;
+      }).catch(() => {});
+    }, { rootMargin: "800px" });
+    io.observe(ig);
+  }
+  ig.addEventListener("click", ev => {
+    if (!file) { note.textContent = "画像を保存して、ストーリーズに載せてください"; return; }
+    ev.preventDefault();
+    note.textContent = "Instagramを選び、ストーリーズへ";
+    navigator.share({ files: [file] }).catch(e => {
+      if (e && e.name === "AbortError") { note.textContent = ""; return; }
+      file = null; note.textContent = "もう一度押すと、画像を保存できます";
+    });
+  });
+})();

@@ -1241,3 +1241,28 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .calm .release__cover.rv { clip-path: none; }
 @media (prefers-reduced-motion: reduce) { .release__cover.rv { clip-path: none; } }
 .release__feat { font-family: "Baskerville", "Big Caslon", "Libre Baskerville", "Times New Roman", serif; font-size: clamp(18px, 1.7vw, 25px); letter-spacing: .04em; color: var(--paper-2); margin: 0; }
+
+/* ラジオの放送日とシェア（2026-12-28）。新曲の欄の下に置く。線は使わず余白で分ける */
+.oa { max-width: var(--maxw); margin: clamp(88px, 14vh, 150px) auto 0; scroll-margin-top: calc(var(--hd) + 24px); }
+.oa [hidden], .oa[hidden] { display: none !important; }
+.oa__title { margin: 0; font-family: "Baskerville", "Big Caslon", "Libre Baskerville", "Times New Roman", serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 54px); letter-spacing: .02em; line-height: 1.15; }
+.oa__lead { margin: 10px 0 0; font-size: 15px; line-height: 1.9; color: var(--paper-2); }
+.oa__list { list-style: none; margin: clamp(40px, 6vh, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: clamp(44px, 6vh, 64px) clamp(32px, 5vw, 72px); }
+.oa__name { margin: 0; font-family: var(--f-min); font-weight: 700; font-size: 1.3rem; letter-spacing: .04em; line-height: 1.5; }
+.oa__prog { margin: 4px 0 0; font-size: 13px; line-height: 1.8; color: #9aa3a4; word-break: keep-all; overflow-wrap: anywhere; }
+.oa__days { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+.oa__days li { display: grid; grid-template-columns: 9.2em 1fr; align-items: end; font-size: 15px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.oa__d, .oa__t time { white-space: nowrap; }
+.oa__t { display: flex; flex-wrap: wrap; gap: 0 1.1em; }
+.oa__listen { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-top: 8px; font-size: 13px; color: var(--paper); text-decoration: underline; text-decoration-color: var(--paper-3); text-underline-offset: .4em; }
+.oa__listen:hover { color: var(--yellow); text-decoration-color: currentColor; }
+.oa__share { margin-top: clamp(52px, 8vh, 84px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.oa__sharel { margin: 0 10px 0 0; font-size: 14px; letter-spacing: .04em; color: var(--paper-2); }
+.oa__btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px; border-radius: 26px; background: rgba(236, 235, 228, .09); color: var(--paper); font-size: 14px; text-decoration: none; white-space: nowrap; transition: background .4s var(--ease), color .4s var(--ease); }
+.oa__btn svg { width: 20px; height: 20px; flex: none; }
+.oa__btn:hover { background: rgba(236, 235, 228, .18); }
+.oa__btn:focus-visible, .oa__listen:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.oa__note { flex-basis: 100%; min-height: 1.9em; margin: 0; font-size: 13px; line-height: 1.9; color: var(--paper-2); word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .oa__sharel { flex-basis: 100%; } .oa__btn { flex: 1 1 0; justify-content: center; padding: 0 12px; } }
+/* 現れる前の拡大したジャケットが携帯で2〜5pxはみ出すのを止める（2026-12-28 Safariで実測） */
+.release { overflow-x: clip; }
