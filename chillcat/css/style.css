@@ -1243,7 +1243,7 @@ a:hover .ar path, .btn:hover .ar path { transform: translate(1.4px, -1.4px); }
 .release__feat { font-family: "Baskerville", "Big Caslon", "Libre Baskerville", "Times New Roman", serif; font-size: clamp(18px, 1.7vw, 25px); letter-spacing: .04em; color: var(--paper-2); margin: 0; }
 
 /* ラジオの放送日とシェア（2026-12-28）。新曲の欄の下に置く。線は使わず余白で分ける */
-.oa { max-width: var(--maxw); margin: clamp(88px, 14vh, 150px) auto 0; scroll-margin-top: calc(var(--hd) + 24px); }
+.oa { max-width: var(--maxw); margin: clamp(4px, 6vh, 60px) auto 0; padding-top: calc(var(--hd) + 30px); }
 .oa [hidden], .oa[hidden] { display: none !important; }
 .oa__title { margin: 0; font-family: "Baskerville", "Big Caslon", "Libre Baskerville", "Times New Roman", serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 54px); letter-spacing: .02em; line-height: 1.15; }
 .oa__lead { margin: 10px 0 0; font-size: 15px; line-height: 1.9; color: var(--paper-2); }
