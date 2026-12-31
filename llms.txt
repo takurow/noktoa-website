@@ -14,7 +14,6 @@
 - Email: info@noktoa.com
 - Webサイト: https://noktoa.com/
 - 代表取締役: 松本拓郎（経営統括・企画立案・制作ディレクション）
-- 取締役CCO: 大島洋介（クリエイティブ統括・品質管理）
 
 ## サービスと料金
 
@@ -35,7 +34,7 @@
 
 - 全文版（全ページ本文）: https://noktoa.com/llms-full.txt
 
-- [トップページ](https://noktoa.com/): 会社概要、サービス、経営陣
+- [トップページ](https://noktoa.com/): 会社概要、サービス、代表の紹介
 - [制作実績](https://noktoa.com/works/): 実際の制作物
 - [お問い合わせ](https://noktoa.com/contact/): LINE・メール・フォームの窓口
 - [ShoSho（ショウショウ）](https://noktoa.com/shosho/): 東京を拠点とするDJのプロフィール・出演実績・NOKTOA Sessions・ブッキング
